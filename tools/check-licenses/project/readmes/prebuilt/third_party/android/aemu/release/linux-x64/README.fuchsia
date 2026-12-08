@@ -1,0 +1,4 @@
+Name: AEMU
+License File: NOTICE.txt
+License File: LICENSE
+check-licenses: license format: multi_license_android: NOTICE.txt
