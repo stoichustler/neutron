@@ -19,6 +19,7 @@
 #include <zircon/errors.h>
 #include <zircon/types.h>
 
+#include <arch/ops.h>
 #include <dev/udisplay.h>
 #include <kernel/auto_lock.h>
 #include <kernel/lockdep.h>
@@ -62,7 +63,7 @@ bool dlog_bypass_ =
 
 // The debuglog maintains a circular buffer of debuglog records,
 // consisting of a common header (dlog_header_t) followed by up
-// to 224 bytes of textual log message.  Records are aligned on
+// to DLOG_MAX_DATA bytes of textual log message.  Records are aligned on
 // uint32_t boundaries, so the header word which indicates the
 // true size of the record and the space it takes in the fifo
 // can always be read with a single uint32_t* read (the header
@@ -196,12 +197,13 @@ zx_status_t DLog::Write(uint32_t severity, uint32_t flags, ktl::string_view str)
   size_t wiresize = sizeof(dlog_header) + ALIGN4(len);
 
   // Prepare the record header before taking the lock
-  dlog_header_t hdr;
+  dlog_header_t hdr{};
   hdr.preamble = static_cast<uint32_t>(DLOG_HDR_SET(wiresize, sizeof(dlog_header) + len));
   hdr.datalen = static_cast<uint16_t>(len);
   hdr.severity = static_cast<uint8_t>(severity);
   hdr.flags = static_cast<uint8_t>(flags);
   hdr.timestamp = current_time();
+  hdr.cpu = arch_curr_cpu_num();
   Thread* t = Thread::Current::Get();
   if (t) {
     hdr.pid = t->pid();

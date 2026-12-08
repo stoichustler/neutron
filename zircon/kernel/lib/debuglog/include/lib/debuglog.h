@@ -67,11 +67,8 @@ class DlogReader : public fbl::DoublyLinkedListable<DlogReader*> {
 #define DLOG_MAX_RECORD (size_t{256})
 #define DLOG_MAX_DATA (DLOG_MAX_RECORD - sizeof(dlog_header))
 
-// This structure is designed to be copied into a zx_log_record_t from
-// zircon/syscalls/log.h.
-//
-// The size, type, and offset of these fields must match those of
-// zx_log_record_t.
+// Shared fields are copied field-by-field into zx_log_record_t
+// (zircon/syscalls/log.h). |cpu| is kernel-only and is not copied out.
 struct dlog_header {
   // When inside a debuglog, the |preamble| contains both the record's true size
   // (|DLOG_HDR_READLEN|) and the record's size when padded out to live in the
@@ -90,6 +87,9 @@ struct dlog_header {
   // record that preceeded it. The purpose of |sequence| is to enable debuglog
   // readers to detect dropped message.
   uint64_t sequence;
+  // Logical CPU id (arch_curr_cpu_num) at the time the record was written.
+  // Kernel-only; not copied into zx_log_record_t.
+  uint32_t cpu;
 };
 
 // Severity Levels

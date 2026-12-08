@@ -6,3 +6,5 @@ TAGS
 __pycache__/
 
 /prebuilt/
+
+/out/

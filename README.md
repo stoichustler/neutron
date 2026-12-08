@@ -1,19 +1,22 @@
-# Fuchsia
+# NEUTRON
 
-## What is Fuchsia?
+Fuchsia OS porting on RK35XX and more.
 
-Fuchsia is an open source, general purpose operating system supporting modern
-64-bit Intel and ARM processors.
+```sh
+make config [PRODUCT=<product>] [BOARD=<board>]
 
-We expect everyone interacting with our project to respect our
-[code of conduct](CODE_OF_CONDUCT.md).
+make -j
+```
 
-[Read more about Fuchsia's principles](https://fuchsia.dev/fuchsia-src/concepts.md).
+To boot **Neutron** on QEMU:
 
-## How can I build and run Fuchsia?
+```
+make qemu
+```
 
-See [Getting Started](https://fuchsia.dev/fuchsia-src/getting_started.md).
+Refer to [NEUTRON.md](proton/NEUTRON.md).
 
-## Where can I learn more about Fuchsia?
 
-See [fuchsia.dev](https://fuchsia.dev).
+---
+
+EVERYDAY'S A HUSTLE.

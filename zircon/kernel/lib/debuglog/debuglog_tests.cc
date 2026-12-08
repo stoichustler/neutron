@@ -4,6 +4,7 @@
 // license that can be found in the LICENSE file or at
 // https://opensource.org/licenses/MIT
 
+#include <arch/ops.h>
 #include <lib/debuglog.h>
 #include <lib/unittest/unittest.h>
 #include <zircon/types.h>
@@ -53,6 +54,7 @@ struct DebuglogTests {
     EXPECT_EQ(0, header->flags);
     EXPECT_EQ(ZX_KOID_INVALID, header->pid);
     EXPECT_NE(ZX_KOID_INVALID, header->tid);
+    EXPECT_EQ(arch_curr_cpu_num(), header->cpu);
     ASSERT_EQ(12, header->datalen);
 
     uint8_t* msg_bytes = log->data_ + sizeof(dlog_header);
@@ -135,6 +137,7 @@ struct DebuglogTests {
     EXPECT_GE(rec.hdr.timestamp, now);
     EXPECT_EQ(0ull, rec.hdr.pid);
     EXPECT_EQ(Thread::Current::Get()->tid(), rec.hdr.tid);
+    EXPECT_EQ(arch_curr_cpu_num(), rec.hdr.cpu);
 
     reader.Disconnect();
 
