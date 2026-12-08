@@ -1,0 +1,71 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [ "syslog/client.shard.cml" ],
+    program: {
+        runner: "elf",
+        binary: "bin/linux_runner",
+    },
+    children: [
+        {
+            name: "wayland_bridge",
+            url: "fuchsia-pkg://fuchsia.com/wayland_bridge#meta/wayland_bridge.cm",
+        },
+    ],
+    capabilities: [
+        { protocol: "fuchsia.virtualization.LinuxManager" },
+    ],
+    use: [
+        {
+            storage: "data",
+            path: "/data",
+        },
+        {
+            directory: "dev",
+            rights: [ "rw*" ],
+            path: "/dev",
+        },
+        {
+            protocol: "fuchsia.virtualization.TerminaGuestManager",
+            from: "parent",
+        },
+        {
+            protocol: [
+                "fuchsia.tracing.provider.Registry",
+                "fuchsia.ui.scenic.Scenic",
+            ],
+            from: "parent",
+            availability: "optional",
+        },
+        {
+            protocol: "fuchsia.wayland.Server",
+            from: "#wayland_bridge",
+        },
+    ],
+    offer: [
+        {
+            protocol: "fuchsia.logger.LogSink",
+            from: "parent",
+            to: "#wayland_bridge",
+        },
+        {
+            protocol: [
+                "fuchsia.element.GraphicalPresenter",
+                "fuchsia.tracing.provider.Registry",
+                "fuchsia.ui.composition.Flatland",
+                "fuchsia.ui.input3.Keyboard",
+                "fuchsia.ui.scenic.Scenic",
+            ],
+            from: "parent",
+            to: "#wayland_bridge",
+            availability: "optional",
+        },
+    ],
+    expose: [
+        {
+            protocol: "fuchsia.virtualization.LinuxManager",
+            from: "self",
+        },
+    ],
+}

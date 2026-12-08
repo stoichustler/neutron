@@ -1,0 +1,28 @@
+// Copyright 2021 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    children: [
+        {
+            name: "test_driver",
+            url: "#meta/battery_manager_test_driver.cm",
+        },
+        {
+            name: "battery_manager",
+            url: "#meta/battery_manager.cm",
+        },
+    ],
+    offer: [
+        {
+            protocol: "fuchsia.power.battery.BatteryManager",
+            from: "#battery_manager",
+            to: "#test_driver",
+        },
+    ],
+    expose: [
+        {
+            protocol: "fuchsia.test.Suite",
+            from: "#test_driver",
+        },
+    ],
+}

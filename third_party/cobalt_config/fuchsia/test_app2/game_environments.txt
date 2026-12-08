@@ -1,0 +1,4 @@
+Beach
+City
+Dungeon
+Forest

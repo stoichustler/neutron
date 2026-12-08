@@ -1,0 +1,17 @@
+[
+    {
+        "device": {
+            "fuchsia.BIND_PROTOCOL": "fuchsia.bluetooth.BIND_PROTOCOL.DEVICE"
+        },
+        "expected": "abort",
+        "name": "Protocol"
+    },
+    {
+        "device": {
+            "fuchsia.BIND_PROTOCOL": "fuchsia.hardware.block.BIND_PROTOCOL.DEVICE",
+            "fuchsia.compat.LIBNAME": "\"fvm.so\""
+        },
+        "expected": "match",
+        "name": "Vendor"
+    }
+]

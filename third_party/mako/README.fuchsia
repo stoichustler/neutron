@@ -1,0 +1,15 @@
+Name: Mako Templates
+URL: http://www.makotemplates.org
+License: MIT
+License File: LICENSE
+Upstream Git: https://github.com/zzzeek/mako
+Description:
+
+Mako is a template library written in Python. It provides a familiar,
+non-XML syntax which compiles into Python modules for maximum
+performance.
+
+Local Modifications:
+Added README.fuchsia.
+Added py_srcs.gni.
+Added BUILD.gn.

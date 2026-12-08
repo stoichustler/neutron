@@ -1,0 +1,16 @@
+{
+    "license": {
+        "allowlists": [
+            {
+                "paths": [
+                    "prebuilt\/third_party\/goma\/.*"
+                ],
+                "patterns": [
+                    "cryptsoft.lic",
+                    "llvm_project3.lic"
+                ],
+                "notes": []
+            }
+        ]
+    }
+}

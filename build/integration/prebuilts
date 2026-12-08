@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!--
+  Configuration of prebuilt packages needed by the stem.
+
+  The CIPD version hashes in this manifest are updated automatically by Fuchsia Global Integration bots.
+
+  To manually fetch packages after local edits to this file, please regenerate
+  the corresponding lock files first by running:
+  `//integration/update-lockfiles.sh`
+
+  Then fetch the packages:
+  `jiri fetch-packages -local-manifest=true`
+  -->
+  <imports>
+    <localimport file="cts"/>
+    <localimport file="firmware"/>
+    <localimport file="test_durations"/>
+    <localimport file="toolchain"/>
+  </imports>
+  <packages>
+
+    <!--
+        ************************************************************
+        Third-party tools and data used to build and test.
+        ************************************************************
+    -->
+
+     <!-- cargo-outdated, used for rolling external rust deps -->
+     <package name="fuchsia/third_party/rust_cargo_outdated/${platform}"
+              version="git_revision:0799aad9797655c567f424101db141b7eb4da2f9"
+              platforms="linux-amd64,mac-amd64"
+              path="prebuilt/third_party/rust_cargo_outdated/{{.OS}}-{{.Arch}}"/>
+
+    <!-- QEMU
+         Recipe:    https://fuchsia.googlesource.com/infra/recipes/+/refs/heads/main/recipes/contrib/qemu.py
+         Builders:  https://ci.chromium.org/p/fuchsia/builders/ci/qemu-arm64-linux
+                    https://ci.chromium.org/p/fuchsia/builders/ci/qemu-x64-linux
+                    https://ci.chromium.org/p/fuchsia/builders/ci/qemu-x64-mac
+    -->
+    <package name="fuchsia/third_party/qemu/${platform}"
+             version="git_revision:44f28df24767cf9dca1ddc9b23157737c4cbb645,1"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/qemu/{{.OS}}-{{.Arch}}"/>
+
+    <!-- AEMU from http://ab/aosp-emu-master-dev. Recipe at
+         http://cs/fuchsia-infra/fuchsia/recipes/recipes/contrib/aemu_downloader.py
+         Builder at https://ci.chromium.org/p/turquoise/builders/prod/aemu_downloader
+    -->
+    <package name="fuchsia/third_party/android/aemu/release/${platform}"
+             version="bid:8943624"
+             platforms="linux-amd64,mac-amd64,linux-arm64,mac-arm64"
+             path="prebuilt/third_party/android/aemu/release/{{.OS}}-{{.Arch}}"/>
+
+    <!-- EDKII firmware for emulating UEFI, from
+         https://ci.chromium.org/p/fuchsia/builders/ci/edk2
+    -->
+    <package name="fuchsia/third_party/edk2"
+             version="git_revision:16779ede2d366bfc6b702e817356ccf43425bcc8,1"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/edk2"/>
+
+    <!-- Fargo from
+         https://fuchsia.googlesource.com/fargo/+/{{.git_revision}}
+    -->
+    <package name="fuchsia/third_party/fargo/${platform}"
+             version="git_revision:44d385e90564b7d626e57624d78261723438f512"
+             platforms="linux-amd64,mac-amd64"
+             path="prebuilt/third_party/fargo/{{.OS}}-{{.Arch}}"/>
+
+    <!-- bloaty from
+         https://fuchsia.googlesource.com/third_party/bloaty/+/{{.git_revision}}
+    -->
+    <package name="fuchsia/third_party/bloaty/${platform}"
+             version="git_revision:c9b5da2f7d01989d658c7d6d11b59481b422053e"
+             platforms="linux-amd64,mac-amd64"
+             path="prebuilt/third_party/bloaty/{{.OS}}-{{.Arch}}"/>
+
+    <!--
+        ************************************************************
+        Tools maintained in fuchsia.git itself.
+        ************************************************************
+
+        TODO(fxbug.dev/3156): Probably these can all go away after build unification.
+    -->
+
+    <!-- See //tools/vboot_reference.
+         These are updated by the vboot_reference-roller bot whenever
+         the host_prebuilts bot publishes new packages.
+      -->
+    <package name="fuchsia/tools/cgpt/${platform}"
+             version="git_revision:1d2e3387ad0b8137b053afc7c9475a10277ed095"
+             path="prebuilt/tools/cgpt/{{.OS}}-{{.Arch}}"
+             platforms="linux-amd64,mac-amd64"/>
+    <package name="fuchsia/tools/futility/${platform}"
+             version="git_revision:b5cda6f766201f4743432678854124d59b82c20e"
+             path="prebuilt/tools/futility/{{.OS}}-{{.Arch}}"
+             platforms="linux-amd64,mac-amd64"/>
+
+    <!-- Packages for build -->
+    <!--   Dart -->
+    <package name="fuchsia/dart-sdk/${platform}"
+             version="git_revision:38bfbc6df9a529472d78fbc31a71043bd2b0c8fb"
+             platforms="linux-amd64,mac-amd64"
+             path="prebuilt/third_party/dart/{{.OS}}-{{.Arch}}"/>
+
+    <!--   Flutter -->
+    <!--   Note that the files in the Flutter CIPD package currently have paths
+           with a flutter/ prefix.  Therefore this package is extracted into
+           prebuilt/third_party so that the files will be placed in the
+           prebuilt/third_party/flutter directory.
+           TODO(kaushikiska): fix the internal structure of the Flutter CIPD
+           package and change this path to prebuilt/third_party/flutter -->
+    <package name="flutter/fuchsia"
+             version="git_revision:53bbdd64769268dd416f603e8d0cae955bc002ef"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party"/>
+    <package name="flutter/sky_engine"
+             version="git_revision:53bbdd64769268dd416f603e8d0cae955bc002ef"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/sky_engine"/>
+    <!-- Flutter Debug symbols -->
+    <package name="flutter/fuchsia-debug-symbols-x64"
+             version="git_revision:53bbdd64769268dd416f603e8d0cae955bc002ef"
+             path="prebuilt/.build-id"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             attributes="debug-symbols,debug-symbols-x64,debug-symbols-flutter"/>
+    <package name="flutter/fuchsia-debug-symbols-arm64"
+             version="git_revision:53bbdd64769268dd416f603e8d0cae955bc002ef"
+             path="prebuilt/.build-id"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             attributes="debug-symbols,debug-symbols-arm64,debug-symbols-flutter"/>
+
+    <!-- General packages -->
+    <!--   Chromium media test data -->
+    <package name="fuchsia/test_data/third_party/chromium_media_test_data"
+             version="90a7f69f134fffcb58c127847fc35f3ae56684dc"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/test_data/media/third_party/chromium_media_test_data"/>
+    <!--   Chromium media test data downstream -->
+    <package name="fuchsia/test_data/third_party/chromium_media_test_data_downstream"
+             version="iar_6DuZO_9pKPgXV8bQRAsRWwpVDiuRqGBm-vmxTuMC"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/test_data/media/third_party/chromium_media_test_data_downstream"/>
+    <!--   Fastboot -->
+    <package name="fuchsia/third_party/fastboot/${platform}"
+             version="git_revision:fc1e6adc6f9d552cb2305a22d9d4de39af0038d7"
+             path="prebuilt/third_party/fastboot"
+             platforms="linux-amd64,mac-amd64"/>
+    <!--   FFMPEG library -->
+    <package name="fuchsia/lib/ffmpeg/fuchsia"
+             version="git_revision:98d7d12e89c3dd3492e95c75f5abc74b97986865"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/ffmpeg"/>
+    <!--   Fonts -->
+    <package name="fuchsia/third_party/fonts"
+             version="git_revision:b8b508ec7d46e711275c50d99ea5a66673ef4fc3"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/fonts"/>
+    <!--   IANA Time Zone DB -->
+    <package name="fuchsia/third_party/zoneinfo"
+             version="T-xKyfG9yVvdsElRZKXMxy-br0rASS_XgTSeDrYpc1UC"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/zoneinfo"/>
+    <!--   Skia Gold -->
+    <package name="skia/tools/goldctl/${platform}"
+             version="git_revision:ec4b0095d1720c875fd5f6da10beeb7d631db279"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/goldctl"/>
+    <!--   Skia skqp -->
+    <package name="skia/fuchsia/skqp/arch/arm64"
+             version="git_revision:fd6bf2121df3dbe15c6d677ea996180a6f5fc16c"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/skia/skqp/arch/arm64"/>
+    <!--   Vulkan Runtime (for host builds) -->
+    <package name="fuchsia/third_party/vulkan_runtime/${platform}"
+             version="build_config:0d05b86bf178978a2699e90028191cf330f48725016144ff81a9b850e98edf0f"
+             path="prebuilt/third_party/vulkan_runtime/{{.OS}}-{{.Arch}}"
+             platforms="linux-amd64,mac-amd64"/>
+    <!--   Vulkan SDK (for host builds) -->
+    <package name="fuchsia/third_party/vulkansdk/${platform}"
+             version="version:1.2.198.1"
+             path="prebuilt/third_party/vulkansdk/{{.OS}}"
+             platforms="linux-amd64,mac-amd64"/>
+    <!-- WebM VP9 Canary Conformance Stream Tests -->
+    <package name="fuchsia/test_data/third_party/webm_vp9_canary_conformance_stream"
+             version="kK4-vXLTKnLwYk419u1BkZHTP2zTh8XSSSRK8Glx_5wC"
+             path="prebuilt/test_data/media/third_party/webm_vp9_canary_conformance_stream"/>
+
+    <!--   gRPC Web Proxy -->
+    <package name="fuchsia/third_party/grpcwebproxy/${platform}"
+             version="git_revision:c71ae8fa744867b49f83d4c128a8facb96c9c848"
+             path="prebuilt/third_party/grpcwebproxy/{{.OS}}-{{.Arch}}"
+             platforms="linux-amd64,mac-amd64"/>
+
+    <!-- Internal firmware -->
+    <!--   Broadcom wlan firmware -->
+    <package name="fuchsia_internal/firmware/wlan/broadcom/brcmfmac"
+             version="version:32"
+             path="src/connectivity/wlan/drivers/third_party/broadcom/brcmfmac/firmware"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             flag="build/cipd.gni|internal_access = true|internal_access = false"
+             internal="true"/>
+    <!--   Mediatek bluetooth firmware -->
+    <package name="fuchsia_internal/firmware/bluetooth/mt7668"
+             version="git_revision:ed8b2eb6b877e93afb8a9f9281b93a7b91df0f09"
+             path="prebuilt/connectivity/bluetooth/firmware/mediatek"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Broadcom bluetooth firmware -->
+    <package name="fuchsia_internal/firmware/bluetooth/bcm4345c5"
+             version="version:009"
+             path="prebuilt/connectivity/bluetooth/firmware/broadcom"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Intel bluetooth firmware -->
+    <package name="fuchsia_internal/firmware/bluetooth/intel"
+             version="git_revision:44d4fca9922a252a0bd81f6307bcc072a78da54a"
+             path="prebuilt/connectivity/bluetooth/firmware/intel"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Atheros bluetooth firmware -->
+    <package name="fuchsia_internal/firmware/bluetooth/qualcomm_atheros"
+             version="git_revision:7b5835fd37630d18ac0c755329172f6a17c1af29"
+             path="prebuilt/connectivity/bluetooth/firmware/atheros"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Atheros wlan firmware -->
+    <package name="fuchsia_internal/firmware/wlan/atheros/ath10k"
+             version="git_revision:7518922bd5b98b137af7aaf3c836f5a498e91609"
+             path="src/connectivity/wlan/drivers/third_party/atheros/ath10k/firmware"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Intel wlan firmware -->
+    <package name="fuchsia/firmware/wlan/intel/iwlwifi"
+             version="version:9"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/connectivity/wlan/firmware/intel/iwlwifi"/>
+    <!--   Mediatek wlan firmware -->
+    <package name="fuchsia_internal/firmware/wlan/mediatek/mt7668"
+             version="git_revision:e5f55786be98900bc8efc1e138864e60230b8c60"
+             path="src/connectivity/wlan/drivers/third_party/mediatek/mt7668-wifi-mod/firmware"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Amlogic video decoder firmware -->
+    <package name="fuchsia_internal/firmware/amlogic-video"
+             version="oKeG5f32-qwqx-FdP9rc7AYy265wueOpnKUBzdA3DG4C"
+             path="prebuilt/media/firmware/amlogic-decoder"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Amlogic video encoder firmware -->
+    <package name="fuchsia_internal/firmware/amlogic_encoder"
+             version="jPDB8LDlQkKxQ2xRsZS9Fj0AmVU-X2bQ0l-cn_f0jmkC"
+             path="prebuilt/media/firmware/amlogic_encoder"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Geometric Distortion Correction (GDC) firmware -->
+    <package name="fuchsia_internal/firmware/gdc"
+             version="3zL46KF8N1tNniE1QlADLBrnm5Lu3T0WsFtS91P1ZiEC"
+             path="prebuilt/camera/arm/gdc/configs"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Camera Watermark Images  -->
+    <package name="fuchsia_internal/firmware/camera/watermark"
+             version="wLeXEAjROWrNYxYGtTYhDJV0AFpkTe1cP86Bqwt7C_0C"
+             path="prebuilt/camera/watermark"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   OpenThread Radio firmware for NRF52840 chip -->
+    <package name="fuchsia_internal/firmware/ot-radio-firmware"
+             version="-zqQT04FpiWmQPgBfNzRXJfuJR1J32AskirBu6XVtZAC"
+             path="prebuilt/connectivity/openthread/radio-firmware"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Goodix 6853 touch firmware -->
+    <package name="fuchsia_internal/firmware/touch/gt6853"
+             version="IfIfACr2nfy9J0u5NtNEWJoJmjwgU7qjMFRaH1boy1IC"
+             path="prebuilt/touch/gt6853"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   FocalTech 3427 touch firmware for Astro -->
+    <package name="fuchsia_internal/firmware/touch/ft3427-astro"
+             version="HVcW5ZIrCgZImIyoNdhpHXR-aCzAzIP83ztq1TOHTUEC"
+             path="prebuilt/touch/ft3427-astro"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Goodix 9293 touch firmware for Astro -->
+    <package name="fuchsia_internal/firmware/touch/gt9293-astro"
+             version="-pZCqXg9EadN9ARf7av29q8al_MfDylKQJRhXl19JZcC"
+             path="prebuilt/touch/gt9293-astro"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   FocalTech FT5726 touch firmware for Sherlock -->
+    <package name="fuchsia_internal/firmware/touch/ft5726-sherlock"
+             version="40FAV8HHKUjyMdHNgOJDMSOKowsEiFQ_6opma5HZnN8C"
+             path="prebuilt/touch/ft5726-sherlock"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+
+    <!--   ADSP SST firmware -->
+    <package name="fuchsia_internal/firmware/intel-adsp-sst"
+             version="git_revision:4c0bf113a55975d702673e57c5542f150807ad66"
+             path="prebuilt/firmware/media/intel-adsp-sst"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+
+    <!-- Camera Gym Assets -->
+    <package name="fuchsia_internal/camera/camera-gym-assets"
+             version="QlF5mB8M4n7agTFPO_7B2biMIdm34G-cZMUKl18NXygC"
+             path="prebuilt/camera/camera_gym_assets"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!-- Audio drivers configuration assets -->
+    <package name="fuchsia_internal/audio/config/tas5805m_config"
+             version="sLs9BdOFjCOtR6rG_CbZUeuNyadMPqvi0_-xecxf344C"
+             path="prebuilt/audio/config"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <package name="fuchsia_internal/audio/config/tas2770_config"
+             version="dcA8U6ZGhgmXcN3etdfRgbZT098gxLWz1uvG4kXSEX0C"
+             path="prebuilt/audio/config/tas2770"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+
+    <!--   GUI Tools -->
+    <!-- Add with `jiri init -fetch-optional=fuchsia_devtools` -->
+    <package name="fuchsia/gui_tools/fuchsia_devtools/${platform}"
+             platforms="linux-amd64,mac-amd64"
+             version="g3-revision:fuchsia_devtools_20210615_01_RC00"
+             path="prebuilt/gui_tools"
+             attributes="fuchsia_devtools"
+             internal="true"/>
+
+    <!--   Debian guest kernel images for x64 -->
+    <package name="fuchsia_internal/linux/debian_guest-x64"
+             version="7oTnEQWbnZ-wPBGwEtL5SvB7SBe0j1PZTb96eiAh6cIC"
+             path="prebuilt/virtualization/packages/debian_guest/images/x64"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Debian guest kernel images for arm64 -->
+    <package name="fuchsia_internal/linux/debian_guest-arm64"
+             version="fXG58nVN1U8mkvf5BQm1KADMX_tIp4uP7ouyhPCOykoC"
+             path="prebuilt/virtualization/packages/debian_guest/images/arm64"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Termina guest kernel images for x64 -->
+    <package name="fuchsia_internal/linux/linux_kernel-machina-5.4-x64"
+             version="jySBoMT2thJN_2E0h47J4mZrkEH0t2Kzoo9djEfvS6wC"
+             path="prebuilt/virtualization/packages/termina_guest/kernel/x64"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Termina guest kernel images for arm64 -->
+    <package name="fuchsia_internal/linux/linux_kernel-machina-5.4-arm64"
+             version="PGHZxWgI2cZJXE91B8UnguuPKXWWeVKHJ4EWYYKjGqQC"
+             path="prebuilt/virtualization/packages/termina_guest/kernel/arm64"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <!--   Termina guest images -->
+    <package name="fuchsia_internal/linux/termina-x64"
+             version="mQwQcq_6HoA3tQQByOwyRYDRCXoeAN6ypYh7DQbwdWAC"
+             path="prebuilt/virtualization/packages/termina_guest/images/x64"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+    <package name="fuchsia_internal/linux/termina-arm64"
+             version="6RMZi0uD3rZRCMrX97m4g9-aK68GnUHYJ2RksBWfEaQC"
+             path="prebuilt/virtualization/packages/termina_guest/images/arm64"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             internal="true"/>
+
+    <!-- Packages for CTS -->
+    <package name="fuchsia/cts/${platform}"
+             path="prebuilt/cts/canary/{{.OS}}-{{.Arch}}"
+             platforms="linux-amd64"
+             version="git_revision:bf11cdb03a6618aedb4d7370fa148d8f5be825bb"/>
+
+    <!-- Packages in /infra/tools/ -->
+    <package name="infra/tools/bb/${platform}"
+             path="prebuilt/tools/buildbucket"
+             version="git_revision:ec4b0095d1720c875fd5f6da10beeb7d631db279"
+             platforms="linux-amd64,linux-arm64,mac-amd64"/>
+    <package name="infra/tools/luci/gsutil/${platform}"
+             path="prebuilt/tools/gsutil"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             version="git_revision:ec4b0095d1720c875fd5f6da10beeb7d631db279"/>
+    <package name="infra/tools/luci/logdog/logdog/${platform}"
+             path="prebuilt/tools/logdog"
+             platforms="linux-amd64,mac-amd64"
+             version="git_revision:ec4b0095d1720c875fd5f6da10beeb7d631db279"/>
+
+    <!-- Packages in /fuchsia/infra -->
+    <package name="fuchsia/infra/artifacts/${platform}"
+             path="prebuilt/tools/artifacts"
+             version="git_revision:cff70cb844456b86ff875872b2ff1f5323f95158"
+             platforms="linux-amd64,linux-arm64,mac-amd64"/>
+    <package name="fuchsia/infra/lkg/${platform}"
+             path="prebuilt/tools/lkg"
+             version="git_revision:22886bd1b229d02e28330e43b495bbeb86592ac4"
+             platforms="linux-amd64,linux-arm64,mac-amd64"/>
+
+    <!-- Zedmon -->
+    <package name="fuchsia/infra/zedmon/${platform}"
+             path="prebuilt/tools/zedmon"
+             version="git_revision:9765b27b5f39bb41a58edc893e7e8f2a0f1e20ef"
+             platforms="linux-amd64"/>
+
+    <!-- debugger test data, the "large_test_data" is optional  -->
+    <package name="fuchsia/test_data/debug/sample_core"
+             path="prebuilt/test_data/debug/sample_core"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             version="version:20190627"/>
+    <package name="fuchsia_internal/test_data/debug/large_test_data"
+             path="prebuilt/test_data/debug/large_test_data"
+             internal="true"
+             attributes="zxdb-large-test-data"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             version="git_revision:e51da43d6a6e10bea4669473a477f13bac9b8652"/>
+    <!-- Symbolizer test data, optional -->
+    <package name="fuchsia/test_data/symbolizer/symbols"
+             path="prebuilt/test_data/symbolizer/symbols"
+             attributes="symbolizer-test-data"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             version="version:20201110"/>
+    <!-- connectivity test data -->
+    <package name="fuchsia/infra/acts"
+             path="prebuilt/test_data/connectivity/acts"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             version="android-build-id:7840171"/>
+
+    <!-- Packages for SDK -->
+    <package name="fuchsia/sdk/core/${platform}"
+             version="version:9.20220814.1.1"
+             platforms="linux-amd64,mac-amd64"
+             path="prebuilt/sdk/core/{{.OS}}-{{.Arch}}"
+             attributes="sdk"/>
+
+    <!-- Virtual Device Launcher -->
+    <package name="fuchsia/vdl/${platform}"
+             path="prebuilt/vdl"
+             version="g3-revision:vdl_fuchsia_20220812_RC00"
+             platforms="linux-amd64,mac-amd64"/>
+
+    <!-- fsatrace -->
+    <package name="fuchsia/fsatrace/${platform}"
+             path="prebuilt/fsatrace"
+             version="git_revision:ba8ca0b316559546746371a2bd22cca76f5982a8"
+             platforms="linux-amd64,mac-amd64"/>
+
+    <!-- Starnix internal android image -->
+    <package name="fuchsia_internal/starnix/android-image-amd64"
+             path="prebuilt/starnix/internal/android-image-amd64"
+             version="version:0.13"
+             internal="true"/>
+
+    <!-- Starnix root filesystem image for testing -->
+    <package name="fuchsia/starnix/android-image-amd64"
+             path="prebuilt/starnix/android-image-amd64"
+             version="version:0.13"/>
+
+    <!-- Starnix Android Debug symbols -->
+    <package name="fuchsia/starnix/android-image-debug-symbols-amd64"
+             path="prebuilt/.build-id"
+             version="version:0.8"
+             attributes="debug-symbols,debug-symbols-x64"/>
+
+    <!-- Starnix root filesystem image for testing Chromium OS -->
+    <package name="fuchsia/starnix/chromiumos-image-amd64"
+             path="prebuilt/starnix/chromiumos-image-amd64"
+             version="version:0.3"/>
+
+    <!-- Starnix test binaries -->
+    <package name="fuchsia/starnix/tests/syscalls/linux-amd64"
+             path="prebuilt/starnix/tests/syscalls/linux-amd64"
+             version="g3-revision:fuchsia_starnix_tests_20220814_01_RC00"/>
+
+    <!-- ARM Mali Vulkan ICDs -->
+    <package name="fuchsia/prebuilt/proprietary/vendor/arm/libvulkan/libvulkan_arm_mali_g52_r0p0"
+             path="prebuilt/proprietary/vendor/arm/libvulkan_arm_g52_r0p0"
+             version="fHXP_-QsQ6wVlCuZJQ2VNxSNwKUEaQo8RpLtcOqzscMC"
+             internal="true"/>
+
+    <!-- Intel media codecs -->
+    <package name="fuchsia/third_party/intel/media-driver/codec_runner_intel_gen-debug-x64"
+             path="prebuilt/third_party/intel/media-driver/codec_runner_intel_gen-debug-x64"
+             version="OyCwzYkdssqXGOLZJauXgrvmGlS6DqXMZ4Pp32oW430C"/>
+    <package name="fuchsia/third_party/intel/media-driver/codec_runner_intel_gen-debug-debug-symbols-x64"
+             path="prebuilt/.build-id"
+             version="ozgJBu3XpOGvj6uFdJDdKKQ1SQIRIGfhk-tBKira7SsC"
+             attributes="debug-symbols,debug-symbols-x64,debug-symbols-intel-gen"/>
+    <package name="fuchsia/third_party/intel/media-driver/codec_runner_intel_gen-x64"
+             path="prebuilt/third_party/intel/media-driver/codec_runner_intel_gen-x64"
+             version="QCyJnDSv7PeBeVFehfeUTS6NErQf-su4Ny2WXt7__bEC"/>
+    <package name="fuchsia/third_party/intel/media-driver/codec_runner_intel_gen-debug-symbols-x64"
+             path="prebuilt/.build-id"
+             version="LyWusv4-iZNmBinivzS5VqlRSth9IR1qVxtKeV-G15MC"
+             attributes="debug-symbols,debug-symbols-x64,debug-symbols-intel-gen"/>
+
+    <!-- Bazel SDK sample packages built OOT -->
+    <package name="fuchsia/sdk-samples/fortune-teller/x64"
+             path="prebuilt/sdk-samples/fortune-teller"
+             version="git_revision:3a4d42d19e463e6d7f9257e5d5cbe8caaa7ba5f3"/>
+    <package name="fuchsia/sdk-samples/fortune-teller/debug-symbols-x64"
+             path="prebuilt/.build-id"
+             version="git_revision:3a4d42d19e463e6d7f9257e5d5cbe8caaa7ba5f3"
+             attributes="debug-symbols,debug-symbols-x64"/>
+
+    <!-- Drivers built OOT -->
+    <package name="fuchsia/drivers/backlight/x64"
+             path="prebuilt/drivers/backlight"
+             version="git_revision:389226e254e0de82210a6e3f6fdcc68ed94a6e44"/>
+    <package name="fuchsia/drivers/backlight/debug-symbols-x64"
+             path="prebuilt/.build-id"
+             version="git_revision:389226e254e0de82210a6e3f6fdcc68ed94a6e44"
+             attributes="debug-symbols,debug-symbols-x64"/>
+  </packages>
+</manifest>

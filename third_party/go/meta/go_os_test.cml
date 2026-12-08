@@ -1,0 +1,45 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [
+        "//src/sys/test_runners/gotests/default.shard.cml",
+        "//src/sys/test_runners/tmp_storage.shard.cml",
+        "syslog/client.shard.cml",
+    ],
+    program: {
+        binary: "test/go_os_test",
+        args: [
+            "--test.v",
+            "--test.timeout",
+            "2m",
+        ],
+    },
+    children: [
+        {
+            name: "driver-test-realm",
+            url: "#meta/storage_driver_test_realm.cm",
+            startup: "eager",
+        },
+    ],
+    use: [
+        {
+            directory: "dev",
+            from: "#driver-test-realm",
+            rights: [ "rw*" ],
+            path: "/dev",
+        },
+        { protocol: "fuchsia.process.Launcher" },
+    ],
+    offer: [
+        {
+            protocol: [
+                "fuchsia.logger.LogSink",
+                "fuchsia.process.Launcher",
+                "fuchsia.scheduler.ProfileProvider",
+            ],
+            from: "parent",
+            to: [ "#driver-test-realm" ],
+        },
+    ],
+}

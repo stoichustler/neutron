@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- See README.dart.md for instructions on how to update this -->
+<manifest>
+  <imports>
+  </imports>
+  <projects>
+    <project name="third_party/dart-pkg"
+             path="third_party/dart-pkg/pub"
+             remote="https://fuchsia.googlesource.com/third_party/dart-pkg"
+             gerrithost="https://fuchsia-review.googlesource.com"
+             revision="353f7a6c0d82af3aef5de1a228d5a886fd5fe7bb"/>
+    </projects>
+</manifest>

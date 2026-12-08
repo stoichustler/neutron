@@ -1,0 +1,128 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/components.gni")
+import("//build/rust/rustc_library.gni")
+
+rustc_library("input_pipeline") {
+  with_unit_tests = true
+  edition = "2021"
+
+  deps = [
+    "//sdk/fidl/fuchsia.input:fuchsia.input_rust",
+    "//sdk/fidl/fuchsia.input.injection:fuchsia.input.injection_rust",
+    "//sdk/fidl/fuchsia.input.interaction:fuchsia.input.interaction_rust",
+    "//sdk/fidl/fuchsia.input.interaction.observation:fuchsia.input.interaction.observation_rust",
+    "//sdk/fidl/fuchsia.input.report:fuchsia.input.report_rust",
+    "//sdk/fidl/fuchsia.io:fuchsia.io_rust",
+    "//sdk/fidl/fuchsia.media:fuchsia.media_rust",
+    "//sdk/fidl/fuchsia.media.sounds:fuchsia.media.sounds_rust",
+    "//sdk/fidl/fuchsia.recovery:fuchsia.recovery_rust",
+    "//sdk/fidl/fuchsia.recovery.policy:fuchsia.recovery.policy_rust",
+    "//sdk/fidl/fuchsia.recovery.ui:fuchsia.recovery.ui_rust",
+    "//sdk/fidl/fuchsia.settings:fuchsia.settings_rust",
+    "//sdk/fidl/fuchsia.ui.focus:fuchsia.ui.focus_rust",
+    "//sdk/fidl/fuchsia.ui.input:fuchsia.ui.input_rust",
+    "//sdk/fidl/fuchsia.ui.input.config:fuchsia.ui.input.config_rust",
+    "//sdk/fidl/fuchsia.ui.input3:fuchsia.ui.input3_rust",
+    "//sdk/fidl/fuchsia.ui.keyboard.focus:fuchsia.ui.keyboard.focus_rust",
+    "//sdk/fidl/fuchsia.ui.pointerinjector:fuchsia.ui.pointerinjector_rust",
+    "//sdk/fidl/fuchsia.ui.pointerinjector.configuration:fuchsia.ui.pointerinjector.configuration_rust",
+    "//sdk/fidl/fuchsia.ui.policy:fuchsia.ui.policy_rust",
+    "//sdk/fidl/fuchsia.ui.scenic:fuchsia.ui.scenic_rust",
+    "//sdk/fidl/fuchsia.ui.shortcut:fuchsia.ui.shortcut_rust",
+    "//sdk/fidl/fuchsia.ui.views:fuchsia.ui.views_rust",
+    "//src/lib/async-utils",
+    "//src/lib/diagnostics/inspect/rust",
+    "//src/lib/fdio/rust:fdio",
+    "//src/lib/fidl/rust/fidl",
+    "//src/lib/fuchsia-async",
+    "//src/lib/fuchsia-component",
+    "//src/lib/fuchsia-fs",
+    "//src/lib/icu_data/rust/icu_data",
+    "//src/lib/storage/fuchsia-vfs-watcher",
+    "//src/lib/syslog/rust:syslog",
+    "//src/lib/trace/rust:trace",
+    "//src/lib/ui/fuchsia-scenic",
+    "//src/lib/ui/keymaps",
+    "//src/lib/zircon/rust:fuchsia-zircon",
+    "//third_party/rust_crates:anyhow",
+    "//third_party/rust_crates:async-trait",
+    "//third_party/rust_crates:futures",
+    "//third_party/rust_crates:lazy_static",
+    "//third_party/rust_crates:maplit",
+    "//third_party/rust_crates:rust_icu_sys",
+    "//third_party/rust_crates:rust_icu_unorm2",
+  ]
+
+  test_deps = [
+    "//src/intl:icudtl",
+    "//src/lib/fuchsia",
+    "//src/lib/storage/vfs/rust:vfs",
+    "//src/lib/test_util",
+    "//third_party/rust_crates:assert_matches",
+    "//third_party/rust_crates:pin-utils",
+    "//third_party/rust_crates:pretty_assertions",
+    "//third_party/rust_crates:rand",
+    "//third_party/rust_crates:test-case",
+  ]
+
+  sources = [
+    "src/activity.rs",
+    "src/autorepeater.rs",
+    "src/click_drag_handler.rs",
+    "src/consumer_controls_binding.rs",
+    "src/dead_keys_handler.rs",
+    "src/display_ownership.rs",
+    "src/factory_reset_handler.rs",
+    "src/fake_input_device_binding.rs",
+    "src/fake_input_handler.rs",
+    "src/focus_listener.rs",
+    "src/gestures/click.rs",
+    "src/gestures/gesture_arena.rs",
+    "src/gestures/mod.rs",
+    "src/gestures/motion.rs",
+    "src/gestures/one_finger_drag.rs",
+    "src/gestures/primary_tap.rs",
+    "src/gestures/scroll.rs",
+    "src/gestures/secondary_tap.rs",
+    "src/ime_handler.rs",
+    "src/immersive_mode_shortcut_handler.rs",
+    "src/input_device.rs",
+    "src/input_handler.rs",
+    "src/input_pipeline.rs",
+    "src/inspect_handler.rs",
+    "src/keyboard_binding.rs",
+    "src/keyboard_handler.rs",
+    "src/keymap_handler.rs",
+    "src/lib.rs",
+    "src/media_buttons_handler.rs",
+    "src/modifier_handler.rs",
+    "src/mouse_binding.rs",
+    "src/mouse_config.rs",
+    "src/mouse_injector_handler.rs",
+    "src/pointer_display_scale_handler.rs",
+    "src/pointer_sensor_scale_handler.rs",
+    "src/shortcut_handler.rs",
+    "src/testing_utilities.rs",
+    "src/text_settings_handler.rs",
+    "src/touch_binding.rs",
+    "src/touch_injector_handler.rs",
+    "src/utils.rs",
+  ]
+}
+
+fuchsia_unittest_package("input_pipeline_lib_tests") {
+  deps = [ ":input_pipeline_test" ]
+  test_specs = {
+    log_settings = {
+      max_severity = "ERROR"
+    }
+  }
+}
+
+group("tests") {
+  testonly = true
+  deps = [ ":input_pipeline_lib_tests" ]
+}

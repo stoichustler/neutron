@@ -1,0 +1,12 @@
+# GITIGNORE
+
+tags
+TAGS
+
+prebuilt/
+outR
+compile_commands.json
+rust-project.json
+.jiri_root/
+.fx-build-dir
+.fx-ssh-path

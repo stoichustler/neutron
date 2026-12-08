@@ -1,0 +1,37 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+group("services") {
+  testonly = true
+  deps = [ "//src/media/audio/audio_core" ]
+}
+
+group("tools") {
+  testonly = true
+  deps = [
+    "//src/media/audio/audio_core/mixer/tools:audio_mixer_profiler",
+    "//src/media/audio/audio_core/tools",
+    "//src/media/audio/tools/audio_listener",
+    "//src/media/audio/tools/signal_generator",
+    "//src/media/audio/tools/virtual_audio_util",
+    "//src/media/audio/tools/vol",
+    "//src/media/audio/tools/wav_player",
+    "//src/media/audio/tools/wav_recorder",
+  ]
+}
+
+group("examples") {
+  testonly = true
+  deps = [
+    "//src/media/audio/examples/effects",
+    "//src/media/audio/examples/fx",
+    "//src/media/audio/examples/simple_sine",
+    "//src/media/audio/examples/sync_sine",
+    "//src/media/audio/examples/tones",
+  ]
+}
+
+group("virtual_audio_driver") {
+  public_deps = [ "//src/media/audio/drivers/virtual_audio" ]
+}

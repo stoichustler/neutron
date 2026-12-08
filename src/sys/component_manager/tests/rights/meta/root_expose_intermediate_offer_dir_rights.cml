@@ -1,0 +1,61 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+// Same as a normal offer directory rights except it utilizes the intermediate expose directory.
+{
+    children: [
+        {
+            name: "use_dir_rights",
+            url: "#meta/use_dir_rights.cm",
+        },
+        {
+            name: "intermediate_expose_dir_rights",
+            url: "#meta/intermediate_expose_dir_rights.cm",
+        },
+    ],
+    offer: [
+        {
+            directory: "read_only",
+            from: "#intermediate_expose_dir_rights",
+            to: "#use_dir_rights",
+        },
+        {
+            directory: "read_write",
+            from: "#intermediate_expose_dir_rights",
+            to: "#use_dir_rights",
+        },
+        {
+            directory: "read_write",
+            from: "#intermediate_expose_dir_rights",
+            as: "read_write_dup",
+            to: "#use_dir_rights",
+        },
+        {
+            directory: "read_exec",
+            from: "#intermediate_expose_dir_rights",
+            to: "#use_dir_rights",
+        },
+
+        // This permission is scoped from rw to r when offered to the child.
+        {
+            directory: "read_only_after_scoped",
+            from: "#intermediate_expose_dir_rights",
+            to: "#use_dir_rights",
+            rights: [ "r*" ],
+        },
+        {
+            protocol: "fuchsia.logger.LogSink",
+            from: "parent",
+            to: [
+                "#intermediate_expose_dir_rights",
+                "#use_dir_rights",
+            ],
+        },
+    ],
+    expose: [
+        {
+            protocol: "fidl.test.components.Trigger",
+            from: "#use_dir_rights",
+        },
+    ],
+}

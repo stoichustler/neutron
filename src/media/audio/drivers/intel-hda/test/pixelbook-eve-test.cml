@@ -1,0 +1,33 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [
+        "//sdk/lib/sys/testing/elf_test_runner.shard.cml",
+        "sys/testing/system-test.shard.cml",
+        "syslog/client.shard.cml",
+    ],
+    program: {
+        binary: "bin/pixelbook-eve-test-bin",
+    },
+    use: [
+        {
+            protocol: [ "fuchsia.sysinfo.SysInfo" ],
+        },
+        {
+            directory: "dev-audio-input",
+            rights: [ "r*" ],
+            path: "/dev/class/audio-input",
+        },
+        {
+            directory: "dev-audio-output",
+            rights: [ "r*" ],
+            path: "/dev/class/audio-output",
+        },
+        {
+            directory: "dev-intel-hda",
+            rights: [ "r*" ],
+            path: "/dev/class/intel-hda",
+        },
+    ],
+}

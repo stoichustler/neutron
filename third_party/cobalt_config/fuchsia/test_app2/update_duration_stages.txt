@@ -1,0 +1,4 @@
+DownloadPayload
+VerifyPayload
+ApplyPayload
+VerifyUpdate

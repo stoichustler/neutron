@@ -1,0 +1,25 @@
+# Copyright 2026 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# Shared baseline for Rockchip RK35xx SBCs (RK3566, RK3588, ...).
+#
+# SoC-specific board drivers, clocks, GPIO, and storage are not in tree yet.
+# These boards inherit the generic ARM64 product graph so `fx set` / `make`
+# can configure and compile. QEMU verification should use qemu-arm64; these
+# files exist so PRODUCT.rk3566 / PRODUCT.rk3588 can be selected while the
+# port lands.
+
+import("//boards/arm64.gni")
+
+# Physical hardware, not the QEMU virt machine.
+board_is_emu = false
+board_is_phys = true
+
+# RK platforms boot from vendor U-Boot / SPL, not Gigaboot.
+use_gigaboot = false
+build_uefi_disk = false
+
+# Cortex-A55 is the little cluster on RK3566 (quad A55) and RK3588 (A55+A76).
+# Tune for A55 until a big.LITTLE split is modeled.
+board_configs += [ "//build/config/arm64:cortex-a55" ]

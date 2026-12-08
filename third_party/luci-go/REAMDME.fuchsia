@@ -1,0 +1,9 @@
+Source: https://chromium.googlesource.com/infra/luci/luci-go
+License: Apache 2.0
+
+Modifications:
+- Added README.fuchsia
+- Imported resultdb/proto/v1/test_result.proto
+- Setup proto_library rule for generating .pb.go code from .proto
+- Modified import rules from "go.chromium.org/luci/..." to relative paths from "//third_party/luci-go/..."
+- Remove dependency to "google/api/field_behavior.proto"

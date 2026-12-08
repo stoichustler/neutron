@@ -1,0 +1,70 @@
+// Copyright 2021 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [
+        "//src/sys/test_runners/tmp_storage.shard.cml",
+        "driver_test_realm/meta/client.shard.cml",
+        "driver_test_realm/platform/meta/client.shard.cml",
+        "inspect/client.shard.cml",
+        "syslog/client.shard.cml",
+    ],
+    program: {
+        runner: "elf",
+        binary: "bin/base_resolver_fake_dependencies_bin",
+    },
+    capabilities: [
+        {
+            protocol: [
+                "fuchsia.boot.Arguments",
+                "fuchsia.pkg.PackageCache",
+            ],
+        },
+        {
+            directory: "blob-exec",
+            rights: [ "rx*" ],
+            path: "/blob",
+        },
+        {
+            directory: "pkgfs-packages",
+            rights: [ "rx*" ],
+            path: "/pkgfs-packages",
+        },
+    ],
+    use: [
+        {
+            protocol: [
+                "fuchsia.process.Launcher",
+                "fuchsia.sys.Launcher",
+            ],
+        },
+        {
+            protocol: "fuchsia.kernel.VmexResource",
+            from: "parent",
+            path: "/svc_blobfs/fuchsia.kernel.VmexResource",
+        },
+    ],
+    offer: [
+        {
+            protocol: "fuchsia.logger.LogSink",
+            from: "parent",
+            to: "#platform_driver_test_realm",
+        },
+    ],
+    expose: [
+        {
+            protocol: [
+                "fuchsia.boot.Arguments",
+                "fuchsia.pkg.PackageCache",
+            ],
+            from: "self",
+        },
+        {
+            directory: [
+                "blob-exec",
+                "pkgfs-packages",
+            ],
+            from: "self",
+        },
+    ],
+}

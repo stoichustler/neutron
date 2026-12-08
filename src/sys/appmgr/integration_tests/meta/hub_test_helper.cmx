@@ -1,0 +1,13 @@
+{
+    "include": [
+        "syslog/client.shard.cmx"
+    ],
+    "program": {
+        "binary": "bin/hub_test_helper"
+    },
+    "sandbox": {
+        "features": [
+            "hub"
+        ]
+    }
+}

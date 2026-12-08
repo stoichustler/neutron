@@ -1,0 +1,8 @@
+Name: imgtec-pvr-rgx-km
+Upstream: imgtec.com Rogue_DDK_Linux_REL_1.10@5260539_source_km.tgz
+Version: 1.10@5260539
+License: MIT
+License File: MIT-COPYING
+Description:
+
+The kernel mode driver for the PowerVR RGX GPU.

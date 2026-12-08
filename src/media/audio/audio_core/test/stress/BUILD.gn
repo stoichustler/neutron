@@ -1,0 +1,40 @@
+# Copyright 2020 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/components.gni")
+import("//src/media/audio/audio_core_package_v2.gni")
+import("//src/media/audio/hardware.gni")
+
+executable("audio-core-stress-tests-bin") {
+  sources = [ "loopback_stress_test.cc" ]
+  deps = [
+    "//sdk/fidl/fuchsia.media",
+    "//sdk/lib/media/audio/cpp",
+    "//sdk/lib/syslog/cpp",
+    "//src/lib/fxl/test:gtest_main",
+    "//src/media/audio/audio_core/testing/integration:hermetic_audio_test",
+    "//third_party/googletest:gmock",
+  ]
+  testonly = true
+}
+
+fuchsia_test_component("audio-core-stress-tests-component") {
+  component_name = "audio-core-stress-tests"
+  manifest = "meta/audio-core-stress-tests.cml"
+  deps = [ ":audio-core-stress-tests-bin" ]
+}
+
+audio_core_test_package("audio-core-stress-tests") {
+  audio_core_manifest_shards = [
+    "//src/media/audio/audio_core/meta/audio_core.shard.for_integration_tests.cml",
+    "//src/media/audio/audio_core/meta/audio_core.shard.ultrasound.cml",
+  ]
+  test_components = [ ":audio-core-stress-tests-component" ]
+  test_specs = {
+    log_settings = {
+      max_severity = "ERROR"
+    }
+    environments = hardware_envs
+  }
+}

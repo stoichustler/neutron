@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <packages>
+    <!-- Chrome browser -->
+    <package name="chromium/fuchsia/chrome/amd64/chrome"
+             version="version:106.0.5239.0"
+             path="prebuilt/third_party/chrome_latest/arch/x64"/>
+  </packages>
+</manifest>

@@ -1,0 +1,8 @@
+Name: Verified Boot Reference
+License: BSD
+License File: LICENSE
+Upstream Git: https://chromium.googlesource.com/chromiumos/platform/vboot_reference/
+Description:
+
+This directory contains a reference implementation for Chrome OS
+verified boot in firmware.

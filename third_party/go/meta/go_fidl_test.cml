@@ -1,0 +1,19 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [ "//src/sys/test_runners/gotests/default.shard.cml" ],
+    program: {
+        binary: "test/go_fidl_test",
+        args: [
+            "--test.timeout",
+            "2m",
+        ],
+    },
+    use: [
+        {
+            storage: "data",
+            path: "/data",
+        },
+    ],
+}

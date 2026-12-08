@@ -1,0 +1,55 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+#
+
+import("//build/components.gni")
+import("//build/rust/rustc_test.gni")
+
+group("account_manager_integration") {
+  testonly = true
+  deps = [ ":account_manager_integration_test" ]
+}
+
+rustc_test("test") {
+  name = "account_manager_integration_test"
+  edition = "2021"
+
+  source_root = "tests/lib.rs"
+
+  deps = [
+    "//sdk/fidl/fuchsia.identity.account:fuchsia.identity.account_rust",
+    "//sdk/fidl/fuchsia.logger:fuchsia.logger_rust",
+    "//sdk/fidl/fuchsia.stash:fuchsia.stash_rust",
+    "//sdk/fidl/fuchsia.sys2:fuchsia.sys2_rust",
+    "//sdk/fidl/fuchsia.tracing.provider:fuchsia.tracing.provider_rust",
+    "//src/lib/fidl/rust/fidl",
+    "//src/lib/fuchsia-async",
+    "//src/lib/fuchsia-component-test",
+    "//src/lib/zircon/rust:fuchsia-zircon",
+    "//third_party/rust_crates:anyhow",
+    "//third_party/rust_crates:futures",
+  ]
+
+  sources = [
+    "tests/account.rs",
+    "tests/lib.rs",
+  ]
+}
+
+fuchsia_test_component("account_manager_integration_test_component") {
+  deps = [ ":test" ]
+  manifest = "meta/account_manager_integration_test.cml"
+}
+
+fuchsia_test_package("account_manager_integration_test") {
+  deps = [
+    "//src/identity/bin/account_handler:account_handler_cmp",
+    "//src/identity/bin/account_handler:account_handler_ephemeral",
+    "//src/identity/bin/account_manager:account_manager_component",
+    "//src/identity/bin/dev_authenticator:dev_authenticator_always_fail_authentication",
+    "//src/identity/bin/dev_authenticator:dev_authenticator_always_succeed",
+    "//src/sys/stash:stash_v2",
+  ]
+  test_components = [ ":account_manager_integration_test_component" ]
+}

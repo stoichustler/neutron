@@ -1,0 +1,32 @@
+Name: BCMDHD
+URL: https://www.broadcom.com
+Version: 1.363.59.144.bsd
+License: BSD
+License File: LICENSE
+Local Modifications:
+
+* fxrev.dev/401313
+  * Added Broadcom to AUTHORS
+  * Added LICENSE
+  * Added README.fuchsia
+  * Added stub README.md with name and short description
+* fxrev.dev/401994
+  * Extracted cross-driver (bcmdhd/brcmfmac) symbols into crossdriver/dhd.h
+  * Extracted cross-driver (bcmdhd/brcmfmac) symbols into crossdriver/bcmwifi_channels.h
+  * Added crossdriver/BUILD.gn
+* fxrev.dev/427094
+  * Extracted additional cross-driver (bcmdhd/brcmfmac) symbols into crossdriver/bcmwifi_channels.cc
+* fxrev.dev/428360
+  * Extracted eventmsgs_ext structure and related definitions into crossdriver/wlioctl.h
+* fxrev.dev/469614
+  * Extracted WMM structs and definitions into crossdriver/include/proto/802.11.h
+* fxrev.dev/470565
+  * Add include/proto/802.11.h to source_set
+* fxrev.dev/483877
+  * Extracted ratespec parsing logic into crossdriver/dhd.h, crossdriver/dhd.cc, and
+    crossdriver/include/devctrl_if/wlioctl_defs.h
+
+Description:
+
+Broadcom Dongle Host Driver (DHD) for 802.11 wireless networking.
+

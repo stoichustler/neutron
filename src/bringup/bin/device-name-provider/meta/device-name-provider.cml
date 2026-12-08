@@ -1,0 +1,37 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [ "syslog/client.shard.cml" ],
+    program: {
+        runner: "elf",
+        binary: "bin/device-name-provider",
+    },
+    capabilities: [
+        { protocol: "fuchsia.device.NameProvider" },
+    ],
+    use: [
+        // For ethernet device access.
+        {
+            directory: "dev-class-ethernet",
+            rights: [ "rw*" ],
+            path: "/dev/class/ethernet",
+        },
+
+        // For network device access.
+        {
+            directory: "dev-class-network",
+            rights: [ "rw*" ],
+            path: "/dev/class/network",
+        },
+        {
+            protocol: [ "fuchsia.boot.Arguments" ],
+        },
+    ],
+    expose: [
+        {
+            protocol: "fuchsia.device.NameProvider",
+            from: "self",
+        },
+    ],
+}

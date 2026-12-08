@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <packages>
+    <!-- web_engine amd64 / x64 implementation -->
+    <package name="chromium/fuchsia/web_engine/amd64/web_engine"
+             version="version:104.0.5112.85"
+             path="prebuilt/third_party/web_engine/arch/x64"/>
+    <!-- web_engine arm64 / aarch64 implementation -->
+    <package name="chromium/fuchsia/web_engine/arm64/web_engine"
+             version="version:104.0.5112.85"
+             path="prebuilt/third_party/web_engine/arch/arm64"/>
+    <!-- web_runner amd64 / x64 implementation -->
+    <package name="chromium/fuchsia/web_engine/amd64/web_runner"
+             version="version:104.0.5112.85"
+             path="prebuilt/third_party/web_runner/arch/x64"/>
+    <!-- web_runner arm64 / aarch64 implementation -->
+    <package name="chromium/fuchsia/web_engine/arm64/web_runner"
+             version="version:104.0.5112.85"
+             path="prebuilt/third_party/web_runner/arch/arm64"/>
+    <!-- web_engine_shell amd64 / x64 implementation -->
+    <package name="chromium/fuchsia/web_engine/amd64/web_engine_shell"
+             version="version:104.0.5112.85"
+             path="prebuilt/third_party/web_engine_shell/arch/x64"/>
+    <!-- web_engine_shell arm64 / aarch64 implementation -->
+    <package name="chromium/fuchsia/web_engine/arm64/web_engine_shell"
+             version="version:104.0.5112.85"
+             path="prebuilt/third_party/web_engine_shell/arch/arm64"/>
+    <!-- cast_runner amd64 / x64 implementation -->
+    <package name="chromium/fuchsia/web_engine/amd64/cast_runner"
+             version="version:104.0.5112.85"
+             path="prebuilt/third_party/cast_runner/arch/x64"/>
+    <!-- cast_runner arm64 / aarch64 implementation -->
+    <package name="chromium/fuchsia/web_engine/arm64/cast_runner"
+             version="version:104.0.5112.85"
+             path="prebuilt/third_party/cast_runner/arch/arm64"/>
+    <!-- Chromium amd64 / x64 tests -->
+    <package name="chromium/fuchsia/web_engine/amd64/tests"
+             version="version:104.0.5112.85"
+             path="prebuilt/third_party/web_engine_tests/arch/x64"/>
+    <!-- Chromium arm64 / aarch64 tests -->
+    <package name="chromium/fuchsia/web_engine/arm64/tests"
+             version="version:104.0.5112.85"
+             path="prebuilt/third_party/web_engine_tests/arch/arm64"/>
+    <!-- Chromedriver
+    TODO(fxbug.dev/10097): The restriction to linux only is temporary; mac is
+    not currently supported.  -->
+    <package name="chromium/fuchsia/host_tools/linux/amd64/chromedriver"
+             version="version:104.0.5112.85"
+             platforms="linux-amd64"
+             path="prebuilt/third_party/chromedriver/{{.OS}}-{{.Arch}}"/>
+    <!-- Debug symbols
+    A debug symbol package is expected to contain one to many .build-id
+    directories compressed and archived into .tar.bz2 files.
+    Download paths must be of the form //prebuilt/build_ids/<target cpu>/<name>
+    -->
+    <package name="chromium/fuchsia/web_engine/amd64/debug-symbols"
+             version="version:104.0.5112.85"
+             path="prebuilt/stable/.build-id"
+             attributes="debug-symbols,debug-symbols-x64,debug-symbols-chromium"/>
+    <package name="chromium/fuchsia/web_engine/arm64/debug-symbols"
+             version="version:104.0.5112.85"
+             path="prebuilt/stable/.build-id"
+             attributes="debug-symbols,debug-symbols-arm64,debug-symbols-chromium"/>
+  </packages>
+</manifest>

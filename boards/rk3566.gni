@@ -1,0 +1,12 @@
+# Copyright 2026 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+#
+# Rockchip RK3566 (quad Cortex-A55) SBC placeholder.
+# Add platform-bus / clock / GPIO / SDMMC / USB / display drivers under
+# //src/devices/board/drivers/rk3566 before this will boot on hardware.
+
+import("//boards/common/rockchip.gni")
+
+board_name = "rk3566"
+board_description = "Rockchip RK3566 SBC (WIP; generic ARM64 graph until SoC drivers land)"

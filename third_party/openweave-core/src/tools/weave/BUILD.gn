@@ -1,0 +1,31 @@
+source_set("lib") {
+  sources = [
+    "CertUtils.cpp",
+    "Cmd_ConvertCert.cpp",
+    "Cmd_ConvertKey.cpp",
+    "Cmd_ConvertProvisioningData.cpp",
+    "Cmd_GenCACert.cpp",
+    "Cmd_GenCodeSigningCert.cpp",
+    "Cmd_GenDeviceCert.cpp",
+    "Cmd_GenGeneralCert.cpp",
+    "Cmd_GenProvisioningData.cpp",
+    "Cmd_GenServiceEndpointCert.cpp",
+    "Cmd_MakeAccessToken.cpp",
+    "Cmd_MakeServiceConfig.cpp",
+    "Cmd_PrintCert.cpp",
+    "Cmd_PrintSig.cpp",
+    "Cmd_PrintTLV.cpp",
+    "Cmd_ResignCert.cpp",
+    "Cmd_ValidateCert.cpp",
+    "GeneralUtils.cpp",
+    "KeyUtils.cpp",
+    "weave-tool.h",
+  ]
+
+  configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
+  deps = [
+    "//third_party/openweave-core/src/lib/core:WeaveCore",
+    "//third_party/openweave-core/src/lib/support:WeaveSupport",
+  ]
+  include_dirs = [ "//third_party/openweave-core/build/config/fuchsia" ]
+}

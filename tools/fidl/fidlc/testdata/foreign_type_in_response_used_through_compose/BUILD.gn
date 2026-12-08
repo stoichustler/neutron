@@ -1,0 +1,29 @@
+# Copyright 2020 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/fidl/fidl.gni")
+
+fidl("test.foreigntypeinresponseusedthroughcompose") {
+  testonly = true
+  sources = [ "top.test.fidl" ]
+  experimental_flags = [ "output_index_json" ]
+  public_deps = [
+    ":test.bottom",
+    ":test.middle",
+  ]
+  golden_fuzzer = true
+}
+
+fidl("test.middle") {
+  testonly = true
+  sources = [ "middle.test.fidl" ]
+  public_deps = [ ":test.bottom" ]
+  golden_fuzzer = true
+}
+
+fidl("test.bottom") {
+  testonly = true
+  sources = [ "bottom.test.fidl" ]
+  golden_fuzzer = true
+}

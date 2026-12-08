@@ -1,0 +1,19 @@
+# Copyright 2021 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//tools/cmc/build/expect_includes.gni")
+
+group("tests") {
+  testonly = true
+
+  deps = [
+    "android:tests",
+    "chromiumos:tests",
+  ]
+}
+
+# Tests that use starnix_test_runner should depend on this.
+expect_includes("starnix_test") {
+  includes = [ "starnix_test.shard.cml" ]
+}

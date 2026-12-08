@@ -1,0 +1,8 @@
+Name: expat
+URL: https://libexpat.github.io/
+License: MIT
+License File: expat/COPYING
+Upstream Git: https://github.com/libexpat/libexpat
+Description:
+
+A stream-oriented XML parser library.

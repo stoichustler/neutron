@@ -1,0 +1,15 @@
+Name: MarkupSafe
+URL: https://pypi.python.org/packages/98/cf/197c3b0f73224b84eb419a967f87565bcc0b0c1147012397e6bd2d45e253/MarkupSafe-0.18.tar.gz
+License: BSD
+License File: LICENSE
+Description:
+
+MarkupSafe is a library for Python that implements a unicode string that
+is aware of HTML escaping rules and can be used to implement automatic
+string escaping. It is used by Jinja 2, the Mako templating engine, the
+Pylons web framework and many more.
+
+Local Modifications:
+Added README.fuchsia.
+Added py_srcs.gni.
+Added BUILD.gn.

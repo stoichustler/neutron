@@ -1,0 +1,5 @@
+{
+    "include": [
+        "//src/ui/bin/root_presenter/meta/root_presenter_base.cmx"
+    ]
+}

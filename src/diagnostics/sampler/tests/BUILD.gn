@@ -1,0 +1,112 @@
+# Copyright 2021 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/components.gni")
+import("//build/rust/rustc_library.gni")
+
+# Test binary responsible for readings
+# and validating all client configurations
+# listed in the "production sampler" sampler_configuration.
+rustc_test("config-validation") {
+  edition = "2021"
+  testonly = true
+  name = "config_validation_test"
+  deps = [
+    "//src/diagnostics/lib/sampler-config",
+    "//src/lib/fuchsia",
+  ]
+
+  source_root = "config_validation.rs"
+  sources = [ "config_validation.rs" ]
+}
+
+# Test component for config validation.
+fuchsia_unittest_component("config-validation-test") {
+  deps = [ ":config-validation" ]
+}
+
+# Integration test binary for sampler service.
+rustc_test("integration-bin") {
+  edition = "2021"
+  testonly = true
+  name = "sampler_integration_test"
+  deps = [
+    "//sdk/fidl/fuchsia.component:fuchsia.component_rust",
+    "//sdk/fidl/fuchsia.hardware.power.statecontrol:fuchsia.hardware.power.statecontrol_rust",
+    "//sdk/fidl/fuchsia.metrics:fuchsia.metrics_rust",
+    "//sdk/fidl/fuchsia.metrics.test:fuchsia.metrics.test_rust",
+    "//src/diagnostics/sampler/tests/fidl:fuchsia.mockrebootcontroller_rust",
+    "//src/diagnostics/sampler/tests/fidl:fuchsia.samplertestcontroller_rust",
+    "//src/lib/diagnostics/reader/rust",
+    "//src/lib/fuchsia",
+    "//src/lib/fuchsia-async",
+    "//src/lib/fuchsia-component",
+    "//src/lib/fuchsia-component-test",
+    "//third_party/rust_crates:anyhow",
+    "//third_party/rust_crates:futures",
+  ]
+
+  source_root = "lib.rs"
+
+  sources = [
+    "lib.rs",
+    "mocks.rs",
+    "test_topology.rs",
+    "utils.rs",
+  ]
+}
+
+fuchsia_unittest_component("sampler-integration-test") {
+  manifest = "meta/integration-test.cml"
+  deps = [ ":integration-bin" ]
+}
+
+fuchsia_structured_config_values("sampler-test-config") {
+  values_source = "component_configs/integration-test.json5"
+  component_name = "sampler"
+  cm_label = "//src/diagnostics/sampler:sampler-manifest"
+}
+
+resource("validation-sampler-resources") {
+  sources = [
+    "configs/reboot_required_config.json",
+    "configs/test_config.json",
+  ]
+  outputs = [ "data/config/metrics/any_name/{{source_file_part}}" ]
+}
+
+resource("validation-fire-components") {
+  sources = [ "configs/components.json5" ]
+  outputs = [ "data/config/fire/any_name/{{source_file_part}}" ]
+}
+
+resource("validation-fire-projects") {
+  sources = [
+    "configs/fire_1.json5",
+    "configs/fire_2.json5",
+  ]
+  outputs = [ "data/config/fire/any_name/projects/{{source_file_part}}" ]
+}
+
+fuchsia_test_package("sampler-integration-tests") {
+  test_components = [
+    ":config-validation-test",
+    ":sampler-integration-test",
+  ]
+  deps = [
+    ":sampler-test-config",
+    ":validation-fire-components",
+    ":validation-fire-projects",
+    ":validation-sampler-resources",
+    "//src/cobalt/bin/testing/mock_cobalt:component_v2",
+    "//src/diagnostics/archivist:archivist-for-embedding-v2",
+    "//src/diagnostics/sampler:sampler-component",
+    "//src/diagnostics/sampler/tests/test_component:single_counter_test_component",
+  ]
+}
+
+group("tests") {
+  testonly = true
+  deps = [ ":sampler-integration-tests" ]
+}

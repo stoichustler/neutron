@@ -1,0 +1,392 @@
+# Copyright 2016 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/components.gni")
+import("//src/ui/build_args.gni")
+
+executable("basemgr_bin") {
+  output_name = "basemgr"
+  sources = [ "main.cc" ]
+
+  if (use_scene_manager_as_scene_owner) {
+    defines = [ "USE_SCENE_MANAGER" ]
+  }
+
+  deps = [
+    ":basemgr_impl",
+    ":lib",
+    "//sdk/fidl/fuchsia.hardware.power.statecontrol",
+    "//sdk/fidl/fuchsia.modular.internal",
+    "//sdk/fidl/fuchsia.session",
+    "//sdk/fidl/fuchsia.ui.scenic",
+    "//sdk/lib/fdio",
+    "//sdk/lib/sys/cpp",
+    "//sdk/lib/syslog/cpp",
+    "//src/lib/files",
+    "//src/lib/fxl",
+    "//src/modular/bin/basemgr/cobalt",
+    "//src/modular/lib/modular_config",
+    "//zircon/system/ulib/async-loop:async-loop-cpp",
+    "//zircon/system/ulib/async-loop:async-loop-default",
+    "//zircon/system/ulib/trace-provider",
+  ]
+}
+
+source_set("basemgr_impl") {
+  sources = [
+    "basemgr_impl.cc",
+    "basemgr_impl.h",
+  ]
+
+  public_deps = [
+    ":lib",
+    "//sdk/fidl/fuchsia.hardware.power.statecontrol",
+    "//sdk/fidl/fuchsia.modular",
+    "//sdk/fidl/fuchsia.modular.internal",
+    "//sdk/fidl/fuchsia.modular.session",
+    "//sdk/fidl/fuchsia.process.lifecycle",
+    "//sdk/fidl/fuchsia.session",
+    "//sdk/fidl/fuchsia.session.scene",
+    "//sdk/fidl/fuchsia.sys",
+    "//sdk/fidl/fuchsia.ui.policy",
+    "//sdk/lib/fit",
+    "//sdk/lib/fit-promise",
+    "//src/modular/lib/async/cpp:future",
+    "//src/modular/lib/common:teardown",
+    "//src/modular/lib/modular_config:modular_config_accessor",
+  ]
+
+  deps = [
+    "//src/lib/fostr/fidl/fuchsia.session",
+    "//src/modular/bin/basemgr/cobalt",
+    "//src/modular/lib/fidl:clone",
+    "//src/modular/lib/modular_config",
+    "//src/modular/lib/modular_config:modular_config_constants",
+  ]
+}
+
+fuchsia_component("component_v1") {
+  component_name = "basemgr"
+  manifest = "meta/basemgr.cmx"
+  deps = [ ":basemgr_bin" ]
+}
+
+fuchsia_component("component_v2") {
+  component_name = "basemgr"
+  manifest = "meta/basemgr.cml"
+  deps = [ ":basemgr_bin" ]
+}
+
+fuchsia_component("basemgr-for-testing-v1-to-v2") {
+  manifest = "meta/basemgr-for-testing-v1-to-v2.cml"
+  deps = [ ":basemgr_bin" ]
+}
+
+fuchsia_package("basemgr") {
+  deps = [
+    ":component_v1",
+    ":component_v2",
+  ]
+}
+
+source_set("bounded_inspect_list_node") {
+  sources = [
+    "bounded_inspect_list_node.cc",
+    "bounded_inspect_list_node.h",
+  ]
+
+  deps = [ "//src/lib/fxl" ]
+
+  public_deps = [ "//sdk/lib/sys/inspect/cpp" ]
+}
+
+source_set("lib") {
+  sources = [
+    "child_listener.cc",
+    "child_listener.h",
+    "inspector.cc",
+    "inspector.h",
+    "reboot_rate_limiter.cc",
+    "reboot_rate_limiter.h",
+    "session_context_impl.cc",
+    "session_context_impl.h",
+    "session_provider.cc",
+    "session_provider.h",
+    "sessions.cc",
+    "sessions.h",
+  ]
+
+  deps = [
+    "//sdk/fidl/fuchsia.hardware.power.statecontrol",
+    "//sdk/fidl/fuchsia.session",
+    "//src/lib/files",
+    "//src/lib/fsl",
+    "//src/modular/bin/basemgr/cobalt",
+    "//src/modular/lib/common:async_holder",
+    "//src/modular/lib/common:teardown",
+    "//src/modular/lib/fidl:clone",
+    "//src/modular/lib/modular_config",
+    "//src/modular/lib/modular_config:modular_config_accessor",
+    "//src/modular/lib/pseudo_dir:pseudo_dir_utils",
+  ]
+
+  public_deps = [
+    ":bounded_inspect_list_node",
+    "//sdk/fidl/fuchsia.component",
+    "//sdk/fidl/fuchsia.modular",
+    "//sdk/fidl/fuchsia.modular.internal",
+    "//sdk/fidl/fuchsia.modular.session",
+    "//sdk/fidl/fuchsia.sys",
+    "//sdk/fidl/fuchsia.ui.input",
+    "//sdk/fidl/fuchsia.ui.policy",
+    "//sdk/fidl/fuchsia.ui.views",
+    "//sdk/lib/sys/cpp",
+    "//sdk/lib/sys/inspect/cpp",
+    "//sdk/lib/ui/scenic/cpp",
+    "//src/modular/lib/async/cpp:future",
+    "//src/modular/lib/fidl:app_client",
+    "//src/modular/lib/fidl:environment",
+    "//zircon/system/ulib/zx",
+  ]
+}
+
+executable("session_context_impl_unittest") {
+  testonly = true
+
+  sources = [ "session_context_impl_unittest.cc" ]
+
+  deps = [
+    ":lib",
+    "//sdk/lib/sys/cpp",
+    "//sdk/lib/sys/cpp/testing:integration_fixture",
+    "//sdk/lib/sys/cpp/testing:unit",
+    "//sdk/lib/ui/scenic/cpp",
+    "//src/lib/files",
+    "//src/lib/fsl",
+    "//src/lib/fxl/test:gtest_main",
+    "//src/lib/testing/loop_fixture",
+    "//src/modular/lib/modular_config",
+    "//src/modular/lib/modular_config:modular_config_accessor",
+  ]
+}
+
+fuchsia_unittest_component("session-context-impl-unittest") {
+  manifest = "meta/session_context_impl_unittest.cml"
+  deps = [ ":session_context_impl_unittest" ]
+}
+
+source_set("basemgr_impl_test_fixture") {
+  testonly = true
+  sources = [
+    "basemgr_impl_test_fixture.cc",
+    "basemgr_impl_test_fixture.h",
+  ]
+  public_deps = [
+    ":basemgr_impl",
+    "//sdk/fidl/fuchsia.modular.internal",
+    "//sdk/lib/sys/cpp/testing:unit",
+    "//src/lib/fsl",
+    "//src/lib/fxl/test:gtest_main",
+    "//src/lib/testing/loop_fixture",
+    "//src/modular/lib/modular_config",
+    "//src/modular/lib/modular_config:modular_config_accessor",
+    "//src/modular/lib/pseudo_dir:pseudo_dir",
+    "//src/modular/tests:fuchsia.testing.modular",
+  ]
+}
+
+executable("basemgr_impl_unittest") {
+  testonly = true
+  sources = [ "basemgr_impl_unittest.cc" ]
+  deps = [
+    ":basemgr_impl_test_fixture",
+    "//src/lib/files",
+  ]
+}
+
+executable("basemgr_v2_to_v1_unittest") {
+  testonly = true
+  sources = [ "basemgr_v2_to_v1_unittest.cc" ]
+  deps = [
+    ":basemgr_impl_test_fixture",
+  ]
+}
+
+fuchsia_unittest_component("basemgr-impl-unittest") {
+  manifest = "meta/basemgr-impl-unittest.cml"
+  deps = [ ":basemgr_impl_unittest" ]
+}
+
+fuchsia_unittest_component("basemgr-v2-to-v1-unittest") {
+  manifest = "meta/basemgr-v2-to-v1-unittest.cml"
+  deps = [ ":basemgr_v2_to_v1_unittest" ]
+}
+
+executable("session_provider_unittest") {
+  testonly = true
+  sources = [ "session_provider_unittest.cc" ]
+  deps = [
+    ":lib",
+    "//sdk/fidl/fuchsia.hardware.power.statecontrol",
+    "//sdk/lib/sys/cpp/testing:unit",
+    "//src/lib/files",
+    "//src/lib/fxl/test:gtest_main",
+    "//src/lib/testing/loop_fixture:gtest",
+  ]
+}
+
+fuchsia_unittest_component("session-provider-unittest") {
+  manifest = "meta/session-provider-unittest.cml"
+  deps = [ ":session_provider_unittest" ]
+}
+
+executable("reboot_rate_limiter_unittest") {
+  testonly = true
+  sources = [ "reboot_rate_limiter_unittest.cc" ]
+  deps = [
+    ":lib",
+    "//sdk/lib/sys/cpp/testing:unit",
+    "//src/lib/files",
+    "//src/lib/fxl/test:gtest_main",
+  ]
+}
+
+fuchsia_unittest_component("reboot-rate-limiter-unittest") {
+  manifest = "meta/reboot-rate-limiter-unittest.cml"
+  deps = [ ":reboot_rate_limiter_unittest" ]
+}
+
+rustc_test("basemgr_v1_to_v2_test_realm_bin") {
+  edition = "2021"
+  name = "basemgr_v1_to_v2_test_realm"
+  source_root = "basemgr_v1_to_v2_test_realm.rs"
+  deps = [
+    "//sdk/fidl/fuchsia.hardware.power.statecontrol:fuchsia.hardware.power.statecontrol_rust",
+    "//sdk/fidl/fuchsia.io:fuchsia.io_rust",
+    "//sdk/fidl/fuchsia.logger:fuchsia.logger_rust",
+    "//sdk/fidl/fuchsia.metrics:fuchsia.metrics_rust",
+    "//sdk/fidl/fuchsia.modular:fuchsia.modular_rust",
+    "//sdk/fidl/fuchsia.session:fuchsia.session_rust",
+    "//sdk/fidl/fuchsia.sys:fuchsia.sys_rust",
+    "//sdk/fidl/fuchsia.tracing.provider:fuchsia.tracing.provider_rust",
+    "//sdk/fidl/fuchsia.ui.policy:fuchsia.ui.policy_rust",
+    "//src/lib/fidl/rust/fidl",
+    "//src/lib/fuchsia",
+    "//src/lib/fuchsia-component",
+    "//src/lib/fuchsia-component-test",
+    "//src/lib/storage/vfs/rust:vfs",
+    "//src/sys/lib/component-events",
+    "//third_party/rust_crates:anyhow",
+    "//third_party/rust_crates:futures",
+    "//third_party/rust_crates:tracing",
+  ]
+  sources = [ "basemgr_v1_to_v2_test_realm.rs" ]
+}
+
+fuchsia_component("basemgr-v1-to-v2-test-realm") {
+  testonly = true
+  manifest = "meta/basemgr_v1_to_v2_test_realm.cml"
+  deps = [ ":basemgr_v1_to_v2_test_realm_bin" ]
+}
+
+executable("basemgr_non_hermetic_test") {
+  testonly = true
+
+  sources = [ "basemgr_non_hermetic_test.cc" ]
+
+  deps = [
+    ":basemgr_bin",
+    "//sdk/fidl/fuchsia.metrics",
+    "//sdk/fidl/fuchsia.modular.session",
+    "//sdk/fidl/fuchsia.process.lifecycle",
+    "//sdk/fidl/fuchsia.sys",
+    "//sdk/fidl/fuchsia.ui.policy",
+    "//sdk/lib/sys/cpp/testing:integration_fixture",
+    "//src/cobalt/bin/testing/mock_cobalt",
+    "//src/lib/fxl/test:gtest_main",
+    "//src/modular/lib/modular_config",
+    "//src/ui/scenic/lib/scenic:scenic",
+    "//third_party/googletest:gtest",
+  ]
+}
+
+fuchsia_unittest_component("basemgr-non-hermetic-test") {
+  manifest = "meta/basemgr_non_hermetic_test.cml"
+  deps = [ ":basemgr_non_hermetic_test" ]
+}
+
+executable("bounded_inspect_list_node_unittest") {
+  testonly = true
+
+  sources = [ "bounded_inspect_list_node_unittest.cc" ]
+
+  deps = [
+    ":bounded_inspect_list_node",
+    "//sdk/lib/inspect/testing/cpp",
+    "//src/lib/fxl/test:gtest_main",
+    "//third_party/googletest:gtest",
+  ]
+}
+
+fuchsia_unittest_component("bounded-inspect-list-node-unittest") {
+  deps = [ ":bounded_inspect_list_node_unittest" ]
+}
+
+executable("inspector_unittest") {
+  testonly = true
+
+  sources = [ "inspector_unittest.cc" ]
+
+  deps = [
+    ":lib",
+    "//sdk/lib/inspect/testing/cpp",
+    "//src/lib/fxl/test:gtest_main",
+    "//third_party/googletest:gtest",
+    "//third_party/rapidjson",
+  ]
+}
+
+fuchsia_component("v1_echo_server_component") {
+  component_name = "v1-echo-server"
+  testonly = true
+  manifest = "meta/v1-echo-server.cmx"
+  deps = []
+}
+
+group("v2_echo_server_component") {
+  testonly = true
+  deps = []
+}
+
+fuchsia_unittest_component("basemgr-inspector-unittest") {
+  deps = [ ":inspector_unittest" ]
+}
+
+fuchsia_test_package("basemgr_unittests") {
+  test_components = [
+    ":basemgr-impl-unittest",
+    ":basemgr-v1-to-v2-test-realm",
+    ":basemgr-v2-to-v1-unittest",
+    ":basemgr-non-hermetic-test",
+    ":session-context-impl-unittest",
+    ":bounded-inspect-list-node-unittest",
+    ":basemgr-inspector-unittest",
+    ":reboot-rate-limiter-unittest",
+    ":session-provider-unittest",
+  ]
+  deps = [
+    ":v1_echo_server_component",
+    ":v2_echo_server_component",
+    "//src/cobalt/bin/testing/mock_cobalt:component_v2",
+    "//src/modular/bin/basemgr:basemgr-for-testing-v1-to-v2",
+    "//src/modular/bin/sessionmgr",
+    "//src/modular/bin/sessionmgr:dev_session_shell_component",
+  ]
+  test_specs = {
+    # session_context_impl_unittest exercises crash handling that logs an ERROR.
+    log_settings = {
+      max_severity = "ERROR"
+    }
+  }
+}

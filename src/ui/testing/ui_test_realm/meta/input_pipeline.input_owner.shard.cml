@@ -1,0 +1,60 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [ "//src/ui/testing/ui_test_realm/meta/text_manager.shard.cml" ],
+    children: [
+        {
+            name: "input-pipeline",
+            url: "#meta/input-pipeline.cm",
+        },
+        {
+            name: "input-helper",
+            url: "#meta/input-helper.cm",
+        },
+    ],
+    offer: [
+        {
+            protocol: [
+                "fuchsia.ui.pointerinjector.Registry",
+                "fuchsia.ui.scenic.Scenic",
+            ],
+            from: "#scenic",
+            to: [ "#input-pipeline" ],
+        },
+        {
+            // Input pipeline will only ever be used with root presenter.
+            protocol: [ "fuchsia.ui.pointerinjector.configuration.Setup" ],
+            from: "#root-presenter",
+            to: [ "#input-pipeline" ],
+        },
+        {
+            protocol: [ "fuchsia.ui.keyboard.focus.Controller" ],
+            from: "#text-manager",
+            to: [ "#root-presenter" ],
+        },
+        {
+            protocol: [ "fuchsia.input.injection.InputDeviceRegistry" ],
+            from: "#input-pipeline",
+            to: [ "#input-helper" ],
+        },
+        {
+            protocol: [ "fuchsia.logger.LogSink" ],
+            from: "parent",
+            to: [ "#input-helper" ],
+        },
+    ],
+    expose: [
+        {
+            protocol: [
+                "fuchsia.input.injection.InputDeviceRegistry",
+                "fuchsia.ui.policy.DeviceListenerRegistry",
+            ],
+            from: "#input-pipeline",
+        },
+        {
+            protocol: [ "fuchsia.ui.test.input.Registry" ],
+            from: "#input-helper",
+        },
+    ],
+}

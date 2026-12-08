@@ -1,0 +1,145 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "utils.h"
+
+#include <fuchsia/hardware/ethernet/c/banjo.h>
+#include <fuchsia/hardware/wlan/associnfo/c/banjo.h>
+#include <fuchsia/hardware/wlan/softmac/c/banjo.h>
+#include <fuchsia/hardware/wlanphyimpl/c/banjo.h>
+#include <fuchsia/wlan/common/c/banjo.h>
+#include <fuchsia/wlan/common/cpp/fidl.h>
+#include <fuchsia/wlan/device/cpp/fidl.h>
+#include <fuchsia/wlan/internal/cpp/fidl.h>
+#include <lib/ddk/debug.h>
+
+#include <wlan/common/band.h>
+#include <wlan/common/channel.h>
+#include <wlan/common/element.h>
+#include <wlan/common/parse_element.h>
+#include <wlan/common/phy.h>
+
+namespace wlan {
+
+namespace wlan_common = ::fuchsia::wlan::common;
+namespace wlan_device = ::fuchsia::wlan::device;
+namespace wlan_internal = ::fuchsia::wlan::internal;
+namespace wlan_tap = ::fuchsia::wlan::tap;
+
+void FillSupportedPhys(
+    wlan_phy_type_t out_supported_phys_list[fuchsia_wlan_common_MAX_SUPPORTED_PHY_TYPES],
+    uint8_t* out_supported_phys_count, const ::std::vector<wlan_common::WlanPhyType>& phys) {
+  *out_supported_phys_count = 0;
+  for (auto sp : phys) {
+    out_supported_phys_list[*out_supported_phys_count] = common::FromFidl(sp);
+    ++*out_supported_phys_count;
+  }
+}
+
+wlan_mac_role_t ConvertMacRole(wlan_common::WlanMacRole role) {
+  switch (role) {
+    case wlan_common::WlanMacRole::AP:
+      return WLAN_MAC_ROLE_AP;
+    case wlan_common::WlanMacRole::CLIENT:
+      return WLAN_MAC_ROLE_CLIENT;
+    case wlan_common::WlanMacRole::MESH:
+      return WLAN_MAC_ROLE_MESH;
+  }
+}
+
+wlan_common::WlanMacRole ConvertMacRole(uint16_t role) {
+  switch (role) {
+    case WLAN_MAC_ROLE_AP:
+      return wlan_common::WlanMacRole::AP;
+    case WLAN_MAC_ROLE_CLIENT:
+      return wlan_common::WlanMacRole::CLIENT;
+    case WLAN_MAC_ROLE_MESH:
+      return wlan_common::WlanMacRole::MESH;
+  }
+  ZX_ASSERT(0);
+}
+
+void ConvertBandInfoToCapability(const wlan_device::BandInfo& in,
+                                 wlan_softmac_band_capability_t* out) {
+  memset(out, 0, sizeof(*out));
+  out->band = wlan::common::FromFidl(in.band);
+
+  if (in.ht_caps != nullptr) {
+    out->ht_supported = true;
+    out->ht_caps = ::wlan::common::ParseHtCapabilities(in.ht_caps->bytes)->ToDdk();
+  } else {
+    out->ht_supported = false;
+  }
+
+  if (in.vht_caps != nullptr) {
+    out->vht_supported = true;
+    out->vht_caps = ::wlan::common::ParseVhtCapabilities(in.vht_caps->bytes)->ToDdk();
+  } else {
+    out->vht_supported = false;
+  }
+
+  out->basic_rate_count =
+      std::min<size_t>(in.rates.size(), wlan_internal::MAX_SUPPORTED_BASIC_RATES);
+  std::copy_n(in.rates.data(), out->basic_rate_count, out->basic_rate_list);
+
+  out->operating_channel_count = std::min<size_t>(
+      in.operating_channels.size(), fuchsia_wlan_ieee80211_MAX_UNIQUE_CHANNEL_NUMBERS);
+  std::copy_n(in.operating_channels.data(), out->operating_channel_count,
+              out->operating_channel_list);
+}
+
+zx_status_t ConvertTapPhyConfig(wlan_softmac_info_t* mac_info,
+                                const wlan_tap::WlantapPhyConfig& tap_phy_config) {
+  std::memset(mac_info, 0, sizeof(*mac_info));
+  std::copy_n(tap_phy_config.sta_addr.begin(), ETH_MAC_SIZE, mac_info->sta_addr);
+
+  FillSupportedPhys(mac_info->supported_phys_list, &mac_info->supported_phys_count,
+                    tap_phy_config.supported_phys);
+  mac_info->mac_role = ConvertMacRole(tap_phy_config.mac_role);
+  mac_info->hardware_capability = tap_phy_config.hardware_capability;
+  mac_info->band_cap_count =
+      std::min(tap_phy_config.bands.size(), static_cast<size_t>(fuchsia_wlan_common_MAX_BANDS));
+
+  for (size_t i = 0; i < mac_info->band_cap_count; ++i) {
+    ConvertBandInfoToCapability((tap_phy_config.bands)[i], &mac_info->band_cap_list[i]);
+  }
+  return ZX_OK;
+}
+
+zx_status_t ConvertTapPhyConfig(
+    wlan_mac_role_t supported_mac_roles_list[fuchsia_wlan_common_MAX_SUPPORTED_MAC_ROLES],
+    uint8_t* supported_mac_roles_count, const wlan_tap::WlantapPhyConfig& tap_phy_config) {
+  switch (tap_phy_config.mac_role) {
+    case wlan_common::WlanMacRole::CLIENT:
+      supported_mac_roles_list[0] = WLAN_MAC_ROLE_CLIENT;
+      break;
+    case wlan_common::WlanMacRole::AP:
+      supported_mac_roles_list[0] = WLAN_MAC_ROLE_AP;
+      break;
+    case wlan_common::WlanMacRole::MESH:
+      supported_mac_roles_list[0] = WLAN_MAC_ROLE_MESH;
+      break;
+    default:
+      zxlogf(ERROR, "MAC role %u not supported", tap_phy_config.mac_role);
+      return ZX_ERR_NOT_SUPPORTED;
+  }
+  *supported_mac_roles_count = 1;
+  return ZX_OK;
+}
+
+wlan_tx_status_t ConvertTxStatus(const wlan_common::WlanTxStatus& in) {
+  wlan_tx_status_t out;
+  std::copy(in.peer_addr.cbegin(), in.peer_addr.cend(), out.peer_addr);
+  for (size_t i = 0; i < in.tx_status_entry.size(); ++i) {
+    out.tx_status_entry[i].tx_vector_idx = in.tx_status_entry[i].tx_vector_idx;
+    out.tx_status_entry[i].attempts = in.tx_status_entry[i].attempts;
+  }
+  if (in.result == wlan_common::WlanTxResult::SUCCESS) {
+    out.result = WLAN_TX_RESULT_SUCCESS;
+  } else {
+    out.result = WLAN_TX_RESULT_FAILED;
+  }
+  return out;
+}
+}  // namespace wlan

@@ -1,0 +1,25 @@
+# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("../libc.gni")
+
+llvm_libc_source_set("stdlib") {
+  functions = [
+    "abs",
+    "atoi",
+    "atol",
+    "atoll",
+    "bsearch",
+    "div",
+    "labs",
+    "ldiv",
+    "llabs",
+    "lldiv",
+    "strtol",
+    "strtoll",
+    "strtoul",
+    "strtoull",
+    "qsort",
+  ]
+}

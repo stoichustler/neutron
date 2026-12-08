@@ -1,0 +1,16 @@
+{
+    "include": [
+        "syslog/client.shard.cmx"
+    ],
+    "program": {
+        "binary": "test/path_traversal_escape"
+    },
+    "sandbox": {
+        "pkgfs": [
+            "../boot"
+        ],
+        "services": [
+            "fuchsia.sys.Environment"
+        ]
+    }
+}

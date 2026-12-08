@@ -1,0 +1,13 @@
+Name: uECC
+License: BSD 2-Clause "Simplified" License
+License File: LICENSE.txt
+Upstream git: https://github.com/kmackay/micro-ecc
+Description:
+
+A small and fast ECDH and ECDSA implementation for 8-bit, 32-bit, and 64-bit processors.
+
+Local Modifications:
+
+Added README.fuchsia.
+Added GN build rules.
+Added implementation of default_RNG for Fuchsia in platform-specific.inc.

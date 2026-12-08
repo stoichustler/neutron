@@ -1,0 +1,14 @@
+{
+    "emu": {
+        "console": {
+            "enabled": false
+        },
+        "engine": "femu",
+        "instance_dir": "$DATA/emu/instances",
+        "kvm_path": "/dev/kvm",
+        "start": {
+            "timeout": 60
+        },
+        "upscript": ""
+    }
+}

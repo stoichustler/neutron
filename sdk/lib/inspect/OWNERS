@@ -1,0 +1,3 @@
+include /src/lib/diagnostics/inspect/OWNERS
+
+# COMPONENT: Diagnostics>Inspect

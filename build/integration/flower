@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <imports>
+    <localimport file="minimal"/>
+    <localimport file="stem"/>
+    <localimport file="third_party/flower"/>
+  </imports>
+  <projects>
+    <project name="experiences"
+             path="src/experiences"
+             githooks="integration/git-hooks"
+             remote="https://fuchsia.googlesource.com/experiences"
+             gerrithost="https://fuchsia-review.googlesource.com"
+             revision="3aacd6e570d3305d5a734ed04ea89cefc37a400c"/>
+  </projects>
+</manifest>

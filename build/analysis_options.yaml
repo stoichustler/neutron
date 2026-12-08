@@ -1,0 +1,5 @@
+# Minimal analyzer config for this checkout.
+# Dart libraries list this file as a ninja input.
+analyzer:
+  errors:
+    todo: ignore

@@ -1,0 +1,141 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+// This shard is meant to contain stuff that is meant to be shared across all flavors of the
+// archivist.
+{
+    include: [ "inspect/client.shard.cml" ],
+    program: {
+        runner: "elf",
+    },
+    capabilities: [
+        {
+            protocol: [
+                "fuchsia.diagnostics.ArchiveAccessor",
+                "fuchsia.diagnostics.LogSettings",
+                "fuchsia.logger.Log",
+                "fuchsia.logger.LogSink",
+            ],
+        },
+    ],
+    use: [
+        {
+            event: [
+                "running",
+                "started",
+                "stopped",
+            ],
+            from: "parent",
+        },
+        {
+            protocol: [ "fuchsia.sys2.EventSource" ],
+        },
+
+        // TODO(https://fxbug.dev/81980): Remove once everything is migrated.
+        // Currently we have both legacy and new events. CM will temporarily
+        // conditionally route the old events if the new events fail to route.
+        // We'll never get both at the same time. This is because Archivist runs
+        // in several environments, all of which will need to be updated
+        // to support the new style of events.
+        {
+            event_stream_deprecated: "EventStream",
+            subscriptions: [
+                { event: "diagnostics_ready" },
+                { event: "log_sink_requested" },
+                { event: "running" },
+                { event: "started" },
+                { event: "stopped" },
+            ],
+        },
+        {
+            event: "directory_ready",
+            from: "parent",
+            as: "diagnostics_ready",
+            filter: { name: "diagnostics" },
+        },
+        {
+            event: "capability_requested",
+            from: "parent",
+            as: "log_sink_requested",
+            filter: { name: "fuchsia.logger.LogSink" },
+        },
+        {
+            event_stream: [
+                "running_v2",
+                "started_v2",
+                "stopped_v2",
+            ],
+            from: "parent",
+            path: "/events/event_stream",
+        },
+        {
+            event_stream: [ "capability_requested_v2" ],
+            from: "parent",
+            path: "/events/capability_requested_event_stream",
+            filter: { name: "fuchsia.logger.LogSink" },
+        },
+        {
+            event_stream: [ "directory_ready_v2" ],
+            from: "parent",
+            path: "/events/directory_ready_event_stream",
+            filter: { name: "diagnostics" },
+        },
+    ],
+    expose: [
+        {
+            protocol: [
+                "fuchsia.diagnostics.ArchiveAccessor",
+                "fuchsia.diagnostics.LogSettings",
+                "fuchsia.logger.Log",
+                "fuchsia.logger.LogSink",
+            ],
+            from: "self",
+        },
+    ],
+    config: {
+        // Ingest events coming from CFv1.
+        enable_component_event_provider: { type: "bool" },
+
+        // Drain klog.
+        enable_klog: { type: "bool" },
+
+        // Ingest events coming from CFv2.
+        enable_event_source: { type: "bool" },
+
+        // Ingest attributed log connections coming from CFv1.
+        enable_log_connector: { type: "bool" },
+
+        // Install the test controller to stop the archviist in v1 tests.
+        install_controller: { type: "bool" },
+
+        // Serve the Lifecycle protocol used to stop the archivist in v2.
+        listen_to_lifecycle: { type: "bool" },
+
+        // Send archivist logs to klog.
+        log_to_debuglog: { type: "bool" },
+
+        // Maximum value of the sum of original (format in which they were written) log message
+        // sizes stored in the archivist. Logs are rolled out when this value is exceeded.
+        logs_max_cached_original_bytes: { type: "uint64" },
+
+        // Number of threads that the archivist will use for its multithreaded executor.
+        num_threads: { type: "uint64" },
+
+        // Path to the archivist pipeline configuration.
+        pipelines_path: {
+            type: "string",
+            max_size: 256,
+        },
+
+        // Call the given "fuchsia.component.Binder" protocols at startup. These protocols
+        // must be offered and used in the archivist manifest.
+        bind_services: {
+            type: "vector",
+            max_count: 10,
+            element: {
+                type: "string",
+                max_size: 256,
+            },
+        },
+    },
+}

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!--
+  Configuration of toolchain packages.
+
+  To manually fetch packages after local edits to this file, please regenerate
+  the corresponding lock files first by running:
+  `//integration/update-lockfiles.sh`
+
+  Then fetch the packages:
+  `jiri fetch-packages -local-manifest=true`
+  -->
+  <packages>
+
+    <!-- Binutils & GDB for diagnostic use
+         Built by bots at https://ci.chromium.org/p/fuchsia/g/binutils/
+    -->
+    <package name="fuchsia/third_party/binutils-gdb/${platform}"
+             version="git_revision:ef186fe54aa6d281a3ff8a9528417e5cc614c797"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/binutils-gdb/{{.OS}}-{{.Arch}}"/>
+
+    <!-- Clang
+         TODO(mcgrathr): repo/bot link about provenance
+    -->
+    <package name="fuchsia/third_party/clang/${platform}"
+             version="git_revision:d9e02a30b16ea65a7da87913c40af03e22c9571f"
+             platforms="linux-amd64,linux-arm64,mac-amd64,mac-arm64,windows-amd64"
+             path="prebuilt/third_party/clang/{{.OS}}-{{.Arch}}"/>
+
+    <!-- GCC
+         TODO(mcgrathr): repo/bot link about provenance
+    -->
+    <package name="fuchsia/third_party/gcc/${platform}"
+             version="git_revision:9821d286bce3edf1d36168f129bfc7fe99c15fc3,0e12331a9bf980f24e6fe4aa1b22b431950883ba"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/gcc/{{.OS}}-{{.Arch}}"/>
+
+    <!-- Go
+         TODO(phosek): repo/bot link about provenance
+    -->
+    <package name="fuchsia/go/${platform}"
+             version="git_revision:1def486429c2adece966163200f4e64a153492ad"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/go/{{.OS}}-{{.Arch}}"/>
+
+    <!-- Goma
+         TODO(mcgrathr): repo/bot link about provenance
+    -->
+    <package name="fuchsia/third_party/goma/client/${platform}"
+             version="git_revision:a27544ebcadadef16b725403c30aa588c85e7b8c"
+             platforms="linux-amd64,mac-amd64"
+             path="prebuilt/third_party/goma/{{.OS}}-{{.Arch}}"/>
+
+    <!-- reclient
+         From Foundry-X team, for using RBE.
+         https://chrome-infra-packages.appspot.com/p/infra/rbe/client/
+    -->
+    <package name="infra/rbe/client/${platform}"
+             version="re_client_version:0.76.1.a2cdb59-gomaip"
+             platforms="linux-amd64,mac-amd64"
+             path="prebuilt/proprietary/third_party/reclient/{{.OS}}-{{.Arch}}"/>
+
+    <!-- Rust
+         From Rust on Fuchsia team.
+         https://ci.chromium.org/p/fuchsia/g/rust/console
+    -->
+    <package name="fuchsia/third_party/rust/${platform}"
+             version="git_revision:e4417cf020fbcd6182c11637bc6b8694434bd81a"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/rust/{{.OS}}-{{.Arch}}"/>
+
+     <!-- rust-bindgen, used for generating rust bindings to c/c++ headers -->
+     <package name="fuchsia/third_party/rust_bindgen/${platform}"
+              version="git_revision:6baabc7147b397520b135c007ed915d9df2aa1a6"
+              platforms="linux-amd64,mac-amd64"
+              path="prebuilt/third_party/rust_bindgen/{{.OS}}-{{.Arch}}"/>
+
+    <!-- sysroot trees built from public OS images
+         TODO(mcgrathr): repo/bot link about provenance
+    -->
+    <package name="fuchsia/third_party/sysroot/linux"
+             version="git_revision:c5efd58bb42b7c7ac763306ff7653d4e3edd922f"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/sysroot/linux"/>
+
+    <!-- GN from https://gn.googlesource.com/gn/ -->
+    <package name="gn/gn/${platform}"
+             version="git_revision:0bcd37bd2b83f1a9ee17088037ebdfe6eab6d31a"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/gn/{{.OS}}-{{.Arch}}"/>
+
+    <!-- Ninja from https://ninja-build.org/ -->
+    <!-- TODO(phosek): link to bot/recipe/autoroller(?) -->
+    <package name="fuchsia/third_party/ninja/${platform}"
+             version="git_revision:d4017a2b1ea642f12dabe05ec99b2a16c93e99aa"
+             platforms="linux-amd64,linux-arm64,mac-amd64,windows-amd64"
+             path="prebuilt/third_party/ninja/{{.OS}}-{{.Arch}}"/>
+
+    <!-- Breakpad
+         TODO(phosek): repo/bot link about provenance
+    -->
+    <package name="fuchsia/tools/breakpad/${platform}"
+             version="git_revision:afc8daa2de3d9ef5da015ceb5e7436ed8adb5f47"
+             platforms="linux-amd64"
+             path="prebuilt/third_party/breakpad/{{.OS}}-{{.Arch}}"/>
+
+    <!-- CMake - Uploaded by cmake CI builds. Rolled manually as needed.
+    -->
+    <package name="fuchsia/third_party/cmake/${platform}"
+             version="git_revision:a57ad5eba3419021b7fa2533297575e0e3f6c106"
+             platforms="linux-amd64,linux-arm64,mac-amd64,windows-amd64"
+             path="prebuilt/third_party/cmake/{{.OS}}-{{.Arch}}"/>
+
+    <!-- YAPF for formatting python code -->
+    <package name="infra/tools/yapf"
+             version="git_revision:0d457e7ac4ca9dc21109e107e20a4ac8af6cf056"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/yapf"/>
+
+    <!-- VPython interpreter, needed for running YAPF (and possibly more).
+    -->
+    <package name="infra/tools/luci/vpython/${platform}"
+             version="git_revision:ec4b0095d1720c875fd5f6da10beeb7d631db279"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/vpython"/>
+
+    <!-- Python3 interpreter, used for host tools after bootstrap.
+    -->
+    <package name="infra/3pp/tools/cpython3/${platform}"
+             version="version:3.8.8.chromium.12"
+             platforms="linux-amd64,linux-arm64,mac-amd64"
+             path="prebuilt/third_party/python3/{{.OS}}-{{.Arch}}"/>
+
+    <!-- buildidtool from
+         https://fuchsia.googlesource.com/tools/+/{{.git_revision}}/cmd/buildidtool
+    -->
+    <package name="fuchsia/tools/buildidtool/${platform}"
+             version="git_revision:4f7f770d6f5a09cd4611ca7679ec33fe4a25c72c"
+             path="prebuilt/tools/buildidtool/{{.OS}}-{{.Arch}}"
+             platforms="linux-amd64,linux-arm64,mac-amd64"/>
+
+    <!--   LLVM libraries -->
+    <!--   For Linux, download both arm64 and amd64 versions. -->
+    <package name="fuchsia/third_party/llvm/linux-arm64"
+             version="git_revision:784c78f20fd604adf2f9a6c6c40de6fb78d08343"
+             platforms="linux-amd64,linux-arm64"
+             path="prebuilt/third_party/llvm/linux-arm64"/>
+    <package name="fuchsia/third_party/llvm/linux-amd64"
+             version="git_revision:784c78f20fd604adf2f9a6c6c40de6fb78d08343"
+             platforms="linux-amd64,linux-arm64"
+             path="prebuilt/third_party/llvm/linux-x64"/>
+    <package name="fuchsia/third_party/llvm/mac-amd64"
+             version="git_revision:784c78f20fd604adf2f9a6c6c40de6fb78d08343"
+             platforms="mac-amd64"
+             path="prebuilt/third_party/llvm/mac-x64"/>
+
+    <!--   jq -->
+    <package name="fuchsia/third_party/jq/${platform}"
+             version="git_revision:a17dd3248a666d01be75f6b16be37e80e20b0954"
+             path="prebuilt/third_party/jq/{{.OS}}-{{.Arch}}"
+             platforms="linux-amd64,linux-arm64,mac-amd64"/>
+
+  </packages>
+</manifest>

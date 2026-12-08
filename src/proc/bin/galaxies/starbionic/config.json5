@@ -1,0 +1,19 @@
+{
+    apex_hack: [
+        "com.android.runtime",
+    ],
+    features: [
+        "binder",
+        "selinux_enabled",
+    ],
+    init: [
+        "/system/bin/init",
+    ],
+    init_user: "root:x:0:0",
+    kernel_cmdline: "androidboot.hardware=starnix",
+    mounts: [
+        "/:ext4:data/system.img",
+    ],
+    name: "starbionic",
+    startup_file_path: "/dev/binderfs",
+}

@@ -1,0 +1,744 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+metric_definitions:
+
+ #####################################################################
+# a2dp_codec_availability
+#
+# Log an event with a given codec event code if that codec is available
+# on the remote peer when an A2DP connection is initiated.
+#####################################################################
+- id: 103
+  metric_name: a2dp_codec_availability_migrated
+  metric_type: OCCURRENCE
+  metric_semantics: [NETWORK_COMMUNICATION]
+  metric_dimensions:
+    - dimension: "codec"
+      event_codes: &a2dp_codec_dimension
+        0: Unknown
+        1: SBC
+        2: MPEG12
+        3: AAC
+        4: ATRAC
+        5: VendorSpecific
+      max_event_code: 8
+  reports:
+    #####################################################################
+    # a2dp_remote_codec_availability
+    #
+    # Generate a histogram where the buckets are bluetooth codecs and
+    # the frequency is measured in terms of availability on the remote
+    # peer when an A2DP connection is initiated
+    #####################################################################
+    - report_name: occurrence_counts
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+
+#####################################################################
+# pairing_method
+#
+# Log an event with the given pairing method event code whenever a
+# pairing request is made by this device or its peer.
+#####################################################################
+- id: 104
+  metric_name: pairing_method_migrated
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: "method"
+      event_codes:
+        0: Consent
+        1: PasskeyDisplay
+        2: PasskeyComparison
+        3: PasskeyEntry
+      max_event_code: 3
+  reports:
+    #####################################################################
+    # pairing_frequency_by_method
+    #
+    # Generate a histogram where the buckets indicate the pairing method
+    # used for a pairing request and the frequency is the count of
+    # pairing requests initiated.
+    #####################################################################
+    - report_name: pairing_frequency_by_method
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+
+
+
+#####################################################################
+# pairing_result
+#
+# Log an event with a success or error result event code everytime a
+# pairing request is completed.
+#####################################################################
+- id: 105
+  metric_name: pairing_result_migrated
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: "result"
+      event_codes:
+        0: Success
+        1: ErrorUnknown
+        2: ErrorCanceled
+        3: ErrorInProgress
+        4: ErrorTimedOut
+        5: ErrorNotFound
+        6: ErrorNotSupported
+        7: ErrorBluetoothNotAvailable
+        8: ErrorBadState
+        9: ErrorInvalidArguments
+        10: ErrorAlready
+        11: ErrorProtocolError
+      max_event_code: 11
+  reports:
+     #####################################################################
+    # pairing_result_frequency_by_result_reason
+    #
+    # Generate a histogram where the buckets indicate the pairing method
+    # used for a pairing request and the frequency is the count of
+    # pairing requests initiated.
+    #####################################################################
+    - report_name: pairing_result_frequency_by_result_reason
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+
+#####################################################################
+# l2cap_open_channel
+#
+# Each time a new l2cap channel is created, an event is generated with
+# the link layer type of channel specified and whether the reporting
+# device is in the LL master role.
+#####################################################################
+- id: 106
+  metric_name: l2cap_open_channel_migrated
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: "link_layer_type"
+      event_codes:
+        0: ACL
+        1: LE
+    - dimension: "initiator"
+      event_codes:
+        0: "True"
+        1: "False"
+  reports:
+    - report_name: l2cap_open_channel_frequency_by_type
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+
+#####################################################################
+# a2dp_remote_codec_availability
+#
+# Log an event with a given codec event code if that codec is available
+# on the remote peer when an A2DP connection is initiated.
+#####################################################################
+- id: 107
+  metric_name: a2dp_remote_codec_availability_migrated
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: "codec"
+      event_codes: *a2dp_codec_dimension
+      max_event_code: 8
+  reports:
+    #####################################################################
+    # a2dp_remote_codec_availability
+    #
+    # Generate a histogram where the buckets are bluetooth codecs and
+    # the frequency is measured in terms of availability on the remote
+    # peer when an A2DP connection is initiated
+    #####################################################################
+    - report_name: a2dp_remote_codec_availability
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+
+#####################################################################
+# a2dp_stream_duration_in_seconds
+#
+# We log the number of seconds of audio streamed each time a stream
+# ends, noting the audio codec used.
+#####################################################################
+- id: 108
+  metric_name: a2dp_stream_duration_in_seconds_migrated
+  metric_type: INTEGER
+  metric_semantics: [NETWORK_COMMUNICATION]
+  metric_units: SECONDS
+  metric_dimensions:
+    - dimension: "codec"
+      event_codes: *a2dp_codec_dimension
+  reports:
+    #####################################################################
+    # a2dp_total_number_of_seconds_streamed_per_device
+    #
+    # Statistical breakdown across the fleet of the number of seconds a
+    # device was streaming A2DP audio during a day
+    #####################################################################
+    - report_name: a2dp_total_number_of_seconds_streamed_per_device
+      id: 1
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: SUM_PROCEDURE
+    #####################################################################
+    # a2dp_total_number_of_seconds_streamed_across_fleet
+    #
+    # Sum the total number of seconds of A2DP audio streamed across the
+    # entire fleet of devices.
+    #####################################################################
+    - report_name: a2dp_total_number_of_seconds_streamed_across_fleet
+      id: 2
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      privacy_level: NO_ADDED_PRIVACY
+      local_aggregation_procedure: SUM_PROCEDURE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+    #####################################################################
+    # a2dp_stream_duration_in_seconds_per_connection
+    #
+    # Generate a histogram where the buckets are the length of A2DP audio
+    # connections in seconds and the frequency is measured in terms of
+    # all connections across all devices in the fleet.
+    #####################################################################
+    - report_name: a2dp_stream_duration_in_seconds_per_connection
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_level: NO_ADDED_PRIVACY
+      id: 3
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 17 # 2^17 > 1 day in seconds
+          initial_step: 2
+          step_multiplier: 2
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+#####################################################################
+# bt_host_adapter_event
+#
+# We log host adapter events and usage to understand adapter feature
+# usage
+#####################################################################
+- id: 9
+  metric_name: bt_host_adapter_event
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: "mode"
+      event_codes:
+        0: LE
+        1: BrEdr
+      max_event_code: 3
+    - dimension: "event"
+      event_codes:
+        0: OpenL2capChannelRequest
+        1: OutgoingConnectionRequest
+        2: PairRequest
+        3: RequestDiscoverable
+        4: RequestDiscovery
+        5: SetConnectableTrue
+        6: SetConnectableFalse
+        7: StartAdvertising
+        8: StopAdvertising
+        9: StartDiscovery
+  reports:
+    - report_name: bt_host_adapter_fleetwide_events
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: bt_host_adapter_daily_occurrence
+      id: 2
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_1_DAY
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: bt_host_adapter_weekly_occurrence
+      id: 3
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_7_DAYS
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: bt_host_adapter_event_histogram
+      id: 4
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      int_buckets:
+        # Powers of 2 from 2^0 -> 2^21
+        exponential:
+          floor: 0
+          num_buckets: 23
+          initial_step: 2
+          step_multiplier: 2
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+#####################################################################
+# bt_host_peer_bonding_event
+#
+# We log host peer bonding success and failures to understand feature
+# usage and detect unexpected failure rate deltas across versions
+#####################################################################
+- id: 10
+  metric_name: bt_host_peer_bonding_event
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: "mode"
+      event_codes:
+        0: LE
+        1: BrEdr
+    - dimension: "event"
+      event_codes:
+        0: Success
+        1: Failure
+  reports:
+    - report_name: bt_host_peer_bonding_fleetwide_events
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: bt_host_peer_bonding_1_day_unique_actives
+      id: 2
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_1_DAY
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: bt_host_peer_bonding_7_day_unique_actives
+      id: 3
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_7_DAYS
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+#####################################################################
+# bt_host_peer_connection_event
+#
+# We log host peer connection success and failures to understand
+# usage and detect unexpected failure rate deltas across versions
+#####################################################################
+- id: 11
+  metric_name: bt_host_peer_connection_event
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  metric_dimensions:
+    - dimension: "mode"
+      event_codes:
+        0: LE
+        1: BrEdr
+    - dimension: "event"
+      event_codes:
+        0: Success
+        1: Failure
+        2: InterrogationComplete
+        3: PageTimeout
+    - dimension: "direction"
+      event_codes:
+        0: Unspecified
+        1: Incoming
+        2: Outgoing
+  reports:
+    - report_name: bt_host_peer_connection_fleetwide_events
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: bt_host_peer_connections_1_day_unique_actives
+      id: 2
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_1_DAY
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: bt_host_peer_connections_7_day_unique_actives
+      id: 3
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_7_DAYS
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+
+#####################################################################
+# avrcp_peers
+# New (distinct) peers seen by AVRCP on a device since boot.
+# Logged on the first new connection over AVRCP to a perviously
+# unseen peer since boot.
+#####################################################################
+- id: 12
+  metric_name: avrcp_new_peers
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  reports:
+    - report_name: distinct_peer_connections
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+#####################################################################
+# avrcp_connections
+# Channel connections
+# Logged for each new channel connection with a remote peer over AVRCP.
+#####################################################################
+- id: 13
+  metric_name: avrcp_connections
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  metric_dimensions:
+    - dimension: "channel"
+      event_codes:
+        0: control
+        1: browse
+  reports:
+    - report_name: fleetwide_occurences
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: avrcp_1_day_actives
+      id: 2
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_1_DAY
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: avrcp_7_day_actives
+      id: 3
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_7_DAYS
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+#####################################################################
+# avrcp_errors
+# Channel connection errors
+# Logged when an error occurs connecting with a remote peer over
+# AVRCP
+#####################################################################
+- id: 14
+  metric_name: avrcp_channel_errors
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  metric_dimensions:
+    - dimension: "type"
+      event_codes:
+        0: connection_error
+        1: control_channel_collision
+  reports:
+    - report_name: fleetwide_occurences
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+#####################################################################
+# avrcp_remote_peer_capabilities
+# Capabilities seen on remote devices.
+# Logged each time a device is connected to the local device
+# over AVRCP.
+#####################################################################
+- id: 15
+  metric_name: avrcp_remote_peer_capabilities
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  metric_dimensions: &avrcp_capability_dimensions
+    - dimension: "remote_role"
+      event_codes:
+        0: target
+        1: controller
+    - dimension: "feature"
+      event_codes:
+        0: supports_browsing
+        1: supports_cover_art
+  reports:
+    - report_name: fleetwide_occurences
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+#####################################################################
+# avrcp_distinct_remote_peer_capabilities
+# Capabilities seen on remote devices
+# (distinct count see since boot, excluding peer reconnections).
+# Logged when a newly discovered device is connected to the local
+# device over AVRCP.
+#####################################################################
+- id: 16
+  metric_name: avrcp_distinct_remote_peer_capabilities
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  metric_dimensions: *avrcp_capability_dimensions
+  reports:
+    - report_name: fleetwide_occurences
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2022/12/29"
+
+#####################################################################
+# paired_devices_total
+# Total number of paired devices
+#
+# Logged roughly every 10 minutes the total number of devices paired
+#####################################################################
+- id: 17
+  metric_name: paired_devices_total
+  metric_type: INTEGER
+  metric_units_other: "peers"
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  reports:
+    - report_name: paired_devices_total_per_device_max
+      id: 1
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 32
+          step_size: 1
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2023/03/01"
+
+###################################################################
+# bt_host_le_peer_disconnection_event
+#
+# We log host peer LE disconnections to compare to connection events.
+# Logged whenever the user disconnects from a device.
+###################################################################
+- id: 18
+  metric_name: bt_host_le_peer_disconnection_event
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  metric_dimensions:
+    - dimension: "reason"
+      event_codes:
+        0: Unknown
+        1: ExplictDisconnect
+        2: LinkError
+        3: ZeroRef
+        4: RemoteDisconnection
+  reports:
+    - report_name: le_disconnection_fleetwide_events
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: le_disconnections_1_day_unique_actives
+      id: 2
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_1_DAY
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: le_disconnections_7_day_unique_actives
+      id: 3
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_7_DAYS
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2023/03/01"
+
+########################################################################
+# bt_host_bredr_peer_disconnection_event
+#
+# We log host peer BREDR disconnections to compare to connection events.
+# Logged whenever the user disconnects from a device.
+########################################################################
+- id: 19
+  metric_name: bt_host_bredr_peer_disconnection_event
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  metric_dimensions:
+    - dimension: "reason"
+      event_codes:
+        0: Unknown
+        1: ApiRequest
+        2: InterrogationFailed
+        3: PairingFailed
+        4: AclLinkError
+        5: PeerDisconnection
+  reports:
+    - report_name: bredr_disconnection_fleetwide_events
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: bredr_disconnections_1_day_unique_actives
+      id: 2
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_1_DAY
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: bredr_disconnections_7_day_unique_actives
+      id: 3
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_7_DAYS
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2023/03/01"
+
+########################################################################
+# a2dp_remote_peer_capabilities
+# Capabilities seen on remote devices.
+# Logged each time a device is connected to the local device.
+#####################################################################
+- id: 20
+  metric_name: a2dp_remote_peer_capabilities
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: "capability"
+      event_codes:
+        0: unknown
+        1: basic
+        2: delay_report
+        3: reporting
+        4: recovery
+        5: content_protection
+        6: header_compression
+        7: multiplexing
+  reports:
+    - report_name: fleetwide_occurences
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2023/04/08"
+
+#####################################################################
+# avdtp_delay_report_in_nanoseconds
+# We log the delay as reported by a avdtp peer.
+# Peer sends delay in 1/10 milliseconds, which we convert to
+# nanoseconds internally.
+#####################################################################
+- id: 21
+  metric_name: avdtp_delay_report_in_nanoseconds
+  metric_type: INTEGER
+  metric_semantics: [LATENCY, NETWORK_COMMUNICATION]
+  metric_units: NANOSECONDS
+  reports:
+    - report_name: avdtp_delay_report_in_ns_means
+      id: 1
+      report_type: FLEETWIDE_MEANS
+      privacy_level: NO_ADDED_PRIVACY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+    - report_name: avdtp_average_delay_report_in_ns_histogram
+      id: 2
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      privacy_level: NO_ADDED_PRIVACY
+      local_aggregation_procedure: MEAN
+      local_aggregation_period: WINDOW_1_DAY
+      system_profile_selection: SELECT_LAST
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 20
+          # Step size = 100 ms = 1e8 ns
+          step_size: 100000000
+    - report_name: avdtp_average_delay_report_in_ns_numeric_stats
+      id: 3
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      privacy_level: NO_ADDED_PRIVACY
+      local_aggregation_procedure: MEAN
+      local_aggregation_period: WINDOW_1_DAY
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2023/04/08"
+
+# Deleted metric IDs that must not be reused.
+deleted_metric_ids: [1,2,3,4,5,6,7,8]

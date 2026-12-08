@@ -1,0 +1,28 @@
+# Copyright 2016 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+source_set("small_tests") {
+  testonly = true
+
+  sources = [
+    "inet.cc",
+    "memcpy_move_set.cc",
+    "posix_memalign.cc",
+    "strtoll.cc",
+    "strtoull.cc",
+    "timezone.cc",
+    "wcstoll.cc",
+  ]
+  deps = [ "//third_party/googletest:gtest" ]
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
+}
+
+source_set("large_tests") {
+  testonly = true
+
+  sources = [ "malloc_realloc_calloc_free.cc" ]
+  deps = [ "//third_party/googletest:gtest" ]
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
+}

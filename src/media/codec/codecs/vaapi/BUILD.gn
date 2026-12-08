@@ -1,0 +1,119 @@
+# Copyright 2021 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/components.gni")
+import("//build/packages/prebuilt_package.gni")
+
+declare_args() {
+  # True if a prebuilt codec_runner_intel_gen package is used. If false, the codec_runner will be
+  # built from scratch (requires a checkout of the intel media-driver repo).
+  use_prebuilt_codec_runner_intel_gen = true
+}
+
+config("codec_runner_vaapi_include_config") {
+  include_dirs = [ "." ]
+}
+
+source_set("avcc_processor") {
+  sources = [
+    "avcc_processor.cc",
+    "avcc_processor.h",
+  ]
+  public_deps = [
+    "//sdk/fidl/fuchsia.mediacodec",
+    "//sdk/lib/fit",
+    "//sdk/lib/syslog/cpp",
+    "//src/media/lib/codec_impl",
+    "//src/media/third_party/chromium_media",
+  ]
+}
+source_set("vaapi_utils") {
+  sources = [ "vaapi_utils.cc" ]
+  public = [ "vaapi_utils.h" ]
+  public_deps = [
+    "//sdk/fidl/fuchsia.mediacodec",
+    "//sdk/lib/sys/cpp",
+    "//sdk/lib/syslog/cpp",
+    "//src/graphics/lib/magma/include:magma",
+    "//src/lib/fxl",
+    "//src/media/lib/codec_impl",
+    "//src/media/lib/mpsc_queue",
+    "//src/media/third_party/chromium_media",
+    "//third_party/intel/libva/fuchsia:headers",
+  ]
+}
+
+source_set("codec_runner_vaapi") {
+  sources = [
+    "buffer_pool.cc",
+    "codec_adapter_vaapi_decoder.cc",
+    "codec_adapter_vaapi_encoder.cc",
+    "h264_accelerator.cc",
+    "local_single_codec_factory.h",
+    "vp9_accelerator.cc",
+  ]
+
+  public = [
+    "buffer_pool.h",
+    "codec_adapter_vaapi_decoder.h",
+    "codec_adapter_vaapi_encoder.h",
+    "codec_runner_app.h",
+    "h264_accelerator.h",
+    "vp9_accelerator.h",
+  ]
+
+  public_configs = [ ":codec_runner_vaapi_include_config" ]
+
+  public_deps = [
+    ":avcc_processor",
+    ":vaapi_utils",
+    "third_party/chromium",
+    "//sdk/fidl/fuchsia.mediacodec",
+    "//sdk/fidl/fuchsia.sysmem:fuchsia.sysmem_cpp_wire",
+    "//sdk/lib/sys/cpp",
+    "//sdk/lib/syslog/cpp",
+    "//src/graphics/lib/magma/include:magma",
+    "//src/lib/fxl",
+    "//src/media/lib/codec_impl",
+    "//src/media/lib/mpsc_queue",
+    "//src/media/third_party/chromium_media",
+    "//third_party/intel/libva/fuchsia:headers",
+    "//zircon/system/ulib/async-loop:async-loop-cpp",
+    "//zircon/system/ulib/async-loop:async-loop-default",
+    "//zircon/system/ulib/trace",
+    "//zircon/system/ulib/trace-provider",
+  ]
+}
+
+static_library("codec_runner_vaapi_library") {
+  testonly = true
+  deps = [ ":codec_runner_vaapi" ]
+}
+
+group("tests") {
+  testonly = true
+
+  deps = [ "test" ]
+}
+
+prebuilt_package("codec_runner_intel_gen") {
+  if (is_debug) {
+    debug_string = "-debug"
+  } else {
+    debug_string = ""
+  }
+  archive = "//prebuilt/third_party/intel/media-driver/codec_runner_intel_gen${debug_string}-x64/codec_runner_intel_gen.far"
+}
+
+group("codec_runner_intel_gen_prebuilt") {
+  if (use_prebuilt_codec_runner_intel_gen) {
+    deps = [ ":codec_runner_intel_gen" ]
+  } else {
+    # The media-driver repository can be downloaded by using `jiri init -fetch-optional=vaapi-intel && jiri update`
+    deps = [
+      "//third_party/intel/media-driver/fuchsia:codec_runner_intel_gen",
+      "//third_party/intel/media-driver/fuchsia:codec_runner_intel_gen_archive",
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+# Copyright 2020 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/components.gni")
+import("//build/rust/rustc_binary.gni")
+import("//build/rust/rustc_library.gni")
+import("//build/rust/rustc_test.gni")
+import("//src/ui/lib/escher/build_args.gni")
+
+rustc_test("scenic-stressor-bin") {
+  name = "scenic_stressor"
+  edition = "2021"
+  testonly = true
+  source_root = "src/main.rs"
+
+  deps = [
+    "//sdk/fidl/fuchsia.ui.gfx:fuchsia.ui.gfx_rust",
+    "//sdk/fidl/fuchsia.ui.pointerinjector:fuchsia.ui.pointerinjector_rust",
+    "//sdk/fidl/fuchsia.ui.scenic:fuchsia.ui.scenic_rust",
+    "//sdk/fidl/fuchsia.ui.views:fuchsia.ui.views_rust",
+    "//src/lib/fidl/rust/fidl",
+    "//src/lib/fuchsia-async",
+    "//src/lib/fuchsia-component-test",
+    "//src/lib/ui/fuchsia-scenic",
+    "//src/lib/zircon/rust:fuchsia-zircon",
+    "//src/sys/lib/stress-test",
+    "//third_party/rust_crates:argh",
+    "//third_party/rust_crates:async-trait",
+    "//third_party/rust_crates:futures",
+    "//third_party/rust_crates:log",
+    "//third_party/rust_crates:rand",
+  ]
+
+  sources = [
+    "src/environment.rs",
+    "src/input_actor.rs",
+    "src/main.rs",
+    "src/pointer_state.rs",
+    "src/session.rs",
+    "src/session_actor.rs",
+  ]
+}
+
+fuchsia_unittest_package("scenic-stress-tests") {
+  manifest = "meta/scenic_stressor.cml"
+  deps = [
+    ":scenic-stressor-bin",
+    "//src/lib/vulkan/validation_layers",
+    "//src/ui/bin/hardware_display_controller_provider:fake-hardware-display-controller-provider-cmv2-component",
+    "//src/ui/scenic:component_v2_with_supplied_display_provider",
+  ]
+
+  if (escher_use_runtime_glsl) {
+    deps += [ "//src/ui/lib/escher/shaders:escher_shaders_resources" ]
+  } else {
+    deps += [ "//src/ui/lib/escher/shaders:escher_shaders_spirv_resources" ]
+  }
+
+  test_specs = {
+    log_settings = {
+      max_severity = "ERROR"
+    }
+    environments = [
+      {
+        dimensions = {
+          device_type = "AEMU"
+        }
+        tags = [ "stress-tests" ]
+      },
+    ]
+  }
+}
+
+fuchsia_unittest_package("scenic-stress-tests-short") {
+  manifest = "meta/scenic_stressor_short.cml"
+  deps = [
+    ":scenic-stressor-bin",
+    "//src/lib/vulkan/validation_layers",
+    "//src/ui/bin/hardware_display_controller_provider:fake-hardware-display-controller-provider-cmv2-component",
+    "//src/ui/scenic:component_v2_with_supplied_display_provider",
+  ]
+
+  if (escher_use_runtime_glsl) {
+    deps += [ "//src/ui/lib/escher/shaders:escher_shaders_resources" ]
+  } else {
+    deps += [ "//src/ui/lib/escher/shaders:escher_shaders_spirv_resources" ]
+  }
+
+  test_specs = {
+    log_settings = {
+      max_severity = "ERROR"
+    }
+    environments = [
+      {
+        dimensions = {
+          device_type = "AEMU"
+        }
+      },
+    ]
+  }
+}
+
+group("tests") {
+  testonly = true
+  deps = [
+    ":scenic-stress-tests",
+    ":scenic-stress-tests-short",
+  ]
+}

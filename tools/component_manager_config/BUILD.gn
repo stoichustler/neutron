@@ -1,0 +1,52 @@
+# Copyright 2020 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/host.gni")
+import("//build/rust/rustc_binary.gni")
+
+group("component_manager_config") {
+  testonly = true
+
+  public_deps = [ ":install" ]
+}
+
+group("tests") {
+  testonly = true
+
+  public_deps = [ ":generate_config_bin_test($host_toolchain)" ]
+}
+
+install_host_tools("install") {
+  deps = [ ":generate_config_bin($host_toolchain)" ]
+  outputs = [ "generate_config" ]
+}
+
+if (is_host) {
+  rustc_binary("generate_config_bin") {
+    name = "generate_config"
+    with_unit_tests = true
+    edition = "2021"
+    deps = [
+      "//sdk/fidl/fuchsia.component.decl:fuchsia.component.decl_rust",
+      "//sdk/fidl/fuchsia.component.internal:fuchsia.component.internal_rust",
+      "//src/lib/fidl/rust/fidl",
+      "//src/sys/lib/cm_types",
+      "//third_party/rust_crates:argh",
+      "//third_party/rust_crates:serde",
+      "//third_party/rust_crates:serde_json5",
+      "//tools/lib/cml",
+    ]
+
+    test_deps = [
+      "//sdk/fidl/fuchsia.io:fuchsia.io_rust",
+      "//third_party/rust_crates:assert_matches",
+      "//third_party/rust_crates:tempfile",
+    ]
+
+    sources = [
+      "src/compile.rs",
+      "src/main.rs",
+    ]
+  }
+}

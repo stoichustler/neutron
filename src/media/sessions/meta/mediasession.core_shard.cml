@@ -1,0 +1,49 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    children: [
+        {
+            name: "mediasession",
+            url: "fuchsia-pkg://fuchsia.com/mediasession#meta/mediasession.cm",
+            environment: "#core-env",
+        },
+    ],
+    collections: [
+        {
+            name: "mediasession-examples",
+            environment: "#core-env",
+            durability: "transient",
+        },
+    ],
+    use: [
+        {
+            protocol: [
+                "fuchsia.media.sessions2.ActiveSession",
+                "fuchsia.media.sessions2.Discovery",
+                "fuchsia.media.sessions2.Publisher",
+            ],
+            from: "#mediasession",
+        },
+    ],
+    offer: [
+        {
+            protocol: "fuchsia.logger.LogSink",
+            from: "parent",
+            to: [
+                "#mediasession",
+                "#mediasession-examples",
+            ],
+        },
+        {
+            protocol: "fuchsia.media.UsageReporter",
+            from: "#audio_core",
+            to: "#mediasession",
+        },
+        {
+            protocol: "fuchsia.media.sessions2.Publisher",
+            from: "#mediasession",
+            to: "#mediasession-examples",
+        },
+    ],
+}

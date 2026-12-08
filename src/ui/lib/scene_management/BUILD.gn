@@ -1,0 +1,54 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/components.gni")
+import("//build/rust/rustc_library.gni")
+
+rustc_library("scene_management") {
+  name = "scene_management"
+  with_unit_tests = true
+  edition = "2021"
+
+  deps = [
+    "//sdk/fidl/fuchsia.accessibility:fuchsia.accessibility_rust",
+    "//sdk/fidl/fuchsia.accessibility.scene:fuchsia.accessibility.scene_rust",
+    "//sdk/fidl/fuchsia.images:fuchsia.images_rust",
+    "//sdk/fidl/fuchsia.math:fuchsia.math_rust",
+    "//sdk/fidl/fuchsia.ui.app:fuchsia.ui.app_rust",
+    "//sdk/fidl/fuchsia.ui.composition:fuchsia.ui.composition_rust",
+    "//sdk/fidl/fuchsia.ui.display.color:fuchsia.ui.display.color_rust",
+    "//sdk/fidl/fuchsia.ui.gfx:fuchsia.ui.gfx_rust",
+    "//sdk/fidl/fuchsia.ui.pointerinjector:fuchsia.ui.pointerinjector_rust",
+    "//sdk/fidl/fuchsia.ui.pointerinjector.configuration:fuchsia.ui.pointerinjector.configuration_rust",
+    "//sdk/fidl/fuchsia.ui.scenic:fuchsia.ui.scenic_rust",
+    "//sdk/fidl/fuchsia.ui.views:fuchsia.ui.views_rust",
+    "//src/lib/async-utils",
+    "//src/lib/fidl/rust/fidl",
+    "//src/lib/fuchsia-async",
+    "//src/lib/syslog/rust:syslog",
+    "//src/lib/ui/fuchsia-scenic",
+    "//src/ui/lib/input_pipeline",
+    "//third_party/rust_crates:anyhow",
+    "//third_party/rust_crates:async-trait",
+    "//third_party/rust_crates:futures",
+    "//third_party/rust_crates:libm",
+    "//third_party/rust_crates:num-traits",
+    "//third_party/rust_crates:parking_lot",
+    "//third_party/rust_crates:png",
+  ]
+
+  sources = [
+    "src/display_metrics.rs",
+    "src/flatland_scene_manager.rs",
+    "src/gfx_scene_manager.rs",
+    "src/graphics_utils.rs",
+    "src/lib.rs",
+    "src/pointerinjector_config.rs",
+    "src/scene_manager.rs",
+  ]
+}
+
+fuchsia_unittest_package("scene_management_tests") {
+  deps = [ ":scene_management_test" ]
+}

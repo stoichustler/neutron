@@ -1,0 +1,15 @@
+Name: flite
+URL: http://www.festvox.org/flite/packed/flite-2.0/flite-2.0.0-release.tar.bz2
+License: BSD-like, see COPYING
+License File: COPYING
+Description:
+
+This is a checkin of the Flite project fetched from
+
+http://www.festvox.org/flite/
+
+Specifically, a snapshot of the flite-2.0.0-release published December
+2014.  The download pages for this version are
+
+http://www.festvox.org/flite/download.html
+http://www.festvox.org/flite/packed/flite-2.0/

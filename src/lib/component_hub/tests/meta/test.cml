@@ -1,0 +1,67 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [
+        "//src/sys/test_runners/rust/default.shard.cml",
+        "syslog/client.shard.cml",
+    ],
+    program: {
+        binary: "bin/component_hub_integration_test",
+    },
+    children: [
+        {
+            name: "foo",
+            url: "#meta/foo.cm",
+            startup: "eager",
+        },
+        {
+            name: "echo_server",
+            url: "#meta/echo_server.cm",
+        },
+    ],
+    capabilities: [
+        {
+            directory: "data",
+            rights: [ "rw*" ],
+            path: "/data",
+        },
+        { protocol: "fuchsia.foo.Bar" },
+    ],
+    use: [
+        {
+            directory: "hub",
+            from: "framework",
+            rights: [ "r*" ],
+            path: "/hub",
+        },
+        {
+            protocol: "fuchsia.sys2.RealmExplorer",
+            from: "framework",
+        },
+        {
+            protocol: "fuchsia.sys2.RealmQuery",
+            from: "framework",
+        },
+
+        // This capability isn't actually being used.
+        // `select` should still be able to find it.
+        { protocol: "fuchsia.foo.Bar" },
+        {
+            protocol: "fidl.examples.routing.echo.Echo",
+            from: "#echo_server",
+        },
+    ],
+    expose: [
+        // These capabilities aren't actually being served.
+        // `select` should still be able to find them.
+        {
+            directory: "data",
+            from: "self",
+        },
+        {
+            protocol: "fuchsia.foo.Bar",
+            from: "self",
+        },
+    ],
+}

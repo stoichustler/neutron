@@ -1,0 +1,6 @@
+Name: libva
+URL: https://01.org/linuxmedia/vaapi
+License: MIT
+License File: COPYING
+Upstream Git: https://github.com/intel/libva
+Description: Libva is an implementation for VA-API (Video Acceleration API).

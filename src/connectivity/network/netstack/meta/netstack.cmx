@@ -1,0 +1,6 @@
+{
+    include: [ "//src/connectivity/network/netstack/meta/netstack.shard.cmx" ],
+    "program": {
+        "binary": "bin/netstack"
+    },
+}

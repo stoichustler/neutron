@@ -1,0 +1,52 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [ "//src/diagnostics/archivist/meta/common.shard.cml" ],
+    program: {
+        binary: "bin/archivist",
+        lifecycle: { stop_event: "notify" },
+        main_process_critical: "true",
+        forward_stdout_to: "none",
+        forward_stderr_to: "none",
+    },
+    capabilities: [
+        {
+            protocol: [
+                "fuchsia.diagnostics.FeedbackArchiveAccessor",
+                "fuchsia.diagnostics.LegacyMetricsArchiveAccessor",
+                "fuchsia.diagnostics.LoWPANArchiveAccessor",
+            ],
+        },
+    ],
+    use: [
+        {
+            protocol: [
+                "fuchsia.boot.ReadOnlyLog",
+                "fuchsia.boot.WriteOnlyLog",
+                "fuchsia.component.DetectBinder",
+                "fuchsia.component.KcounterBinder",
+                "fuchsia.component.LogStatsBinder",
+                "fuchsia.component.PersistenceBinder",
+                "fuchsia.component.SamplerBinder",
+                "fuchsia.sys.internal.ComponentEventProvider",
+                "fuchsia.sys.internal.LogConnector",
+            ],
+        },
+        {
+            directory: "config-data",
+            rights: [ "r*" ],
+            path: "/config/data",
+        },
+    ],
+    expose: [
+        {
+            protocol: [
+                "fuchsia.diagnostics.FeedbackArchiveAccessor",
+                "fuchsia.diagnostics.LegacyMetricsArchiveAccessor",
+                "fuchsia.diagnostics.LoWPANArchiveAccessor",
+            ],
+            from: "self",
+        },
+    ],
+}

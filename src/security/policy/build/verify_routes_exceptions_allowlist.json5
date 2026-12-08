@@ -1,0 +1,1102 @@
+[
+    // List of all directory capabilities that are exempt from the verify
+    // routes checker. Only add to this list if you cannot remove the
+    // unused route.
+    //
+    // Format:
+    //     {
+    //         capability_type: "directory",
+    //         results: {
+    //             errors: [ ...as other lists below... ]
+    //         }
+    //     },
+    {
+        capability_type: "directory",
+        results: {
+            errors: [
+                {
+                    using_node: "/bootstrap",
+                    capability: "bin",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "bin",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"bin\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap",
+                    capability: "build-info",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "build-info",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"build-info\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap",
+                    capability: "pkgfs",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "pkgfs",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"pkgfs\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap",
+                    capability: "deprecated-misc-storage",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "deprecated-misc-storage",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/fshost",
+                                            },
+                                            target_moniker: "/bootstrap",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"deprecated-misc-storage\" from \"/bootstrap/fshost\" being used at \"/bootstrap\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/pkg-cache",
+                    capability: "bin",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "bin",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap/pkg-cache",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"bin\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap/pkg-cache\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/pkg-cache",
+                    capability: "build-info",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "build-info",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap/pkg-cache",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"build-info\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap/pkg-cache\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/pkg-cache",
+                    capability: "pkgfs",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "pkgfs",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap/pkg-cache",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"pkgfs\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap/pkg-cache\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/pkg-cache",
+                    capability: "pkgfs-packages",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "pkgfs-packages",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap/pkg-cache",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"pkgfs-packages\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap/pkg-cache\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/pkg-cache",
+                    capability: "pkgfs-versions",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "pkgfs-versions",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap/pkg-cache",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"pkgfs-versions\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap/pkg-cache\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/pkg-cache",
+                    capability: "system",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "system",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap/pkg-cache",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"system\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap/pkg-cache\"",
+                    },
+                },
+            ],
+        },
+    },
+
+    // List of all event capabilities that are exempt from the verify
+    // routes checker. Only add to this list if you cannot remove the
+    // unused route.
+    //
+    // This list is currently empty.
+
+    // List of all protocol capabilities that are exempt from the verify
+    // routes checker. Only add to this list if you cannot remove the
+    // unused route.
+    {
+        capability_type: "protocol",
+        results: {
+            errors: [
+                {
+                    // TODO(fxbug.dev/86464): remove.
+                    using_node: "/core/full-resolver",
+                    capability: "fuchsia.logger.LogSink",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        moniker: "/core/full-resolver",
+                                        capability_id: "fuchsia.logger.LogSink",
+                                    },
+                                },
+                            },
+                        },
+                        message: "A `use from parent` declaration was found at `/core/full-resolver` for `fuchsia.logger.LogSink`, but no matching `offer` declaration was found in the parent",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/console-launcher",
+                    capability: "fuchsia.pkg.PackageResolver",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.pkg.PackageResolver",
+                                            source_moniker: {
+                                                component_instance: "/core/pkg-resolver",
+                                            },
+                                            target_moniker: "/bootstrap/console-launcher",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.pkg.PackageResolver\" from \"/core/pkg-resolver\" being used at \"/bootstrap/console-launcher\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/driver_index",
+                    capability: "fuchsia.pkg.PackageResolver",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.pkg.PackageResolver",
+                                            source_moniker: {
+                                                component_instance: "/core/pkg-resolver",
+                                            },
+                                            target_moniker: "/bootstrap/driver_index",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.pkg.PackageResolver\" from \"/core/pkg-resolver\" being used at \"/bootstrap/driver_index\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/driver_manager",
+                    capability: "fuchsia.pkg.PackageResolver",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.pkg.PackageResolver",
+                                            source_moniker: {
+                                                component_instance: "/core/pkg-resolver",
+                                            },
+                                            target_moniker: "/bootstrap/driver_manager",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.pkg.PackageResolver\" from \"/core/pkg-resolver\" being used at \"/bootstrap/driver_manager\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/full_resolver",
+                    capability: "fuchsia.pkg.PackageResolver",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.pkg.PackageResolver",
+                                            source_moniker: {
+                                                component_instance: "/core/pkg-resolver",
+                                            },
+                                            target_moniker: "/bootstrap/full_resolver",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.pkg.PackageResolver\" from \"/core/pkg-resolver\" being used at \"/bootstrap/full_resolver\"",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/netsvc",
+                    capability: "fuchsia.pkg.PackageResolver",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.pkg.PackageResolver",
+                                            source_moniker: {
+                                                component_instance: "/core/pkg-resolver",
+                                            },
+                                            target_moniker: "/bootstrap/netsvc",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.pkg.PackageResolver\" from \"/core/pkg-resolver\" being used at \"/bootstrap/netsvc\"",
+                    },
+                },
+                {
+                    capability: "fuchsia.pkg.PackageResolver",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.pkg.PackageResolver",
+                                            source_moniker: {
+                                                component_instance: "/core/pkg-resolver",
+                                            },
+                                            target_moniker: "/core",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.pkg.PackageResolver\" from \"/core/pkg-resolver\" being used at \"/core\"",
+                    },
+                    using_node: "/core",
+                },
+                {
+                    capability: "fuchsia.amber.Control",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    expose_from_child_expose_not_found: {
+                                        capability_id: "fuchsia.amber.Control",
+                                        child_moniker: "appmgr",
+                                        moniker: "/core",
+                                    },
+                                },
+                            },
+                        },
+                        message: "An `expose from #appmgr` declaration was found at `/core` for `fuchsia.amber.Control`, but no matching `expose` declaration was found in the child",
+                    },
+                    using_node: "/core",
+                },
+                {
+                    using_node: "/core/battery_manager",
+                    capability: "fuchsia.hardware.power.Source",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        moniker: "/core/battery_manager",
+                                        capability_id: "fuchsia.hardware.power.Source",
+                                    },
+                                },
+                            },
+                        },
+                        message: "A `use from parent` declaration was found at `/core/battery_manager` for `fuchsia.hardware.power.Source`, but no matching `offer` declaration was found in the parent",
+                    },
+                },
+                {
+                    capability: "fuchsia.kernel.RootJobForInspect",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.kernel.RootJobForInspect",
+                                            source_moniker: "component_manager",
+                                            target_moniker: "/core/mem",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.kernel.RootJobForInspect\" from \"<component_manager>\" being used at \"/core/mem\"",
+                    },
+                    using_node: "/core/mem",
+                },
+                {
+                    using_node: "/core/system-metrics-logger",
+                    capability: "fuchsia.device.Controller",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        moniker: "/core/system-metrics-logger",
+                                        capability_id: "fuchsia.device.Controller",
+                                    },
+                                },
+                            },
+                        },
+                        message: "A `use from parent` declaration was found at `/core/system-metrics-logger` for `fuchsia.device.Controller`, but no matching `offer` declaration was found in the parent",
+                    },
+                },
+                {
+                    capability: "fuchsia.pkg.PackageCache",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.pkg.PackageCache",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap/pkg-cache",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.pkg.PackageCache\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap/pkg-cache\"",
+                    },
+                    using_node: "/bootstrap/pkg-cache",
+                },
+                {
+                    using_node: "/bootstrap",
+                    capability: "fuchsia.pkg.PackageCache",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.pkg.PackageCache",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.pkg.PackageCache\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap\"",
+                    },
+                },
+                {
+                    capability: "fuchsia.pkg.PackageResolver",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.pkg.PackageResolver",
+                                            source_moniker: {
+                                                component_instance: "/core/pkg-resolver",
+                                            },
+                                            target_moniker: "/core/pkg-resolver",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.pkg.PackageResolver\" from \"/core/pkg-resolver\" being used at \"/core/pkg-resolver\"",
+                    },
+                    using_node: "/core/pkg-resolver",
+                },
+                {
+                    capability: "fuchsia.pkg.RetainedPackages",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.pkg.RetainedPackages",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap/pkg-cache",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.pkg.RetainedPackages\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap/pkg-cache\"",
+                    },
+                    using_node: "/bootstrap/pkg-cache",
+                },
+                {
+                    using_node: "/bootstrap",
+                    capability: "fuchsia.pkg.RetainedPackages",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.pkg.RetainedPackages",
+                                            source_moniker: {
+                                                component_instance: "/bootstrap/pkg-cache",
+                                            },
+                                            target_moniker: "/bootstrap",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.pkg.RetainedPackages\" from \"/bootstrap/pkg-cache\" being used at \"/bootstrap\"",
+                    },
+                },
+                {
+                    using_node: "/core/temperature-logger",
+                    capability: "fuchsia.device.Controller",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_parent_not_found: {
+                                        moniker: "/core",
+                                        capability_id: "fuchsia.device.Controller",
+                                    },
+                                },
+                            },
+                        },
+                        message: "An `offer from parent` declaration was found at `/core` for `fuchsia.device.Controller`, but no matching `offer` declaration was found in the parent",
+                    },
+                },
+                {
+                    using_node: "/core/temperature-logger",
+                    capability: "fuchsia.hardware.temperature.Device",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_parent_not_found: {
+                                        moniker: "/core",
+                                        capability_id: "fuchsia.hardware.temperature.Device",
+                                    },
+                                },
+                            },
+                        },
+                        message: "An `offer from parent` declaration was found at `/core` for `fuchsia.hardware.temperature.Device`, but no matching `offer` declaration was found in the parent",
+                    },
+                },
+                {
+                    using_node: "/core/test_manager/starnix_test_runner/starnix_runner",
+                    capability: "fuchsia.component.runner.ComponentRunner",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        moniker: "/core/test_manager/starnix_test_runner/starnix_runner",
+                                        capability_id: "fuchsia.component.runner.ComponentRunner",
+                                    },
+                                },
+                            },
+                        },
+                        message: "A `use from parent` declaration was found at `/core/test_manager/starnix_test_runner/starnix_runner` for `fuchsia.component.runner.ComponentRunner`, but no matching `offer` declaration was found in the parent",
+                    },
+                },
+                {
+                    using_node: "/core/test_manager/starnix_test_runner/starnix_runner",
+                    capability: "fuchsia.component.Realm",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        moniker: "/core/test_manager/starnix_test_runner/starnix_runner",
+                                        capability_id: "fuchsia.component.Realm",
+                                    },
+                                },
+                            },
+                        },
+                        message: "A `use from parent` declaration was found at `/core/test_manager/starnix_test_runner/starnix_runner` for `fuchsia.component.Realm`, but no matching `offer` declaration was found in the parent",
+                    },
+                },
+                {
+                    capability: "fuchsia.kernel.VmexResource",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    policy_error: {
+                                        capability_use_disallowed: {
+                                            cap: "fuchsia.kernel.VmexResource",
+                                            source_moniker: "component_manager",
+                                            target_moniker: "/core/test_manager/starnix_unit_test_runner",
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        message: "security policy disallows \"fuchsia.kernel.VmexResource\" from \"<component_manager>\" being used at \"/core/test_manager/starnix_unit_test_runner\"",
+                    },
+                    using_node: "/core/test_manager/starnix_unit_test_runner",
+                },
+                {
+                    // `BatteryManager` is not present in all products.
+                    using_node: "/core/bt-a2dp",
+                    capability: "fuchsia.power.battery.BatteryManager",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        moniker: "/core/bt-a2dp",
+                                        capability_id: "fuchsia.power.battery.BatteryManager",
+                                    },
+                                },
+                            },
+                        },
+                        message: "A `use from parent` declaration was found at `/core/bt-a2dp` for `fuchsia.power.battery.BatteryManager`, but no matching `offer` declaration was found in the parent",
+                    },
+                },
+                {
+                    // `BatteryManager` is not present in all products.
+                    using_node: "/core/bt-a2dp/bt-avrcp-target",
+                    capability: "fuchsia.power.battery.BatteryManager",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_parent_not_found: {
+                                        moniker: "/core/bt-a2dp",
+                                        capability_id: "fuchsia.power.battery.BatteryManager",
+                                    },
+                                },
+                            },
+                        },
+                        message: "An `offer from parent` declaration was found at `/core/bt-a2dp` for `fuchsia.power.battery.BatteryManager`, but no matching `offer` declaration was found in the parent",
+                    },
+                },
+                {
+                    // `BatteryManager` is not present in all products.
+                    using_node: "/core/bt-hfp-audio-gateway",
+                    capability: "fuchsia.power.battery.BatteryManager",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        moniker: "/core/bt-hfp-audio-gateway",
+                                        capability_id: "fuchsia.power.battery.BatteryManager",
+                                    },
+                                },
+                            },
+                        },
+                        message: "A `use from parent` declaration was found at `/core/bt-hfp-audio-gateway` for `fuchsia.power.battery.BatteryManager`, but no matching `offer` declaration was found in the parent",
+                    },
+                },
+                {
+                    // system-update-configurator is not present in all products.
+                    using_node: "/core/omaha-client-service",
+                    capability: "fuchsia.update.config.OptOut",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        moniker: "/core/omaha-client-service",
+                                        capability_id: "fuchsia.update.config.OptOut",
+                                    },
+                                },
+                            },
+                        },
+                        message: "A `use from parent` declaration was found at `/core/omaha-client-service` for `fuchsia.update.config.OptOut`, but no matching `offer` declaration was found in the parent",
+                    },
+                },
+
+                // TODO(fxbug.dev/103940): once fixed, delete the suppressions below.
+                {
+                    using_node: "/core/setui_service",
+                    capability: "fuchsia.recovery.policy.Device",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "ui",
+                                        moniker: "/core",
+                                        capability_id: "fuchsia.recovery.policy.Device",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/core` tried to offer `fuchsia.recovery.policy.Device` from its child `#ui`, but `#ui` does not expose `fuchsia.recovery.policy.Device`.",
+                    },
+                },
+                {
+                    using_node: "/core/feedback",
+                    capability: "fuchsia.feedback.DeviceIdProvider",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        moniker: "/core/feedback",
+                                        capability_id: "fuchsia.feedback.DeviceIdProvider",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/core/feedback` tried to use `fuchsia.feedback.DeviceIdProvider` from its parent, but the parent does not offer that capability. Note, use clauses in CML default to using from parent.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/fshost",
+                    capability: "fuchsia.tracing.provider.Registry",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.provider.Registry",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.provider.Registry` from its child `#core`, but `#core` does not expose `fuchsia.tracing.provider.Registry`.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/netsvc",
+                    capability: "fuchsia.tracing.controller.Controller",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.controller.Controller",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.controller.Controller` from its child `#core`, but `#core` does not expose `fuchsia.tracing.controller.Controller`.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/netsvc",
+                    capability: "fuchsia.tracing.provider.Registry",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.provider.Registry",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.provider.Registry` from its child `#core`, but `#core` does not expose `fuchsia.tracing.provider.Registry`.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/console-launcher",
+                    capability: "fuchsia.tracing.controller.Controller",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.controller.Controller",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.controller.Controller` from its child `#core`, but `#core` does not expose `fuchsia.tracing.controller.Controller`.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/console-launcher",
+                    capability: "fuchsia.tracing.provider.Registry",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.provider.Registry",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.provider.Registry` from its child `#core`, but `#core` does not expose `fuchsia.tracing.provider.Registry`.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/driver_manager",
+                    capability: "fuchsia.tracing.provider.Registry",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.provider.Registry",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.provider.Registry` from its child `#core`, but `#core` does not expose `fuchsia.tracing.provider.Registry`.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/pkg-cache",
+                    capability: "fuchsia.tracing.provider.Registry",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.provider.Registry",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.provider.Registry` from its child `#core`, but `#core` does not expose `fuchsia.tracing.provider.Registry`.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/virtual_console",
+                    capability: "fuchsia.tracing.provider.Registry",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.provider.Registry",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.provider.Registry` from its child `#core`, but `#core` does not expose `fuchsia.tracing.provider.Registry`.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/power_manager",
+                    capability: "fuchsia.tracing.provider.Registry",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.provider.Registry",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.provider.Registry` from its child `#core`, but `#core` does not expose `fuchsia.tracing.provider.Registry`.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/fshost/minfs",
+                    capability: "fuchsia.tracing.provider.Registry",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.provider.Registry",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.provider.Registry` from its child `#core`, but `#core` does not expose `fuchsia.tracing.provider.Registry`.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/fshost/blobfs",
+                    capability: "fuchsia.tracing.provider.Registry",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.provider.Registry",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.provider.Registry` from its child `#core`, but `#core` does not expose `fuchsia.tracing.provider.Registry`.",
+                    },
+                },
+                {
+                    using_node: "/bootstrap/fshost/blobfs/decompressor",
+                    capability: "fuchsia.tracing.provider.Registry",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.tracing.provider.Registry",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.tracing.provider.Registry` from its child `#core`, but `#core` does not expose `fuchsia.tracing.provider.Registry`.",
+                    },
+                },
+
+                // TODO(fxbug.dev/104942): once fixed, delete the suppressions below.
+                {
+                    using_node: "/bootstrap/power_manager",
+                    capability: "fuchsia.settings.Input",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    offer_from_child_expose_not_found: {
+                                        child_moniker: "core",
+                                        moniker: "/",
+                                        capability_id: "fuchsia.settings.Input",
+                                    },
+                                },
+                            },
+                        },
+                        message: "`/` tried to offer `fuchsia.settings.Input` from its child `#core`, but `#core` does not expose `fuchsia.settings.Input`.",
+                    },
+                },
+            ],
+        },
+    },
+
+    // List of all resolver capabilities that are exempt from the verify
+    // routes checker. Only add to this list if you cannot remove the
+    // unused route.
+    //
+    // This list is currently empty.
+
+    // List of all runner capabilities that are exempt from the verify
+    // routes checker. Only add to this list if you cannot remove the
+    // unused route.
+    //
+    // This list is currently empty.
+
+    // List of all service capabilities that are exempt from the verify
+    // routes checker. Only add to this list if you cannot remove the
+    // unused route.
+    //
+    // This list is currently empty.
+
+    // List of all storage capabilities that are exempt from the verify
+    // routes checker. Only add to this list if you cannot remove the
+    // unused route.
+    {
+        capability_type: "storage",
+        results: {
+            errors: [
+                {
+                    capability: "data",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        capability_id: "data",
+                                        moniker: "/core/test_manager/go_test_runner",
+                                    },
+                                },
+                            },
+                        },
+                        message: "A `use from parent` declaration was found at `/core/test_manager/go_test_runner` for `data`, but no matching `offer` declaration was found in the parent",
+                    },
+                    using_node: "/core/test_manager/go_test_runner",
+                },
+                {
+                    capability: "data",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        capability_id: "data",
+                                        moniker: "/core/test_manager/starnix_test_runner/starnix_test_runner",
+                                    },
+                                },
+                            },
+                        },
+                        message: "A `use from parent` declaration was found at `/core/test_manager/starnix_test_runner/starnix_test_runner` for `data`, but no matching `offer` declaration was found in the parent",
+                    },
+                    using_node: "/core/test_manager/starnix_test_runner/starnix_test_runner",
+                },
+                {
+                    capability: "tmp",
+                    error: {
+                        error: {
+                            analyzer_model_error: {
+                                routing_error: {
+                                    use_from_parent_not_found: {
+                                        capability_id: "tmp",
+                                        moniker: "/core/test_manager/starnix_test_runner/starnix_test_runner",
+                                    },
+                                },
+                            },
+                        },
+                        message: "A `use from parent` declaration was found at `/core/test_manager/starnix_test_runner/starnix_test_runner` for `tmp`, but no matching `offer` declaration was found in the parent",
+                    },
+                    using_node: "/core/test_manager/starnix_test_runner/starnix_test_runner",
+                },
+            ],
+        },
+    },
+]

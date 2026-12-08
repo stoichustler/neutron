@@ -1,0 +1,38 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//src/sys/core/build/core_shard.gni")
+
+group("developer") {
+  testonly = true
+  deps = [
+    ":tests",
+    "debug",
+    "ffx",
+    "forensics",
+    "fuchsia-criterion",
+    "remote-control",
+  ]
+}
+
+group("tests") {
+  testonly = true
+
+  deps = [
+    "build_info:tests",
+    "debug:tests",
+    "ffx:tests",
+    "forensics:tests",
+    "fuchsia-criterion:tests",
+    "memory:tests",
+    "remote-control:tests",
+    "shell:tests",
+    "ssh-key-manager:tests",
+    "sshd-host:tests",
+  ]
+}
+
+core_shard("default-laboratory-env-core-shard") {
+  shard_file = "meta/default-laboratory-env.core_shard.cml"
+}

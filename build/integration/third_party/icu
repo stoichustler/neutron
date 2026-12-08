@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <projects>
+    <project name="chromium/deps/icu"
+             path="third_party/icu"
+             remote="https://chromium.googlesource.com/chromium/deps/icu"
+             gerrithost="https://chromium-review.googlesource.com"
+             revision="e31f9da47f4ae724eed81ca49cb42b3f008168b2"/>
+  </projects>
+</manifest>

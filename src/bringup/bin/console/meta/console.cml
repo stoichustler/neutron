@@ -1,0 +1,50 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    program: {
+        runner: "elf",
+        binary: "bin/console",
+        forward_stdout_to: "none",
+        forward_stderr_to: "none",
+    },
+    capabilities: [
+        { protocol: "fuchsia.hardware.pty.Device" },
+    ],
+    use: [
+        {
+            protocol: [
+                "fuchsia.boot.Arguments",
+                "fuchsia.boot.WriteOnlyLog",
+                "fuchsia.kernel.DebugResource",
+                "fuchsia.logger.Log",
+            ],
+        },
+    ],
+    expose: [
+        {
+            protocol: "fuchsia.hardware.pty.Device",
+            from: "self",
+        },
+    ],
+
+    // Console's config values are defined by product assembly. See ../README.md for details.
+    config: {
+        allowed_log_tags: {
+            type: "vector",
+            max_count: 512,
+            element: {
+                type: "string",
+                max_size: 50,
+            },
+        },
+        denied_log_tags: {
+            type: "vector",
+            max_count: 512,
+            element: {
+                type: "string",
+                max_size: 50,
+            },
+        },
+    },
+}

@@ -1,0 +1,39 @@
+// Copyright 2022 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    children: [
+        {
+            name: "driver_playground",
+            url: "fuchsia-pkg://fuchsia.com/driver_playground#meta/driver_playground.cm",
+            environment: "#core-env",
+        },
+    ],
+    offer: [
+        {
+            protocol: [
+                "fuchsia.logger.LogSink",
+                "fuchsia.process.Launcher",
+            ],
+            from: "parent",
+            to: "#driver_playground",
+        },
+        {
+            protocol: [ "fuchsia.process.Resolver" ],
+            from: "#process_resolver",
+            to: "#driver_playground",
+        },
+        {
+            directory: "dev",
+            from: "parent",
+            to: "#driver_playground",
+            rights: [ "r*" ],
+        },
+    ],
+    expose: [
+        {
+            protocol: "fuchsia.driver.playground.ToolRunner",
+            from: "#driver_playground",
+        },
+    ],
+}

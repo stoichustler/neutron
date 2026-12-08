@@ -1,0 +1,58 @@
+// Copyright 2021 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    children: [
+        {
+            name: "archivist",
+            url: "#meta/archivist-for-embedding.cm",
+        },
+        {
+            name: "cleanup",
+            url: "#meta/cleanup.cm",
+            startup: "eager",
+        },
+    ],
+    offer: [
+        {
+            protocol: [
+                "fuchsia.logger.LogSink",
+                "fuchsia.sys2.EventSource",
+            ],
+            from: "parent",
+            to: [
+                "#archivist",
+                "#cleanup",
+            ],
+        },
+        {
+            protocol: [ "fuchsia.diagnostics.ArchiveAccessor" ],
+            from: "#archivist",
+            to: "#cleanup",
+        },
+        {
+            event: "directory_ready",
+            from: "parent",
+            to: "#archivist",
+            filter: { name: "diagnostics" },
+        },
+
+        // These events are not needed for the test to pass, but including them
+        // reduces log noise.
+        {
+            event: [
+                "running",
+                "started",
+                "stopped",
+            ],
+            from: "framework",
+            to: "#archivist",
+        },
+        {
+            event: "capability_requested",
+            from: "framework",
+            to: "#archivist",
+            filter: { name: "fuchsia.logger.LogSink" },
+        },
+    ],
+}

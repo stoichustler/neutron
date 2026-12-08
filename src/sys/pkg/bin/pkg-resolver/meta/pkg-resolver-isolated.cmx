@@ -1,0 +1,19 @@
+{
+    "include": [
+        "syslog/client.shard.cmx"
+    ],
+    "program": {
+        "binary": "bin/pkg_resolver"
+    },
+    "sandbox": {
+        "services": [
+            "fuchsia.boot.Arguments",
+            "fuchsia.metrics.MetricEventLoggerFactory",
+            "fuchsia.net.name.Lookup",
+            "fuchsia.pkg.LocalMirror",
+            "fuchsia.pkg.PackageCache",
+            "fuchsia.posix.socket.Provider",
+            "fuchsia.tracing.provider.Registry"
+        ]
+    }
+}

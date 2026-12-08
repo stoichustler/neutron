@@ -1,0 +1,59 @@
+// Copyright 2021 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [ "syslog/client.shard.cml" ],
+    program: {
+        runner: "elf",
+        binary: "bin/agis",
+    },
+    collections: [
+        {
+            name: "vulkan-trace",
+            durability: "transient",
+        },
+    ],
+    capabilities: [
+        { protocol: "fuchsia.gpu.agis.ComponentRegistry" },
+        { protocol: "fuchsia.gpu.agis.Observer" },
+        { protocol: "fuchsia.gpu.agis.Listener" },
+    ],
+    use: [
+        {
+            protocol: [ "fuchsia.posix.socket.Provider" ],
+        },
+    ],
+    offer: [
+        {
+            protocol: [
+                "fuchsia.logger.LogSink",
+                "fuchsia.tracing.provider.Registry",
+                "fuchsia.vulkan.loader.Loader",
+            ],
+            from: "parent",
+            to: "#vulkan-trace",
+        },
+        {
+            protocol: [ "fuchsia.gpu.agis.ComponentRegistry" ],
+            from: "self",
+            to: "#vulkan-trace",
+        },
+    ],
+    expose: [
+        {
+            protocol: "fuchsia.gpu.agis.ComponentRegistry",
+            from: "self",
+            to: "parent",
+        },
+        {
+            protocol: "fuchsia.gpu.agis.Observer",
+            from: "self",
+            to: "parent",
+        },
+        {
+            protocol: "fuchsia.gpu.agis.Listener",
+            from: "self",
+            to: "parent",
+        },
+    ],
+}

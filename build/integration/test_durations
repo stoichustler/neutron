@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <packages>
+    <!-- Test durations used for sharding -->
+    <package name="fuchsia/infra/test_durations"
+             version="version:20220812103108"
+             path="prebuilt/infra/test_durations/fuchsia"/>
+  </packages>
+</manifest>

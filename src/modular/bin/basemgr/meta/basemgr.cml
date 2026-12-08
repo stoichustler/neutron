@@ -1,0 +1,66 @@
+// Copyright 2021 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+{
+    include: [
+        "inspect/client.shard.cml",
+        "syslog/client.shard.cml",
+    ],
+    program: {
+        runner: "elf",
+        binary: "bin/basemgr",
+        lifecycle: { stop_event: "notify" },
+    },
+    capabilities: [
+        {
+            protocol: [
+                "fuchsia.modular.Lifecycle",
+                "fuchsia.modular.session.Launcher",
+                "fuchsia.process.lifecycle.Lifecycle",
+            ],
+        },
+        {
+            protocol: "fuchsia.modular.internal.BasemgrDebug",
+            path: "/debug/basemgr",
+        },
+    ],
+    use: [
+        {
+            protocol: [
+                "fuchsia.hardware.power.statecontrol.Admin",
+                "fuchsia.metrics.MetricEventLoggerFactory",
+                "fuchsia.session.Restarter",
+                "fuchsia.session.scene.Manager",
+                "fuchsia.sys.Launcher",
+                "fuchsia.tracing.provider.Registry",
+                "fuchsia.ui.policy.Presenter",
+                "fuchsia.ui.scenic.Scenic",
+            ],
+            from: "parent",
+        },
+        {
+            storage: "data",
+            path: "/data",
+        },
+        {
+            directory: "config-data",
+            from: "parent",
+            rights: [ "r*" ],
+            path: "/config/data",
+            subdir: "basemgr",
+        },
+    ],
+    expose: [
+        {
+            protocol: [
+                "fuchsia.modular.internal.BasemgrDebug",
+                "fuchsia.modular.session.Launcher",
+            ],
+            from: "self",
+        },
+        {
+            protocol: "fuchsia.component.Binder",
+            from: "framework",
+        },
+    ],
+}

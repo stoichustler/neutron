@@ -1,0 +1,35 @@
+# Copyright 2020 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/testing/zbi_test_executable.gni")
+
+zbi_test_executable("mexec-zbi-test-entry") {
+  sources = [ "mexec-zbi-test-entry.cc" ]
+  include_dirs = [ "//" ]
+  deps = [
+    ":zbi-test-entry",
+    "//src/bringup/lib/mexec",
+    "//src/zircon/testing/standalone-test",
+  ]
+}
+
+source_set("zbi-test-entry") {
+  testonly = true
+
+  public = [ "zbi-test-entry.h" ]
+  public_deps = [
+    "//zircon/system/ulib/zx",
+    "//zircon/system/ulib/zxc",
+  ]
+
+  sources = [ "zbi-test-entry.cc" ]
+  deps = [
+    "//src/bringup/lib/mexec",
+    "//src/lib/zbitl",
+    "//src/zircon/testing/standalone-test",
+  ]
+
+  data_deps =
+      [ "//products/kernel_cmdline:kernel.enable-debugging-syscalls--true" ]
+}

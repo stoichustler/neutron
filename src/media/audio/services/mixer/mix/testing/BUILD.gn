@@ -1,0 +1,29 @@
+# Copyright 2022 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/components.gni")
+
+source_set("testing") {
+  testonly = true
+
+  visibility = [
+    "../*",
+    "//src/media/audio/services/mixer/fidl/*",
+    "//src/media/audio/services/mixer/fidl_realtime/*",
+  ]
+
+  sources = [
+    "defaults.cc",
+    "defaults.h",
+    "test_fence.h",
+  ]
+
+  public_deps = [
+    "//sdk/lib/syslog/cpp",
+    "//src/media/audio/lib/clock",
+    "//src/media/audio/lib/format2",
+    "//src/media/audio/services/mixer/mix",
+    "//zircon/system/ulib/zx",
+  ]
+}

@@ -1,0 +1,16 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+group("test") {
+  testonly = true
+  deps = [ "api" ]
+
+  # These have real-time requirements and must run in release builds (debug builds are too slow).
+  if (!is_debug) {
+    deps += [
+      "hardware:audio_core_hardware_tests",
+      "stress:audio-core-stress-tests",
+    ]
+  }
+}

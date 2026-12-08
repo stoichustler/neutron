@@ -1,0 +1,134 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/components.gni")
+import("//build/rust/rustc_binary.gni")
+
+rustc_binary("bin") {
+  name = "netstack3"
+  edition = "2021"
+  with_unit_tests = true
+
+  deps = [
+    "core:netstack3-core",
+    "//sdk/fidl/fuchsia.hardware.ethernet:fuchsia.hardware.ethernet_rust",
+    "//sdk/fidl/fuchsia.hardware.network:fuchsia.hardware.network_rust",
+    "//sdk/fidl/fuchsia.io:fuchsia.io_rust",
+    "//sdk/fidl/fuchsia.net:fuchsia.net_rust",
+    "//sdk/fidl/fuchsia.net.debug:fuchsia.net.debug_rust",
+    "//sdk/fidl/fuchsia.net.filter:fuchsia.net.filter_rust",
+    "//sdk/fidl/fuchsia.net.interfaces:fuchsia.net.interfaces_rust",
+    "//sdk/fidl/fuchsia.net.interfaces.admin:fuchsia.net.interfaces.admin_rust",
+    "//sdk/fidl/fuchsia.net.stack:fuchsia.net.stack_rust",
+    "//sdk/fidl/fuchsia.posix:fuchsia.posix_rust",
+    "//sdk/fidl/fuchsia.posix.socket:fuchsia.posix.socket_rust",
+    "//sdk/fidl/fuchsia.unknown:fuchsia.unknown_rust",
+    "//src/connectivity/lib/net-types",
+    "//src/connectivity/lib/network-device/rust",
+    "//src/connectivity/lib/packet-formats",
+    "//src/connectivity/network/lib/explicit",
+    "//src/lib/async-utils",
+    "//src/lib/fidl/rust/fidl",
+    "//src/lib/fuchsia",
+    "//src/lib/fuchsia-async",
+    "//src/lib/fuchsia-component",
+    "//src/lib/network/ethernet",
+    "//src/lib/network/fidl_fuchsia_hardware_ethernet_ext",
+    "//src/lib/network/fidl_fuchsia_net_interfaces_ext",
+    "//src/lib/network/packet",
+    "//src/lib/zircon/rust:fuchsia-zircon",
+    "//third_party/rust_crates:anyhow",
+    "//third_party/rust_crates:assert_matches",
+    "//third_party/rust_crates:derivative",
+    "//third_party/rust_crates:futures",
+    "//third_party/rust_crates:log",
+    "//third_party/rust_crates:rand",
+    "//third_party/rust_crates:thiserror",
+    "//third_party/rust_crates:tracing",
+  ]
+
+  test_deps = [
+    "//src/connectivity/lib/fidl_fuchsia_net_stack_ext",
+    "//src/connectivity/lib/net-declare",
+    "//src/connectivity/network/testing/netemul/network-context/fidl:network_rust",
+    "//src/connectivity/network/testing/netemul/rust:lib",
+    "//src/lib/network/fidl_fuchsia_net_ext",
+    "//src/lib/testing/fixture",
+    "//third_party/rust_crates:futures-lite",
+    "//third_party/rust_crates:itertools",
+    "//third_party/rust_crates:test-case",
+  ]
+
+  sources = [
+    "src/bindings/context.rs",
+    "src/bindings/debug_fidl_worker.rs",
+    "src/bindings/devices.rs",
+    "src/bindings/ethernet_worker.rs",
+    "src/bindings/filter_worker.rs",
+    "src/bindings/integration_tests.rs",
+    "src/bindings/interfaces_admin.rs",
+    "src/bindings/interfaces_watcher.rs",
+    "src/bindings/macros.rs",
+    "src/bindings/mod.rs",
+    "src/bindings/netdevice_worker.rs",
+    "src/bindings/socket/datagram.rs",
+    "src/bindings/socket/mod.rs",
+    "src/bindings/socket/stream.rs",
+    "src/bindings/stack_fidl_worker.rs",
+    "src/bindings/timers.rs",
+    "src/bindings/util.rs",
+    "src/main.rs",
+  ]
+
+  configs -= [ "//build/config/rust/lints:allow_unused_results" ]
+}
+
+fuchsia_component("component") {
+  component_name = "netstack3"
+  manifest = "meta/netstack3.cml"
+  deps = [ ":bin" ]
+}
+
+# Component that shows up in the package as #meta/netstack.cm and can be used
+# in place of Netstack2 when assembling images.
+fuchsia_component("component-dropin") {
+  component_name = "netstack"
+  manifest = "meta/netstack3.cml"
+  deps = [ ":bin" ]
+}
+
+fuchsia_unittest_package("netstack3-tests") {
+  component_name = "netstack3-bin-test"
+  deps = [
+    ":bin_test",
+    "//src/connectivity/network/testing/netemul/service:netemul-sandbox",
+  ]
+}
+
+rustc_binary("netstack3-benchmarks") {
+  name = "netstack3_benchmarks"
+  testonly = true
+  edition = "2018"
+  sources = [ "bench/main.rs" ]
+  source_root = "bench/main.rs"
+  deps = [
+    "core:netstack3-core-benchmarks",
+    "//src/developer/fuchsia-criterion",
+  ]
+  configs -= [ "//build/config/rust/lints:allow_unused_results" ]
+}
+
+fuchsia_package_with_single_component("netstack3_benchmarks") {
+  deps = [ ":netstack3-benchmarks" ]
+  testonly = true
+  manifest = "bench/meta/netstack3-benchmarks.cml"
+}
+
+group("tests") {
+  testonly = true
+  deps = [
+    ":netstack3-tests",
+    "core:tests",
+  ]
+}

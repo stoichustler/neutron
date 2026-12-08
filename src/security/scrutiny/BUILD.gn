@@ -1,0 +1,41 @@
+# Copyright 2020 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/host.gni")
+
+group("scrutiny") {
+  public_deps = [ ":lib($host_toolchain)" ]
+}
+
+group("lib") {
+  if (is_host) {
+    public_deps = [
+      "//src/security/scrutiny/config",
+      "//src/security/scrutiny/framework",
+      "//src/security/scrutiny/frontend",
+      "//src/security/scrutiny/plugins",
+      "//src/security/scrutiny/testing",
+      "//src/security/scrutiny/utils",
+    ]
+  }
+}
+
+group("tests") {
+  testonly = true
+  public_deps = [ "tests($target_toolchain)" ]
+}
+
+if (is_host) {
+  group("host_tests") {
+    testonly = true
+    deps = [
+      "config:tests",
+      "framework:tests",
+      "frontend:tests",
+      "plugins:tests",
+      "tests:host_tests",
+      "utils:tests",
+    ]
+  }
+}

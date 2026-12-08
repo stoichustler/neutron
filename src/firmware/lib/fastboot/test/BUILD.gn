@@ -1,0 +1,48 @@
+# Copyright 2020 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/components.gni")
+import("//build/test.gni")
+
+group("test") {
+  testonly = true
+  deps = [ ":fastboot-test-package" ]
+}
+
+source_set("utils") {
+  public = [ "../include/lib/fastboot/test/test-transport" ]
+  sources = [ "test-transport.cc" ]
+  public_configs = [ "..:include" ]
+  deps = [ "//zircon/system/ulib/zxc" ]
+}
+
+test("fastboot-test") {
+  sources = [
+    "fastboot-test.cc",
+    "payload-streamer-test.cc",
+  ]
+  include_dirs = [
+    "..",
+    "../include",
+  ]
+  deps = [
+    ":utils",
+    "..:lib",
+    "//sdk/fidl/fuchsia.boot:fuchsia.boot_cpp_wire",
+    "//sdk/fidl/fuchsia.hardware.power.statecontrol:fuchsia.hardware.power.statecontrol_cpp_wire",
+    "//src/lib/fxl",
+    "//src/lib/storage/vfs/cpp",
+    "//src/storage/testing:fake-paver",
+    "//zircon/system/ulib/async-default",
+    "//zircon/system/ulib/async-loop:async-loop-cpp",
+    "//zircon/system/ulib/async-loop:async-loop-default",
+    "//zircon/system/ulib/zx",
+    "//zircon/system/ulib/zxtest",
+  ]
+}
+
+fuchsia_unittest_package("fastboot-test-package") {
+  package_name = "fastboot-test"
+  deps = [ ":fastboot-test" ]
+}

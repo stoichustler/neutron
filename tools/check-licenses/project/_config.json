@@ -1,0 +1,24 @@
+{
+    "project": {
+        "fuchsiaDir": "{FUCHSIA_DIR}",
+        "readmes": [
+            {
+                "paths": [
+                    "tools/check-licenses/project/readmes"
+                ],
+                "notes": []
+            }
+        ],
+        "barriers": [
+            {
+                "paths": [
+                    "prebuilt",
+                    "third_party",
+                    "thirdparty",
+                    "vendor"
+                ],
+                "notes": []
+            }
+        ]
+    }
+}

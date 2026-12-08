@@ -1,0 +1,14 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+source_set("Warm") {
+  top_builddir = rebase_path("//third_party/openweave-core")
+  sources = [
+    "$top_builddir/src/warm/WarmCore.cpp",
+  ]
+  configs += [ "//third_party/openweave-core/src/include:fuchsia" ]
+  configs += [ "//build/config:Wno-extra-semi" ]
+  public_deps = [ "//third_party/openweave-core/src/include:common" ]
+}
+

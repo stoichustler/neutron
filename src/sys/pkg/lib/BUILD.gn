@@ -1,0 +1,69 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+group("lib") {
+  testonly = true
+  deps = [
+    "async-generator",
+    "blobfs",
+    "bounded-node",
+    "channel-config",
+    "eager-package-config",
+    "epoch",
+    "event-queue",
+    "far:lib",
+    "fidl-fuchsia-update-ext",
+    "fidl-fuchsia-update-installer-ext",
+    "forced-fdr",
+    "fuchsia-hash",
+    "fuchsia-merkle",
+    "fuchsia-pkg",
+    "fuchsia-pkg-cache-url",
+    "fuchsia-pkg-testing",
+    "isolated-ota",
+    "isolated-swd",
+    "omaha-client",
+    "package-directory",
+    "package-tool",
+    "repo",
+    "system-image",
+    "update-package",
+    "version",
+    "work-queue",
+  ]
+}
+
+group("tests") {
+  testonly = true
+  deps = [
+    "async-generator:tests",
+    "blobfs:tests",
+    "bounded-node:tests",
+    "channel-config:tests",
+    "eager-package-config:tests",
+    "epoch:tests",
+    "event-queue:tests",
+    "far:tests",
+    "fidl-fuchsia-update-ext:tests",
+    "fidl-fuchsia-update-installer-ext:tests",
+    "forced-fdr:tests",
+    "fuchsia-hash:tests",
+    "fuchsia-merkle:tests",
+    "fuchsia-pkg:tests",
+    "fuchsia-pkg-cache-url:tests",
+    "fuchsia-pkg-testing:tests",
+    "isolated-swd:tests",
+    "merkle:tests",
+    "omaha-client:tests",
+    "package-directory:tests",
+    "package-tool:tests",
+    "repo:tests",
+    "sse:tests",
+    "system-image:tests",
+    "tuf:tests",
+    "update-package:tests",
+    "version:tests",
+    "work-queue:tests",
+  ]
+}

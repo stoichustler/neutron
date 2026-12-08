@@ -1,0 +1,12 @@
+# Copyright 2016 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+source_set("small_tests") {
+  testonly = true
+
+  sources = [ "abi.cc" ]
+  deps = [ "//third_party/googletest:gtest" ]
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
+}
