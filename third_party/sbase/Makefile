@@ -92,6 +92,7 @@ BIN =\
 	chown\
 	chroot\
 	cksum\
+	clear\
 	cmp\
 	cols\
 	comm\
@@ -115,6 +116,7 @@ BIN =\
 	head\
 	hostname\
 	join\
+	kdmips\
 	kill\
 	link\
 	ln\
@@ -164,6 +166,7 @@ BIN =\
 	time\
 	touch\
 	tr\
+	tree\
 	true\
 	tsort\
 	tty\

@@ -27,6 +27,8 @@ struct pdev_interrupt_ops {
                            enum interrupt_polarity pol);
   zx_status_t (*get_config)(unsigned int vector, enum interrupt_trigger_mode* tm,
                             enum interrupt_polarity* pol);
+  // Returns pending and enabled state. Used by the `k irq` console command.
+  zx_status_t (*get_status)(unsigned int vector, bool* pending, bool* enabled);
   bool (*is_valid)(unsigned int vector, uint32_t flags);
   uint32_t (*get_base_vector)(void);
   uint32_t (*get_max_vector)(void);

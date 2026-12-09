@@ -1,0 +1,28 @@
+.Dd 2026-12-09
+.Dt KDMIPS 1
+.Os sbase
+.Sh NAME
+.Nm kdmips
+.Nd measure integer throughput with Dhrystone 2.1
+.Sh SYNOPSIS
+.Nm
+.Op Fl n Ar loops
+.Sh DESCRIPTION
+.Nm
+runs the Dhrystone 2.1 integer benchmark and prints
+dhrystones per second, DMIPS, and kDMIPS.
+.Pp
+By default the loop count is chosen so the timed run lasts about two seconds.
+.Pp
+The conversion is:
+.Bd -literal -offset indent
+1 DMIPS  = 1757 dhrystones/s  (VAX 11/780)
+1 kDMIPS = 1000 DMIPS
+.Ed
+.Sh OPTIONS
+.Bl -tag -width Ds
+.It Fl n Ar loops
+Run exactly
+.Ar loops
+iterations instead of auto-calibrating.
+.El

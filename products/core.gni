@@ -90,7 +90,13 @@ legacy_base_package_labels += [ "//tools/cargo-gnaw:install-cargo-gnaw" ]
 
 base_driver_package_labels += [ "//src/connectivity/bluetooth:core-drivers" ]
 
-legacy_cache_package_labels += [ "//src/developer/ffx:runtime" ]
+# sbase (ls, cat, grep, ...) is universe-only via //build/bundles:tools, but
+# shell-commands trampolines live in base. Without fx serve, pkg-resolver
+# fails those URLs with ZX_ERR_INTERNAL. Keep the binaries on the FVM.
+legacy_cache_package_labels += [
+  "//src/developer/ffx:runtime",
+  "//third_party/sbase",
+]
 
 legacy_universe_package_labels += [
   "//build/bundles:tools",

@@ -317,6 +317,32 @@ static zx_status_t gic_get_interrupt_config(unsigned int vector, enum interrupt_
   return ZX_OK;
 }
 
+static zx_status_t gic_get_interrupt_status(unsigned int vector, bool* pending, bool* enabled) {
+  if (vector >= gic_max_int) {
+    return ZX_ERR_INVALID_ARGS;
+  }
+
+  const uint32_t mask = 1u << (vector % 32);
+  bool en = false;
+  bool pend = false;
+  if (vector < 32) {
+    const cpu_num_t cpu = arch_curr_cpu_num();
+    en = (GICREG(0, GICR_ISENABLER0(cpu)) & mask) != 0;
+    pend = (GICREG(0, GICR_ISPENDR0(cpu)) & mask) != 0;
+  } else {
+    const uint32_t reg = vector / 32;
+    en = (GICREG(0, GICD_ISENABLER(reg)) & mask) != 0;
+    pend = (GICREG(0, GICD_ISPENDR(reg)) & mask) != 0;
+  }
+  if (enabled) {
+    *enabled = en;
+  }
+  if (pending) {
+    *pending = pend;
+  }
+  return ZX_OK;
+}
+
 static unsigned int gic_remap_interrupt(unsigned int vector) {
   LTRACEF("vector %u\n", vector);
   return vector;
@@ -472,6 +498,7 @@ static const struct pdev_interrupt_ops gic_ops = {
     .deactivate = gic_deactivate_interrupt,
     .configure = gic_configure_interrupt,
     .get_config = gic_get_interrupt_config,
+    .get_status = gic_get_interrupt_status,
     .is_valid = gic_is_valid_interrupt,
     .get_base_vector = gic_get_base_vector,
     .get_max_vector = gic_get_max_vector,

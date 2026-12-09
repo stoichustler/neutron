@@ -9,6 +9,7 @@ source_set("interrupt") {
   deps = [
     "//zircon/kernel/dev/pdev",
     "//zircon/kernel/lib/arch",
+    "//zircon/kernel/lib/console",
     "//zircon/kernel/lib/init",
   ]
 }

@@ -250,6 +250,22 @@ static zx_status_t gic_get_interrupt_config(unsigned int vector, enum interrupt_
   return ZX_OK;
 }
 
+static zx_status_t gic_get_interrupt_status(unsigned int vector, bool* pending, bool* enabled) {
+  if (vector >= max_irqs) {
+    return ZX_ERR_INVALID_ARGS;
+  }
+
+  const uint32_t reg = vector / 32;
+  const uint32_t mask = 1u << (vector % 32);
+  if (enabled) {
+    *enabled = (GICREG(0, GICD_ISENABLER(reg)) & mask) != 0;
+  }
+  if (pending) {
+    *pending = (GICREG(0, GICD_ISPENDR(reg)) & mask) != 0;
+  }
+  return ZX_OK;
+}
+
 static unsigned int gic_remap_interrupt(unsigned int vector) { return vector; }
 
 static void gic_handle_irq(iframe_t* frame) {
@@ -398,6 +414,7 @@ static const struct pdev_interrupt_ops gic_ops = {
     .deactivate = gic_deactivate_interrupt,
     .configure = gic_configure_interrupt,
     .get_config = gic_get_interrupt_config,
+    .get_status = gic_get_interrupt_status,
     .is_valid = gic_is_valid_interrupt,
     .get_base_vector = gic_get_base_vector,
     .get_max_vector = gic_get_max_vector,

@@ -233,7 +233,8 @@ function metrics-read-config {
   METRICS_ENABLED=0
   _METRICS_DEBUG_LOG_FILE=""
   if [[ ! -f "${METRICS_CONFIG}" ]]; then
-    return 1
+    # No source-tree metrics config: stay opted out and skip the nag.
+    return 0
   fi
   source "${METRICS_CONFIG}"
   if [[ $METRICS_ENABLED == 1 && -z "$METRICS_UUID" ]]; then

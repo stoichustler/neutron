@@ -1,0 +1,42 @@
+.Dd 2026-12-09
+.Dt TREE 1
+.Os sbase
+.Sh NAME
+.Nm tree
+.Nd list directory contents as a box-drawing tree
+.Sh SYNOPSIS
+.Nm
+.Op Fl adu
+.Op Fl L Ar depth
+.Op Ar directory ...
+.Sh DESCRIPTION
+.Nm
+walks each
+.Ar directory
+(default: current directory) and prints a UTF-8 box-drawing tree:
+.Pp
+.D1 ├──
+.D1 └──
+.D1 │
+.Pp
+A summary of directory and file counts is printed at the end.
+.Sh OPTIONS
+.Bl -tag -width Ds
+.It Fl a
+Include names that begin with a period.
+.It Fl d
+List directories only.
+.It Fl L Ar depth
+Descend at most
+.Ar depth
+levels below the starting point.
+.It Fl u
+Descend into Fuchsia hub capability directories
+.Pq Pa exec/expose , exec/in , exec/out , ... .
+These are skipped by default because listing them can block
+or re-enter
+.Pa hub-v2 .
+.El
+.Sh SEE ALSO
+.Xr ls 1 ,
+.Xr find 1

@@ -16,8 +16,11 @@ struct LineFormatter {
 impl LineFormatter {
     fn new() -> Self {
         // This regex takes a raw serial log, discards the PID/TID and extracts the time.
-        let time_regex =
-            Regex::new(r"^\[(?P<time>\d+\.\d+)\] \d+:\d+> (?P<remaining>.+)$").unwrap();
+        // Optional "[cpu N] " is captured separately so tags still parse.
+        let time_regex = Regex::new(
+            r"^\[(?P<time>\d+\.\d+)\] \d+:\d+> (?:\[cpu (?P<cpu>\d+)\] )?(?P<remaining>.+)$",
+        )
+        .unwrap();
 
         // This regex takes the remainder of the log and extracts the tags and level.
         let tag_level_regex = Regex::new(
@@ -39,6 +42,7 @@ impl LineFormatter {
             // We know the monotonic time of this message
             let time = captures.name("time").unwrap();
             let time = time.as_str().parse::<f64>().unwrap();
+            let cpu = captures.name("cpu").map(|m| m.as_str());
 
             let remaining = captures.name("remaining").unwrap();
             let remaining = remaining.as_str();
@@ -74,7 +78,11 @@ impl LineFormatter {
                 };
 
                 let (level, color) = level_color;
-                let line = format!("[{:.3}][{}][{}] {}", time, tags, level, remaining);
+                let line = if let Some(cpu) = cpu {
+                    format!("[{:.3}][cpu {}][{}][{}] {}", time, cpu, tags, level, remaining)
+                } else {
+                    format!("[{:.3}][{}][{}] {}", time, tags, level, remaining)
+                };
 
                 if let Some(color) = color {
                     // Color code the line
@@ -84,7 +92,11 @@ impl LineFormatter {
                 }
             } else {
                 // Print just the time + remaining message (that's all we know)
-                return format!("[{:.3}] {}", time, remaining);
+                return if let Some(cpu) = cpu {
+                    format!("[{:.3}][cpu {}] {}", time, cpu, remaining)
+                } else {
+                    format!("[{:.3}] {}", time, remaining)
+                };
             }
         } else {
             // This line didn't match any of our expected formats.
@@ -130,6 +142,14 @@ mod tests {
             (
                 "[00020.833] 23092:23094> [netcfg] INFO: discovered host interface with id=2, configuring interface",
                 "[20.833][netcfg][I] discovered host interface with id=2, configuring interface".to_string()
+            ),
+            (
+                "[00028.018] 20042:00000> [cpu 0] [netstack, DHCP] WARNING: client.go(676): ethx7a: recv timeout waiting for dhcpOFFER; retransmitting dhcpDISCOVER",
+                Color::Yellow.paint("[28.018][cpu 0][netstack, DHCP][W] ethx7a: recv timeout waiting for dhcpOFFER; retransmitting dhcpDISCOVER").to_string()
+            ),
+            (
+                "[00002.185] 01728:01731> [cpu 3] netsvc: using /dev/class/ethernet/000",
+                "[2.185][cpu 3] netsvc: using /dev/class/ethernet/000".to_string()
             ),
             (
                 "$ [00000.619] 00000:01025> CPU  0:  0,  3,  2,  1",

@@ -46,6 +46,12 @@ zx_status_t configure_interrupt(unsigned int vector, enum interrupt_trigger_mode
 zx_status_t get_interrupt_config(unsigned int vector, enum interrupt_trigger_mode* tm,
                                  enum interrupt_polarity* pol);
 
+// Returns whether a handler is registered for |vector|.
+bool is_interrupt_registered(unsigned int vector);
+
+// Returns the pending and enabled state of |vector|.
+zx_status_t get_interrupt_status(unsigned int vector, bool* pending, bool* enabled);
+
 typedef void (*int_handler)(void* arg);
 
 // Registers a handler+arg to be called for the given interrupt vector. The handler may be called
