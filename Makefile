@@ -9,8 +9,33 @@ ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 FX   := $(ROOT)/scripts/fx
 
 # Product and board. Only ARM64 boards are accepted.
-PRODUCT ?= core
-BOARD   ?= qemu-arm64
+# If the user does not pass PRODUCT/BOARD/OUTDIR, reuse the last `make config`
+# (or `fx set`) directory from out/.fx-build-dir.
+_last_out :=
+ifeq ($(origin OUTDIR),undefined)
+ifeq ($(origin PRODUCT),undefined)
+ifeq ($(origin BOARD),undefined)
+_last_out := $(shell test -f "$(ROOT)/out/.fx-build-dir" && sed -n '1p' "$(ROOT)/out/.fx-build-dir")
+endif
+endif
+endif
+
+ifeq ($(origin PRODUCT),undefined)
+  ifneq ($(_last_out),)
+    PRODUCT := $(firstword $(subst ., ,$(notdir $(_last_out))))
+  else
+    PRODUCT := core
+  endif
+endif
+
+ifeq ($(origin BOARD),undefined)
+  ifneq ($(_last_out),)
+    BOARD := $(patsubst $(PRODUCT).%,%,$(notdir $(_last_out)))
+  else
+    BOARD := qemu-arm64
+  endif
+endif
+
 RELEASE ?= 0
 
 # Extra args forwarded to `fx set` / `fx build` / `fx qemu`.
@@ -42,8 +67,8 @@ PRODUCTS     := bringup core minimal terminal speaker workstation_eng
 .DEFAULT_GOAL := all
 
 .PHONY: all help config reconfig build images qemu qemu-gui qemu-kvm \
-        qemu-net qemu-tap qemu-serial qemu-nobuild clean distclean clobber \
-        cleandead status list-products list-boards check-tools use
+        qemu-net qemu-tap qemu-serial qemu-nobuild flash lk clean distclean \
+        clobber cleandead status list-products list-boards check-tools use
 
 help:
 	@printf '%s\n' \
@@ -53,7 +78,7 @@ help:
 	'  PRODUCT     core | bringup | minimal | terminal | speaker | workstation_eng' \
 	'              default: core  (network, ssh, ffx, pkg; not bootfs-only bringup)' \
 	'  BOARD       qemu-arm64 | arm64 | vim3 | as370 | av400 | rk3566 | rk3588' \
-	'              default: qemu-arm64' \
+	'              default: last make config, else qemu-arm64' \
 	'  RELEASE     0 | 1     (1 => --release / is_debug=false)' \
 	'  OUTDIR      default: out/$$(PRODUCT).$$(BOARD)' \
 	'  JOBS        ninja parallelism (default: nproc)' \
@@ -62,6 +87,11 @@ help:
 	'  QEMU_ARGS   extra flags for `fx qemu` / run-zircon' \
 	'  QEMU_MEM    QEMU RAM in MiB (default 8192)' \
 	'  QEMU_SMP    QEMU vCPU count (default 4)' \
+	'  TOOL        rkdeveloptool binary (default: PATH). apt install rkdeveloptool' \
+	'  FLASH_GPT   0 | 1  rewrite board GPT (default 0; 1 wipes eMMC table)' \
+	'  FLASH_RESET 0 | 1  rkdeveloptool rd (default 0; USB reset can unmount host SSD)' \
+	'  FLASH_SUDO  0 | 1  run flash.sh as root (default 0; prefer udev rules)' \
+	'  platform    qemu | rk3566 | rk3588  (make lk; default: BOARD, else qemu)' \
 	'' \
 	'Targets:' \
 	'  make / make build   configure if needed, then compile' \
@@ -74,6 +104,8 @@ help:
 	'  make qemu-kvm       QEMU with KVM (ARM host only)' \
 	'  make qemu-tap       QEMU with tun/tap (host can SSH; needs qemu TAP iface)' \
 	'  make qemu-serial    QEMU serial only (no emulated NIC)' \
+	'  make lk             LK BL33 (and QEMU BL32) into out/lk/<platform>/' \
+	'  make flash          RK3566: LK + kernel + ramdisk via rockusb (VID 0x2207)' \
 	'  make clean          gn clean (keeps args.gn, deletes compile outputs)' \
 	'  make cleandead      drop stale ninja outputs' \
 	'  make distclean      delete $$(OUTDIR)' \
@@ -92,10 +124,13 @@ help:
 	'Kernel-only image:' \
 	'  make config PRODUCT=bringup' \
 	'' \
-	'SBC port (after board drivers exist):' \
+	'SBC (Radxa ZERO 3W, Maskrom / rockusb):' \
 	'  make config BOARD=rk3566' \
-	'  make' \
-	'  # then flash/netboot; QEMU does not emulate RK silicon'
+	'  make -j' \
+	'  make lk platform=rk3566' \
+	'  make flash          # GPT + LK (uboot slot) + shim + zbi' \
+	'' \
+	'After `make config BOARD=...`, a plain `make` uses that out dir.' \
 
 all: build
 
@@ -126,6 +161,7 @@ do-config: check-arm64
 	@$(FX) --dir "$(OUTDIR)" set "$(PRODUCT).$(BOARD)" \
 	  $(if $(filter 1 true,$(RELEASE)),--release) \
 	  $(SET_ARGS)
+	@$(FX) --dir "$(OUTDIR)" set-build-dir "$(OUTDIR)"
 
 $(ARGS_GN):
 	@$(MAKE) --no-print-directory do-config \
@@ -180,6 +216,46 @@ qemu-tap: qemu
 
 qemu-serial: QEMU_DEFAULT_ARGS :=
 qemu-serial: qemu
+
+# Physical RK3566. rkdeveloptool and mkimage come from PATH.
+RK_LOADER     ?= $(ROOT)/prebuilt/rockchip/rk356x_spl_loader.bin
+FLASH_GPT     ?= 0
+FLASH_RESET   ?= 0
+FLASH_SUDO    ?= 0
+FLASH_UBOOT   ?=
+FLASH_FVM     ?= 0
+FLASH_STORAGE ?=
+FLASH_LK      ?= 1
+
+include $(ROOT)/proton/make/lk.mk
+
+flash: check-arm64 $(ARGS_GN)
+	@if [ "$(BOARD)" != "rk3566" ]; then \
+	  echo "error: make flash is only for BOARD=rk3566 (got BOARD=$(BOARD))."; \
+	  echo "       run: make flash BOARD=rk3566"; \
+	  exit 1; \
+	fi
+	@if [ ! -f "$(ABS_OUT)/rk3566-boot-shim.bin" ] || [ ! -f "$(ABS_OUT)/fuchsia.zbi" ]; then \
+	  echo "==> images missing; building first"; \
+	  $(MAKE) --no-print-directory build \
+	    PRODUCT="$(PRODUCT)" BOARD="$(BOARD)" RELEASE="$(RELEASE)" \
+	    OUTDIR="$(OUTDIR)" SET_ARGS="$(SET_ARGS)" JOBS="$(JOBS)" \
+	    NINJA_ARGS="$(NINJA_ARGS)" TARGETS="$(TARGETS)"; \
+	fi
+	@if [ "$(FLASH_LK)" = "1" ]; then \
+	  $(MAKE) --no-print-directory lk platform=rk3566; \
+	fi
+	@echo "==> flash rk3566  (dir=$(OUTDIR))"
+	@TOOL="$(TOOL)" \
+	 RK_LOADER="$(RK_LOADER)" \
+	 OUTDIR="$(ABS_OUT)" \
+	 FLASH_GPT="$(FLASH_GPT)" \
+	 FLASH_RESET="$(FLASH_RESET)" \
+	 FLASH_UBOOT="$(if $(FLASH_UBOOT),$(FLASH_UBOOT),$(if $(filter 1,$(FLASH_LK)),$(LK_OUT)/lk.img))" \
+	 FLASH_FVM="$(FLASH_FVM)" \
+	 FLASH_STORAGE="$(FLASH_STORAGE)" \
+	 FLASH_SUDO="$(FLASH_SUDO)" \
+	 "$(ROOT)/boards/rk3566/flash.sh"
 
 clean: check-arm64
 	@if [ ! -f "$(ARGS_GN)" ]; then \
@@ -245,4 +321,10 @@ check-tools:
 	    fail=1; \
 	  fi; \
 	done; \
+	if command -v mkimage >/dev/null; then echo "ok   mkimage  ($$(command -v mkimage))"; \
+	else echo "MISS mkimage  (apt install u-boot-tools)"; fail=1; fi; \
+	if command -v dtc >/dev/null; then echo "ok   dtc  ($$(command -v dtc))"; \
+	else echo "MISS dtc  (apt install device-tree-compiler)"; fail=1; fi; \
+	if command -v rkdeveloptool >/dev/null; then echo "ok   rkdeveloptool  ($$(command -v rkdeveloptool))"; \
+	else echo "MISS rkdeveloptool  (apt install rkdeveloptool, or build rockchip-linux/rkdeveloptool)"; fail=1; fi; \
 	exit $$fail

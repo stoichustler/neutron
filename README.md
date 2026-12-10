@@ -14,7 +14,7 @@ To boot **Neutron** on QEMU:
 make qemu
 ```
 
-Refer to [NEUTRON.md](proton/NEUTRON.md).
+Refer to [proton/NEUTRON.md](proton/NEUTRON.md). LK lives in [proton/lk/](proton/lk/).
 
 
 ---

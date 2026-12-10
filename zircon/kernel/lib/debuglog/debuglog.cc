@@ -22,6 +22,7 @@
 #include <arch/ops.h>
 #include <dev/udisplay.h>
 #include <kernel/auto_lock.h>
+#include <kernel/deadline.h>
 #include <kernel/lockdep.h>
 #include <kernel/mutex.h>
 #include <kernel/spinlock.h>
@@ -434,10 +435,34 @@ int DLog::DumperThread() {
       }
       const ktl::string_view sv = tmp_file.as_string_view();
       OutputLogMessage(sv);
+      dumper_offset_.store(reader.Tail(), ktl::memory_order_release);
     }
+    flushed_.Signal();
   }
 
   return 0;
+}
+
+void DLog::Flush(zx_time_t deadline) {
+  if (dumper_state_.thread == nullptr || dumper_state_.shutdown_requested.load()) {
+    return;
+  }
+
+  size_t target;
+  {
+    Guard<MonitoredSpinLock, IrqSave> guard{&lock_, SOURCE_TAG};
+    target = head_;
+  }
+
+  notifier_state_.event.Signal();
+  dumper_state_.event.Signal();
+
+  const Deadline wait_deadline = Deadline::no_slack(deadline);
+  while (dumper_offset_.load(ktl::memory_order_acquire) < target) {
+    if (flushed_.Wait(wait_deadline) != ZX_OK) {
+      return;
+    }
+  }
 }
 
 // TODO: support reading multiple messages at a time
@@ -585,6 +610,13 @@ zx_status_t dlog_write(uint32_t severity, uint32_t flags, ktl::string_view str) 
 namespace {
 DECLARE_SINGLETON_MUTEX(DlogSerialWriteLock);
 }  // namespace
+
+void dlog_flush(zx_time_t deadline) {
+  if (dlog_bypass()) {
+    return;
+  }
+  DLOG->Flush(deadline);
+}
 
 void dlog_serial_write(ktl::string_view str) {
   if (dlog_bypass_ == true) {

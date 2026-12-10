@@ -10,6 +10,7 @@ group("tests") {
     "machina:tests",
     "nelson:tests",
     "qemu-arm64:tests",
+    "rk3566:tests",
     "sherlock:tests",
     "vim3:tests",
   ]

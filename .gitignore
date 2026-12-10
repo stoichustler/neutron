@@ -5,6 +5,7 @@ TAGS
 
 __pycache__/
 
-/prebuilt/
+# CIPD clones; keep the RK3566 SPL loader tracked for make flash.
+/prebuilt/*
 
 /out/

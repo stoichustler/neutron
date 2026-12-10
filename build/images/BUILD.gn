@@ -64,6 +64,12 @@ group("qemu-kernel") {
 
 default_image_deps += [ ":qemu-kernel" ]
 
+# Physical RK3566 (Radxa ZERO 3W): Linux-Image trampoline for U-Boot booti.
+# Must not be a data_dep of a fuchsia_driver (physmem vs userspace).
+if (board_name == "rk3566") {
+  default_image_deps += [ "//zircon/kernel/target/arm64/boot-shim:rk3566" ]
+}
+
 # This action runs a script that checks all vtables in fuchsia binaries are
 # in readonly data.
 action("check_vtables_in_rodata") {

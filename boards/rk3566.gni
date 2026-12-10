@@ -2,11 +2,23 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 #
-# Rockchip RK3566 (quad Cortex-A55) SBC placeholder.
-# Add platform-bus / clock / GPIO / SDMMC / USB / display drivers under
-# //src/devices/board/drivers/rk3566 before this will boot on hardware.
+# Radxa ZERO 3W (Rockchip RK3566, quad Cortex-A55).
+# Kernel bring-up: boot-shim + DW8250 UART2 + GICv3 + PSCI + sysmem.
+# Clock / GPIO / SDMMC / USB / display are not in tree yet.
 
 import("//boards/common/rockchip.gni")
 
 board_name = "rk3566"
-board_description = "Rockchip RK3566 SBC (WIP; generic ARM64 graph until SoC drivers land)"
+board_description = "Radxa ZERO 3W (RK3566)"
+
+_common_bootfs_deps = [
+  "//src/devices/board/drivers/rk3566",
+  "//src/security/policy/zxcrypt:null",
+]
+
+board_bootfs_labels += _common_bootfs_deps
+board_zedboot_bootfs_labels += _common_bootfs_deps
+board_recovery_bootfs_labels += _common_bootfs_deps
+
+# core.rk3566 fuchsia.zbi is already >16 MiB. Ramdisk GPT slot is 128 MiB.
+max_fuchsia_zbi_size = 67108864  # 64 MiB

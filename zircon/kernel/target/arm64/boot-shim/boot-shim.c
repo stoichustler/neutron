@@ -321,7 +321,9 @@ static void list_zbi(zbi_header_t* zbi) {
   })
 
 boot_shim_return_t boot_shim(void* device_tree) {
-  uart_puts("boot_shim: hi there!\n");
+  uart_puts("CurrentEL: ");
+  uart_print_hex(ARM64_READ_SYSREG(CurrentEL) >> 2);
+  uart_puts("\n");
 
   zircon_kernel_t* kernel = NULL;
 

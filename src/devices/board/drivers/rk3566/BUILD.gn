@@ -1,0 +1,53 @@
+# Copyright 2026 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/bind/bind.gni")
+import("//build/drivers.gni")
+
+driver_bind_rules("rk3566-bind") {
+  rules = "rk3566.bind"
+  header_output = "rk3566-bind.h"
+  tests = "rk3566-bind-test.json"
+  deps = [
+    "//src/devices/bind/fuchsia.platform",
+    "//src/devices/bind/fuchsia.radxa.platform",
+  ]
+}
+
+fuchsia_driver("rk3566-driver") {
+  output_name = "rk3566"
+  configs += [
+    "//build/config:all_source",
+    "//build/config/fuchsia:enable_zircon_asserts",
+  ]
+  sources = [
+    "rk3566-sysmem.cc",
+    "rk3566.cc",
+  ]
+  deps = [
+    ":rk3566-bind",
+    "//sdk/banjo/fuchsia.hardware.platform.bus:fuchsia.hardware.platform.bus_banjo_cpp",
+    "//sdk/banjo/fuchsia.hardware.platform.device:fuchsia.hardware.platform.device_banjo_cpp",
+    "//sdk/banjo/fuchsia.sysmem:fuchsia.sysmem_banjo_c",
+    "//sdk/fidl/fuchsia.sysmem:fuchsia.sysmem_c",
+    "//src/devices/lib/driver",
+    "//src/lib/ddk",
+    "//src/lib/ddktl",
+    "//zircon/system/ulib/fbl",
+    "//zircon/system/ulib/zx",
+  ]
+}
+
+fuchsia_driver_component("rk3566") {
+  component_name = "rk3566"
+  deps = [ ":rk3566-driver" ]
+  info = "rk3566-info.json"
+  colocate = true
+  root_resource = true
+}
+
+group("tests") {
+  testonly = true
+  deps = [ ":rk3566-bind_test" ]
+}

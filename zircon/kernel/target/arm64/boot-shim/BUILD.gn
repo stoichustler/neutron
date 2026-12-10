@@ -30,7 +30,6 @@ if (toolchain_environment == "physmem") {
     visibility = [ ":*" ]
     sources = [
       "boot-shim.S",
-      "debug.c",
       "devicetree.c",
       "util.c",
       "zbi.c",
@@ -133,6 +132,7 @@ template("boot_shim") {
 shims = [
   "as370",
   "motmot",
+  "rk3566",
   "visalia",
 ]
 

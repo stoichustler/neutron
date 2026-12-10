@@ -12,6 +12,7 @@ group("drivers") {
     "drivers/machina",
     "drivers/nelson",
     "drivers/qemu-arm64",
+    "drivers/rk3566",
     "drivers/sherlock:luis",
     "drivers/sherlock:luis-factory",
     "drivers/sherlock:luis-factory-rndis",

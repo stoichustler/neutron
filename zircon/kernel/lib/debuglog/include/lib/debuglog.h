@@ -50,6 +50,8 @@ class DlogReader : public fbl::DoublyLinkedListable<DlogReader*> {
 
   void Notify();
 
+  size_t Tail() const { return tail_; }
+
   // Similar to Initialize, DlogReaders are be manually stopped via |Disconnect|
   // to avoid reentrency issues in the DlogReader and its containing object.
   //
@@ -111,6 +113,11 @@ zx_status_t dlog_write(uint32_t severity, uint32_t flags, ktl::string_view str);
 
 // used by sys_debug_write()
 void dlog_serial_write(ktl::string_view str);
+
+// Block until the debuglog dumper has emitted every record that was in the
+// ring at the time of the call, or |deadline| is reached. No-op when the
+// dumper is not running or debuglog bypass is enabled.
+void dlog_flush(zx_time_t deadline);
 
 // Allow FILE*-based APIs, like fprintf, to use the same output
 // backend as dlog_serial_write.

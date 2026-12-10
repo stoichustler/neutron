@@ -1,0 +1,21 @@
+FIRMWARE_VER: 1.0.0
+MACHINE_MODEL: RK3566
+MACHINE_ID: 007
+MANUFACTURER: RK3566
+MAGIC: 0x5041524B
+ATAG: 0x00200800
+MACHINE: 3566
+CHECK_MASK: 0x80
+PWR_HLD: 0,0,A,0,1
+# Neutron RK3566 GPT (Radxa ZERO 3W). Units are 512-byte sectors.
+# Replaces the old crux/zeus table. uboot stays at 0x4000 so the FIT on the
+# board is kept. idbloader is raw at 0x40, not a GPT slot.
+#
+#   name     size      offset    bytes      start
+#   uboot    0x2000    0x4000    4 MiB      8 MiB     LK BL33 (out/lk/rk3566/lk.bin)
+#   misc     0x2000    0x6000    4 MiB      12 MiB    reserved (was crux)
+#   kernel   0x8000    0x8000    16 MiB     16 MiB    rk3566-boot-shim.bin
+#   ramdisk  0x40000   0x10000   128 MiB    32 MiB    fuchsia.zbi
+#   fvm      grow      0x50000   rest       160 MiB   later (no SDMMC yet)
+#
+CMDLINE: mtdparts=rk29xxnand:0x00002000@0x00004000(uboot),0x00002000@0x00006000(misc),0x00008000@0x00008000(kernel),0x00040000@0x00010000(ramdisk),-@0x00050000(fvm:grow)

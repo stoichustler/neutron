@@ -393,6 +393,10 @@ __BEGIN_CDECLS
 #define PDEV_VID_DIALOG                 0x1E
 #define PDEV_DID_DIALOG_DA7219          0x01
 
+// Radxa
+#define PDEV_VID_RADXA                  0x1F
+#define PDEV_PID_RADXA_ZERO_3W          0x01
+
 // clang-format on
 
 __END_CDECLS

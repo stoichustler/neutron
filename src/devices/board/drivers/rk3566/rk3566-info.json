@@ -1,0 +1,11 @@
+{
+    "short_description": "Radxa ZERO 3W (RK3566) board driver",
+    "manufacturer": "Radxa",
+    "families": [],
+    "models": [
+        "ZERO 3W"
+    ],
+    "areas": [
+        "Board"
+    ]
+}

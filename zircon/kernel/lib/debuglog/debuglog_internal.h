@@ -15,6 +15,7 @@
 #include <kernel/mutex.h>
 #include <kernel/spinlock.h>
 #include <ktl/algorithm.h>
+#include <ktl/atomic.h>
 #include <ktl/limits.h>
 #include <ktl/span.h>
 #include <ktl/string_view.h>
@@ -54,6 +55,8 @@ class DLog {
   size_t RenderToCrashlog(ktl::span<char> target) const;
 
   zx_status_t Write(uint32_t severity, uint32_t flags, ktl::string_view str);
+
+  void Flush(zx_time_t deadline);
 
  protected:
   // Methods that can be overridden for tests.
@@ -205,6 +208,8 @@ class DLog {
 
   ThreadState notifier_state_;
   ThreadState dumper_state_;
+  ktl::atomic<size_t> dumper_offset_{0};
+  AutounsignalEvent flushed_;
 
   // Use MonitoredSpinLock to provide lockup detector diagnostics for the critical sections
   // protected by this lock.

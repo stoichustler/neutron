@@ -22,6 +22,7 @@
 #include <trace.h>
 #include <zircon/errors.h>
 #include <zircon/syscalls/debug.h>
+#include <zircon/time.h>
 #include <zircon/types.h>
 
 #include <object/handle.h>
@@ -127,7 +128,12 @@ zx_status_t sys_debug_send_command(zx_handle_t handle, user_in_ptr<const char> p
 
   buf[len] = '\n';
   buf[len + 1] = 0;
-  return console_run_script(buf);
+  int result = console_run_script(buf);
+  // printf() from k commands goes through the debuglog dumper thread.
+  // Wait until those records hit serial so the userspace shell prompt
+  // is not interleaved with the command output.
+  dlog_flush(zx_time_add_duration(current_time(), ZX_SEC(2)));
+  return result;
 }
 
 // zx_status_t zx_ktrace_read

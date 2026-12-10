@@ -1,0 +1,20 @@
+[
+    {
+        "name": "Match ZERO 3W",
+        "expected": "match",
+        "device": {
+            "fuchsia.BIND_PROTOCOL": "fuchsia.platform.BIND_PROTOCOL.BUS",
+            "fuchsia.BIND_PLATFORM_DEV_VID": "fuchsia.radxa.platform.BIND_PLATFORM_DEV_VID.RADXA",
+            "fuchsia.BIND_PLATFORM_DEV_PID": "fuchsia.radxa.platform.BIND_PLATFORM_DEV_PID.ZERO_3W"
+        }
+    },
+    {
+        "name": "PID mismatch",
+        "expected": "abort",
+        "device": {
+            "fuchsia.BIND_PROTOCOL": "fuchsia.platform.BIND_PROTOCOL.BUS",
+            "fuchsia.BIND_PLATFORM_DEV_VID": "fuchsia.radxa.platform.BIND_PLATFORM_DEV_VID.RADXA",
+            "fuchsia.BIND_PLATFORM_DEV_PID": "0x00"
+        }
+    }
+]
