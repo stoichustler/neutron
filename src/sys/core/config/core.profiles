@@ -4,5 +4,6 @@
   "profiles": {
     "fuchsia.scenic.main:hz=60": { "capacity": "16ms", "deadline": "16ms", "period": "16ms" },
     "fuchsia.netstack.go-worker": { "priority": 25 },
+    "fuchsia.devices.block.drivers.sdmmc.worker": { "priority": 25 },
   },
 }

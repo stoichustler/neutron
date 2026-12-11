@@ -1,0 +1,15 @@
+# Copyright 2026 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+config("rockchip_include") {
+  include_dirs = [ "include" ]
+}
+
+source_set("rockchip") {
+  public = [
+    "include/soc/rk3568/rk3568-clk.h",
+    "include/soc/rk3588/rk3588-clk.h",
+  ]
+  public_configs = [ ":rockchip_include" ]
+}

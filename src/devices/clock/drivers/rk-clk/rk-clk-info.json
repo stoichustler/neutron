@@ -1,0 +1,14 @@
+{
+    "short_description": "Rockchip CRU clock driver (RK3568/RK3588 eMMC subset)",
+    "manufacturer": "Rockchip",
+    "families": [
+        "RK3566",
+        "RK3588"
+    ],
+    "models": [
+        "Radxa ZERO 3W"
+    ],
+    "areas": [
+        "Clock"
+    ]
+}

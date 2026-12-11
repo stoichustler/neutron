@@ -47,7 +47,7 @@ Replaces the old crux/zeus GPT. `uboot` stays at LBA `0x4000` so the FIT already
 | 01 | `00006000` | 4 MiB | misc | reserved |
 | 02 | `00008000` | 16 MiB | kernel | `rk3566-boot-shim.bin` |
 | 03 | `00010000` | 128 MiB | ramdisk | `fuchsia.zbi` |
-| 04 | `00050000` | grow | fvm | later (no SDMMC yet) |
+| 04 | `00050000` | grow | fvm | FVM (`FLASH_FVM=1`) |
 
 ```sh
 # Maskrom: USB-C, hold MASKROM, plug in.
@@ -94,18 +94,26 @@ boot-shim.c::boot_shim          board/rk3566/boot-shim-config.h
 physboot → zircon kernel        KDRV_DW8250_UART @ fe660000
         ▼
 board driver rk3566             PDEV_VID_RADXA / PDEV_PID_RADXA_ZERO_3W
-        ▼
-sysmem
+        │
+        ├─ sysmem
+        ├─ rk-clk               CRU @ fdd20000 (eMMC clocks)
+        └─ emmc composite       dwcmshc @ fe310000 + CCLK/HCLK/ACLK/BCLK/TCLK
+                ▼
+        rk-sdhci → sdhci → sdmmc → gpt → fvm
 ```
 
 | Path | |
 |------|--|
 | `zircon/kernel/target/arm64/board/rk3566/boot-shim-config.h` | ZBI items |
 | `zircon/kernel/target/arm64/boot-shim/rk3566-uart.c` | shim `uart_pputc` |
-| `src/devices/board/drivers/rk3566/` | platform-bus + sysmem |
+| `src/devices/board/drivers/rk3566/` | platform-bus + sysmem + CRU + eMMC pdev |
+| `src/devices/clock/drivers/rk-clk/` | CRU ClockImpl (Linux `clk-rk3568.c` / `clk-rk3588.c` eMMC) |
+| `src/devices/block/drivers/rk-sdhci/` | dwcmshc glue (Linux `sdhci-of-dwcmshc.c`) |
 | `boards/rk3566.gni` | `BOARD=rk3566` |
 
-Not in tree yet: CRU / GPIO / SDMMC / USB / Wi-Fi / HDMI.
+eMMC is `mmc@fe310000` (`rockchip,rk3568-dwcmshc`), not `dw_mmc-rockchip` (SD at `fe2b0000`). Identify muxes `CCLK_EMMC` to `xin24m`. HS 52 MHz, no HS200.
+
+Not in tree yet: GPIO / USB / Wi-Fi / HDMI. Full PLL/CPU CRU tree is not in `rk-clk` yet.
 
 ---
 

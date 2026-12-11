@@ -17,6 +17,7 @@ group("drivers") {
     "drivers/nvme-cpp:nvme",
     "drivers/pci-sdhci",
     "drivers/ramdisk",
+    "drivers/rk-sdhci",
     "drivers/sdhci",
     "drivers/sdmmc",
     "drivers/ums-function",

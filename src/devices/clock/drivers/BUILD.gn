@@ -9,5 +9,6 @@ group("tests") {
     "amlogic-clk:tests",
     "as370-clk:tests",
     "clock:tests",
+    "rk-clk:tests",
   ]
 }

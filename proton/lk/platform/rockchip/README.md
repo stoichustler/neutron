@@ -8,7 +8,7 @@ loads the `uboot` GPT slot; `make flash` writes LK there.
 | UART2 | DW8250 `0xfe660000`, SPI 118, 1.5 Mbps (left as SPL programmed it) |
 | GIC | v3, GICD `0xfd400000`, GICR `0xfd460000` |
 | DRAM | phys 0, mapped at `KERNEL_BASE` |
-| eMMC | SDHCI `0xfe310000`, PIO CMD17/18 |
+| eMMC | SDHCI `0xfe310000`, PIO CMD17/18 (Fuchsia: `rk-sdhci`) |
 | kernel slot | GPT `LKBOOT_KERNEL_PART` (default `kernel`) LBA `0x8000` → `0x00280000` |
 | ramdisk slot | GPT `LKBOOT_RAMDISK_PART` (default `ramdisk`) LBA `0x10000` → `0x0a200000` |
 

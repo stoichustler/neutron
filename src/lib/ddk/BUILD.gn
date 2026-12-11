@@ -115,6 +115,7 @@ library_headers("ddk-deprecated-binding-headers") {
     "//src/devices/board/drivers/machina:*",
     "//src/devices/board/drivers/nelson:*",
     "//src/devices/board/drivers/qemu-arm64:*",
+    "//src/devices/board/drivers/rk3566:*",
     "//src/devices/board/drivers/sherlock:*",
     "//src/devices/board/drivers/vim3:*",
     "//src/devices/board/drivers/x86/*",

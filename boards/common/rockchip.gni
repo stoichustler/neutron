@@ -4,8 +4,8 @@
 
 # Shared baseline for Rockchip RK35xx SBCs (RK3566, RK3588, ...).
 #
-# RK3566 (Radxa ZERO 3W) has a boot-shim and a sysmem-only platform-bus driver.
-# Clock / GPIO / SDMMC / USB are not in tree. QEMU does not model RK silicon;
+# RK3566 (Radxa ZERO 3W) has a boot-shim, platform-bus/sysmem, dwcmshc eMMC,
+# and rk-clk (CRU eMMC subset). GPIO / USB are not in tree. QEMU does not model RK silicon;
 # use BOARD=qemu-arm64 to boot the emulator.
 
 import("//boards/arm64.gni")

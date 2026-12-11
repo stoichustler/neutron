@@ -245,6 +245,9 @@ template("assembled_system") {
     copy_zbi = "${image_name}.copy_zbi"
     copy_zbi_signed = "${image_name}.copy_zbi_signed"
     copy_zbi_manifest = "${image_name}.copy_zbi_manifest"
+    copy_fvm = "${image_name}.copy_fvm"
+    copy_fvm_sparse = "${image_name}.copy_fvm_sparse"
+    copy_fvm_fastboot = "${image_name}.copy_fvm_fastboot"
     copy_images = "${image_name}.copy_images"
     config_data = "${image_name}.config-data"
     shell_commands = "${image_name}.shell_commands"
@@ -906,6 +909,52 @@ template("assembled_system") {
       }
     }
 
+    # [20261211] Same as fuchsia.zbi: product FVM lives in $OUTDIR, not obj/.
+    # Only assemblies that already copy the ZBI (output_dir) do this, so test
+    # assemblies named "assembly" do not collide. Non-fuchsia names are prefixed.
+    if (generate_fvm) {
+      _fvm_prefix = ""
+      if (output_name != "fuchsia") {
+        _fvm_prefix = "${output_name}."
+      }
+
+      copy(labels.copy_fvm) {
+        forward_variables_from(invoker,
+                               [
+                                 "testonly",
+                                 "visibility",
+                               ])
+        sources = [ files.fvm ]
+        outputs = [ "${invoker.output_dir}/${_fvm_prefix}fvm.blk" ]
+        deps = [ ":${labels.image_assembler}" ]
+      }
+
+      copy(labels.copy_fvm_sparse) {
+        forward_variables_from(invoker,
+                               [
+                                 "testonly",
+                                 "visibility",
+                               ])
+        sources = [ files.fvm_sparse ]
+        outputs = [ "${invoker.output_dir}/${_fvm_prefix}fvm.sparse.blk" ]
+        deps = [ ":${labels.image_assembler}" ]
+      }
+
+      if (fvm_emmc_partition_size != false ||
+          fvm_ftl_nand_block_count != false) {
+        copy(labels.copy_fvm_fastboot) {
+          forward_variables_from(invoker,
+                                 [
+                                   "testonly",
+                                   "visibility",
+                                 ])
+          sources = [ files.fvm_fastboot ]
+          outputs = [ "${invoker.output_dir}/${_fvm_prefix}fvm.fastboot.blk" ]
+          deps = [ ":${labels.image_assembler}" ]
+        }
+      }
+    }
+
     group(labels.copy_images) {
       forward_variables_from(invoker,
                              [
@@ -921,6 +970,16 @@ template("assembled_system") {
       }
       if (use_vbmeta) {
         public_deps += [ ":${labels.copy_vbmeta}" ]
+      }
+      if (generate_fvm) {
+        public_deps += [
+          ":${labels.copy_fvm}",
+          ":${labels.copy_fvm_sparse}",
+        ]
+        if (fvm_emmc_partition_size != false ||
+            fvm_ftl_nand_block_count != false) {
+          public_deps += [ ":${labels.copy_fvm_fastboot}" ]
+        }
       }
     }
   }

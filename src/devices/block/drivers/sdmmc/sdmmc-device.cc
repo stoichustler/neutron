@@ -492,6 +492,10 @@ zx_status_t SdmmcDevice::MmcSendOpCond(uint32_t ocr, uint32_t* rocr) {
     }
     zx::nanosleep(zx::deadline_after(zx::msec(10)));
   }
+  // [20261211] Do not continue to CMD2 with a card that never left idle.
+  if (st == ZX_OK && arg != 0 && (req.response[0] & MMC_OCR_BUSY) == 0) {
+    return ZX_ERR_TIMED_OUT;
+  }
   return st;
 }
 

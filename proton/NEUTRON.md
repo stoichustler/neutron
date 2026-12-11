@@ -18,6 +18,7 @@ This directory is the port: LK BL32/BL33, the `make lk` wrapper, and notes.
 | [make/lk.mk](make/lk.mk) | `make lk` / TFA pack |
 | [reference/zircon/bootstrap.md](reference/zircon/bootstrap.md) | boot-shim → physboot → kernel |
 | [reference/zircon/porting.md](reference/zircon/porting.md) | RK3566 numbers, GPT, flash |
+| [reference/token-spend.md](reference/token-spend.md) | cheap Grok: session, effort, prompts |
 | [DEBUG.md](DEBUG.md) | crash PC/LR → ELF |
 | [reference/vim/vim.md](reference/vim/vim.md) | vim notes |
 

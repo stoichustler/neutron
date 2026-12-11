@@ -4,7 +4,7 @@
 #
 # Radxa ZERO 3W (Rockchip RK3566, quad Cortex-A55).
 # Kernel bring-up: boot-shim + DW8250 UART2 + GICv3 + PSCI + sysmem.
-# Clock / GPIO / SDMMC / USB / display are not in tree yet.
+# GPIO / USB / display are not in tree yet. eMMC is dwcmshc SDHCI. CRU is rk-clk.
 
 import("//boards/common/rockchip.gni")
 
@@ -12,7 +12,11 @@ board_name = "rk3566"
 board_description = "Radxa ZERO 3W (RK3566)"
 
 _common_bootfs_deps = [
+  "//src/devices/block/drivers/rk-sdhci",
+  "//src/devices/block/drivers/sdhci",
   "//src/devices/board/drivers/rk3566",
+  "//src/devices/clock/drivers/clock",
+  "//src/devices/clock/drivers/rk-clk",
   "//src/security/policy/zxcrypt:null",
 ]
 
@@ -20,5 +24,15 @@ board_bootfs_labels += _common_bootfs_deps
 board_zedboot_bootfs_labels += _common_bootfs_deps
 board_recovery_bootfs_labels += _common_bootfs_deps
 
+# ls/cat/grep on FVM without fx serve. core.gni already caches this; pin it
+# on the board so a board-only package set cannot drop it.
+board_package_labels += [ "//third_party/sbase" ]
+
 # core.rk3566 fuchsia.zbi is already >16 MiB. Ramdisk GPT slot is 128 MiB.
 max_fuchsia_zbi_size = 67108864  # 64 MiB
+
+# GPT slot name from boards/rk3566/parameter_gpt.txt. FLASH_FVM=1 writes it.
+# ZERO 3W eMMC is 8 GiB or 32 GiB; FVM starts at 160 MiB. 4 GiB fits the 8 GiB
+# SKU and is what generated_images_config needs for fvm.fastboot.blk.
+fvm_partition = "fvm"
+fvm_emmc_partition_size = 4294967296

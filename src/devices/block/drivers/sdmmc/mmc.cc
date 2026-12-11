@@ -52,6 +52,7 @@ zx_status_t DecodeCsd(const std::array<uint8_t, SDMMC_CSD_SIZE>& raw_csd) {
   uint8_t spec_vrsn = (raw_csd[MMC_CSD_SPEC_VERSION] >> 2) & 0xf;
   // Only support spec version > 4.0
   if (spec_vrsn < MMC_CID_SPEC_VRSN_40) {
+    zxlogf(ERROR, "unsupported CSD spec version %u", spec_vrsn);
     return ZX_ERR_NOT_SUPPORTED;
   }
 
@@ -62,13 +63,13 @@ zx_status_t DecodeCsd(const std::array<uint8_t, SDMMC_CSD_SIZE>& raw_csd) {
     hexdump8_ex(raw_csd.data(), SDMMC_CSD_SIZE, 0);
   }
 
-  // Only support high capacity (> 2GB) cards
+  // MMC 4.x capacity is EXT_CSD SEC_COUNT. C_SIZE 0xfff is the usual marker;
+  // a mispacked R2 can look like 0x000c and still be a 4.x card.
   uint16_t c_size = static_cast<uint16_t>(((raw_csd[MMC_CSD_SIZE_START] >> 6) & 0x3) |
                                           (raw_csd[MMC_CSD_SIZE_START + 1] << 2) |
                                           ((raw_csd[MMC_CSD_SIZE_START + 2] & 0x3) << 10));
   if (c_size != 0xfff) {
-    zxlogf(ERROR, "unsupported C_SIZE 0x%04x", c_size);
-    return ZX_ERR_NOT_SUPPORTED;
+    zxlogf(INFO, "CSD C_SIZE 0x%04x (capacity from EXT_CSD)", c_size);
   }
   return ZX_OK;
 }
@@ -275,8 +276,13 @@ zx_status_t SdmmcBlockDevice::ProbeMmc() {
   emmc_config_t config = {};
   zx_status_t st =
       device_get_metadata(parent(), DEVICE_METADATA_EMMC_CONFIG, &config, sizeof(config), &actual);
-  if (st != ZX_OK || actual != sizeof(config)) {
+  if (st != ZX_OK) {
     config.enable_trim = true;  // Default to having trim enabled.
+  }
+
+  if ((st = sdmmc_.SdmmcGoIdle()) != ZX_OK) {
+    zxlogf(ERROR, "SDMMC_GO_IDLE_STATE failed, retcode = %d", st);
+    return st;
   }
 
   // Query OCR

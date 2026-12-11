@@ -1,0 +1,14 @@
+{
+    "short_description": "RK3566 dwcmshc eMMC SDHCI glue",
+    "manufacturer": "Rockchip",
+    "families": [
+        "RK3566"
+    ],
+    "models": [
+        "Radxa ZERO 3W"
+    ],
+    "areas": [
+        "Block",
+        "Storage"
+    ]
+}

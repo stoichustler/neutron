@@ -11,3 +11,8 @@ extend uint fuchsia.BIND_PLATFORM_DEV_VID {
 extend uint fuchsia.BIND_PLATFORM_DEV_PID {
   ZERO_3W = 0x01,
 };
+
+extend uint fuchsia.BIND_PLATFORM_DEV_DID {
+  SDHCI = 0x02,
+  CLOCK = 0x03,
+};

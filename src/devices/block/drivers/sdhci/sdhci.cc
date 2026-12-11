@@ -949,11 +949,10 @@ zx_status_t Sdhci::Init() {
   auto caps0 = Capabilities0::Get().ReadFrom(&regs_mmio_buffer_);
   auto caps1 = Capabilities1::Get().ReadFrom(&regs_mmio_buffer_);
 
-  base_clock_ = caps0.base_clock_frequency_hz();
-  if (base_clock_ == 0) {
-    // try to get controller specific base clock
-    base_clock_ = sdhci_.GetBaseClock();
-  }
+  // Non-zero GetBaseClock() wins. pci-sdhci/as370 return 0 (CAPS). RK dwcmshc
+  // CAPS.base is wrong (Linux SDHCI_QUIRK_CAP_CLOCK_BASE_BROKEN).
+  const uint32_t platform_clock = sdhci_.GetBaseClock();
+  base_clock_ = platform_clock != 0 ? platform_clock : caps0.base_clock_frequency_hz();
   if (base_clock_ == 0) {
     zxlogf(ERROR, "sdhci: base clock is 0!");
     return ZX_ERR_INTERNAL;

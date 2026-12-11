@@ -18,6 +18,7 @@ group("tests") {
     "nvme-cpp:tests",
     "pci-sdhci:tests",
     "ramdisk:tests",
+    "rk-sdhci:tests",
     "sdhci:tests",
     "sdmmc:tests",
     "usb-mass-storage:tests",

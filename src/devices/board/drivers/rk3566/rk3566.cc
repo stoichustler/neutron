@@ -56,6 +56,18 @@ int Rk3566::Thread() {
     zxlogf(ERROR, "%s: SysmemInit() failed %s", __func__, zx_status_get_string(status));
     return thrd_error;
   }
+
+  status = ClockInit();
+  if (status != ZX_OK) {
+    zxlogf(ERROR, "%s: ClockInit() failed %s", __func__, zx_status_get_string(status));
+    return thrd_error;
+  }
+
+  status = EmmcInit();
+  if (status != ZX_OK) {
+    zxlogf(ERROR, "%s: EmmcInit() failed %s", __func__, zx_status_get_string(status));
+    return thrd_error;
+  }
   return 0;
 }
 
